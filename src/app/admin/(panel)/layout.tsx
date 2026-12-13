@@ -1,0 +1,33 @@
+import { type ReactNode } from 'react';
+import { redirect } from 'next/navigation';
+import { cookies } from 'next/headers';
+import { getAdminFromToken } from '@/server/adminAuth';
+import styles from './layout.module.css';
+import AdminSidebar from '@/components/admin/Sidebar';
+import AdminHeader from '@/components/admin/Header';
+
+export const dynamic = 'force-dynamic';
+
+export default async function AdminPanelLayout({ children }: { children: ReactNode }) {
+  const cookieStore = await cookies();
+  const sessionId = cookieStore.get('admin_session')?.value;
+
+  if (!sessionId) {
+    return redirect('/admin/login');
+  }
+
+  const session = await getAdminFromToken(sessionId);
+  if (!session) {
+    return redirect('/admin/login');
+  }
+
+  return (
+    <div className={styles.container}>
+      <AdminSidebar />
+      <div className={styles.main}>
+        <AdminHeader adminEmail={session.user.email} />
+        <div className={styles.content}>{children}</div>
+      </div>
+    </div>
+  );
+}

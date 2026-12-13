@@ -1,0 +1,9 @@
+target_url: https://luffypass.com/products?inventory=all
+scope:
+  include: ["/", "/products", "/products/*", "contact (footer + support section)"]
+  exclude: ["/cart", "/checkout", "/orders", "/order/*", "/payment/*", "/favorites", "/pass-giay", "auth"]
+  max_pages: 40
+stack: { backend: nextjs-route-handlers, frontend: nextjs-app-router-react-ts, db: mysql8, db_driver: mysql2 }
+db_schema: db/schema.sql   # authored by architect (user gave no DDL); schema name shoes_store
+credentials: none
+options: { parallelism: 4, checkpoint: true, visual_fidelity: layout, report_language: vi }

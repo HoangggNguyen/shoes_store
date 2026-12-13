@@ -1,0 +1,13 @@
+﻿{
+  "phase": "2-checkpoint",
+  "contract_version": 1,
+  "parallelism": 4,
+  "tasks": {
+    "T-001": {"status": "queued"}, "T-002": {"status": "queued"}, "T-003": {"status": "queued"},
+    "T-004": {"status": "queued"}, "T-005": {"status": "queued"}, "T-006": {"status": "queued"}, "T-007": {"status": "queued"}
+  },
+  "gates": {"G0": "pass", "G1": "pass", "G2": "pass"},
+  "blocked": [],
+  "budget": {"tool_calls_total": 0}
+}
+

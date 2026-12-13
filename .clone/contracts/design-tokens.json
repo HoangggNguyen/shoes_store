@@ -1,0 +1,8 @@
+{
+  "_note": "layout-fidelity tokens estimated from screenshots [observed visually]; refine in FE scaffold",
+  "color": { "bg": "#ffffff", "surface": "#ffffff", "text": "#0f1b2d", "muted": "#6b7280", "border": "#e5e7eb", "primary": "#111111", "primaryText": "#ffffff", "accent": "#0f1b2d", "danger": "#dc2626", "success": "#16a34a" },
+  "radius": { "card": "12px", "input": "12px", "pill": "999px" },
+  "font": { "heading": "Inter, system-ui, sans-serif (heavy weight)", "body": "Inter, system-ui, sans-serif" },
+  "layout": { "container": "1280px", "filterWidth": "260px", "gridColumns": { "mobile": 1, "tablet": 2, "desktop": 2, "desktopWithFilter": 2, "wide": 3 }, "defaultPageSize": 24 },
+  "theme": { "modes": ["light", "dark"], "storageKey": "shoes-theme" }
+}

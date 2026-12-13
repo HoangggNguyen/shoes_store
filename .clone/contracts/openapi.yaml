@@ -1,0 +1,176 @@
+openapi: 3.0.3
+info: { title: Shoes Store API, version: 1.0.0 }
+paths:
+  /api/home:
+    get:
+      operationId: getHome
+      x-tables: [banners, brands, products, product_variants]
+      x-source: "observed: GET api.luffypass.com/api/v1/home/public, /home/public/products"
+      responses:
+        "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/HomeResponse" } } } }
+  /api/products:
+    get:
+      operationId: listProducts
+      x-tables: [products, brands, categories, product_categories, product_variants, sizes]
+      x-source: "observed: GET /api/v1/products/public?inventoryType=all&sort=newest&page=1&limit=24"
+      parameters:
+        - { name: inventoryType, in: query, schema: { type: string, enum: [all, new100, used], default: all } }
+        - { name: q, in: query, schema: { type: string } }
+        - { name: brand, in: query, description: brand slug, schema: { type: string } }
+        - { name: category, in: query, description: shoe type slug, schema: { type: string } }
+        - { name: size, in: query, description: size label e.g. 42.5, schema: { type: string } }
+        - { name: condition, in: query, schema: { type: string, enum: [NEW, S, A, B, C, used] } }
+        - { name: gender, in: query, schema: { type: string, enum: [men, women, unisex, kids] } }
+        - { name: minPrice, in: query, schema: { type: integer } }
+        - { name: maxPrice, in: query, schema: { type: integer } }
+        - { name: sort, in: query, schema: { type: string, enum: [newest, price_asc, price_desc, auth_score], default: newest } }
+        - { name: page, in: query, schema: { type: integer, default: 1, minimum: 1 } }
+        - { name: limit, in: query, schema: { type: integer, default: 24, minimum: 1, maximum: 60 } }
+      responses:
+        "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/ProductPage" } } } }
+        "400": { $ref: "#/components/responses/Error" }
+  /api/products/{slug}:
+    get:
+      operationId: getProduct
+      x-tables: [products, brands, categories, product_variants, sizes, product_images]
+      x-source: "observed: GET /api/v1/products/public/{slug}"
+      parameters: [ { name: slug, in: path, required: true, schema: { type: string } } ]
+      responses:
+        "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/ProductDetail" } } } }
+        "404": { $ref: "#/components/responses/Error" }
+  /api/products/{slug}/related:
+    get:
+      operationId: getRelatedProducts
+      x-tables: [products, brands, product_variants]
+      x-source: "observed: 'Có thể bạn sẽ thích' block on detail page [inferred endpoint]"
+      parameters: [ { name: slug, in: path, required: true, schema: { type: string } } ]
+      responses:
+        "200": { description: ok, content: { application/json: { schema: { type: object, properties: { items: { type: array, items: { $ref: "#/components/schemas/ProductSummary" } } } } } } }
+  /api/filters:
+    get:
+      operationId: getFilters
+      x-tables: [brands, categories, sizes]
+      x-source: "observed: GET /brands/public, /sizes/public; categories inferred from filter UI"
+      responses:
+        "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Filters" } } } }
+  /api/site-settings:
+    get:
+      operationId: getSiteSettings
+      x-tables: [site_settings]
+      x-source: "observed: GET /api/v1/site-settings/public"
+      responses:
+        "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/SiteSettings" } } } }
+  /api/contact:
+    post:
+      operationId: createContactMessage
+      x-tables: [contact_messages]
+      x-source: "inferred: no public contact form observed; footer shows hotline/email/address"
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/ContactRequest" } } }
+      responses:
+        "201": { description: created, content: { application/json: { schema: { type: object, properties: { id: { type: integer } } } } } }
+        "400": { $ref: "#/components/responses/Error" }
+components:
+  responses:
+    Error:
+      description: error
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+  schemas:
+    Error: { type: object, required: [message], properties: { message: { type: string }, fields: { type: object, additionalProperties: { type: string } } } }
+    BrandRef: { type: object, properties: { id: { type: integer }, name: { type: string }, slug: { type: string }, logoUrl: { type: string, nullable: true } } }
+    Category: { type: object, properties: { id: { type: integer }, name: { type: string }, slug: { type: string } } }
+    Size: { type: object, properties: { label: { type: string }, eu: { type: number }, us: { type: number }, cm: { type: number } } }
+    ProductSummary:
+      type: object
+      required: [id, slug, name, price, thumbnailUrl, inventoryType, condition]
+      properties:
+        id: { type: integer }
+        slug: { type: string }
+        name: { type: string }
+        brand: { $ref: "#/components/schemas/BrandRef" }
+        price: { type: integer }
+        originalPrice: { type: integer, nullable: true }
+        thumbnailUrl: { type: string }
+        availableSizes: { type: array, items: { type: string } }
+        totalStock: { type: integer }
+        condition: { type: string, enum: [NEW, S, A, B, C] }
+        conditionLabel: { type: string }
+        inventoryType: { type: string, enum: [new100, used] }
+        isNewArrival: { type: boolean }
+        isAuthenticated: { type: boolean }
+        authId: { type: string, nullable: true }
+        productCode: { type: string, nullable: true }
+    ProductPage:
+      type: object
+      required: [items, total, page, limit, totalPages]
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/ProductSummary" } }
+        total: { type: integer }
+        page: { type: integer }
+        limit: { type: integer }
+        totalPages: { type: integer }
+    Variant:
+      type: object
+      properties:
+        id: { type: integer }
+        size: { $ref: "#/components/schemas/Size" }
+        color: { type: string }
+        price: { type: integer }
+        stock: { type: integer }
+        imageUrl: { type: string, nullable: true }
+    ProductDetail:
+      allOf:
+        - { $ref: "#/components/schemas/ProductSummary" }
+        - type: object
+          properties:
+            category: { $ref: "#/components/schemas/Category" }
+            categories: { type: array, items: { $ref: "#/components/schemas/Category" } }
+            gender: { type: string, enum: [men, women, unisex, kids] }
+            shortDescription: { type: string, nullable: true }
+            description: { type: string, description: markdown }
+            verifiedDate: { type: string, format: date, nullable: true }
+            totalAuthScore: { type: integer }
+            ratingAverage: { type: number }
+            ratingCount: { type: integer }
+            images: { type: array, items: { type: string } }
+            colorGalleries: { type: array, items: { type: object, properties: { color: { type: string }, images: { type: array, items: { type: string } } } } }
+            variants: { type: array, items: { $ref: "#/components/schemas/Variant" } }
+    Filters:
+      type: object
+      properties:
+        brands: { type: array, items: { $ref: "#/components/schemas/BrandRef" } }
+        categories: { type: array, items: { $ref: "#/components/schemas/Category" } }
+        sizes: { type: array, items: { $ref: "#/components/schemas/Size" } }
+        conditions: { type: array, items: { type: object, properties: { code: { type: string }, label: { type: string } } } }
+        genders: { type: array, items: { type: object, properties: { code: { type: string }, label: { type: string } } } }
+    Banner: { type: object, properties: { id: { type: integer }, title: { type: string }, imageUrl: { type: string }, linkUrl: { type: string, nullable: true } } }
+    HomeResponse:
+      type: object
+      properties:
+        banners: { type: array, items: { $ref: "#/components/schemas/Banner" } }
+        brands: { type: array, items: { $ref: "#/components/schemas/BrandRef" } }
+        featured: { type: array, items: { $ref: "#/components/schemas/ProductSummary" } }
+    SiteSettings:
+      type: object
+      properties:
+        siteName: { type: string }
+        logoUrl: { type: string, nullable: true }
+        hotline: { type: string }
+        email: { type: string }
+        address: { type: string }
+        openHours: { type: string }
+        mapUrl: { type: string, nullable: true }
+        socialLinks: { type: object, properties: { facebook: { type: string }, instagram: { type: string }, tiktok: { type: string } } }
+        footerText: { type: string }
+        shippingPolicy: { type: string }
+        returnPolicy: { type: string }
+    ContactRequest:
+      type: object
+      required: [name, message]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 100 }
+        phone: { type: string, maxLength: 30 }
+        email: { type: string, format: email }
+        productSlug: { type: string }
+        message: { type: string, minLength: 5, maxLength: 2000 }

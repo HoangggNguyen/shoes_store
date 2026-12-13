@@ -1,0 +1,21 @@
+import Link from "next/link";
+import { formatVnd } from "@/lib/api";
+import type { ProductSummary } from "@/lib/types";
+
+export default function ProductCard({ p }: { p: ProductSummary }) {
+  const soldOut = p.totalStock === 0;
+  return (
+    <Link href={`/products/${p.slug}`} className="pcard">
+      <div className="img"><img src={p.thumbnailUrl} alt={p.name} loading="lazy" /></div>
+      {soldOut ? <span className="badge sold">Hết hàng</span> : p.isNewArrival && <span className="badge">Mới về</span>}
+      <div className="body">
+        <div className="name">{p.name}</div>
+        <div className="price">
+          {formatVnd(p.price)}
+          {p.originalPrice && p.originalPrice > p.price && <s>{formatVnd(p.originalPrice)}</s>}
+        </div>
+        <div className="meta">{p.conditionLabel}{p.availableSizes.length > 0 && ` · Size ${p.availableSizes.slice(0, 4).join(", ")}`}</div>
+      </div>
+    </Link>
+  );
+}
