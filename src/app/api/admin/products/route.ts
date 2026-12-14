@@ -2,7 +2,7 @@ import { type NextRequest } from "next/server";
 import { z } from "zod";
 import { requireAdmin } from "@/server/adminAuth";
 import { json, handleError } from "@/server/http";
-import { adminProductSchema, type AdminProductInput } from "@/server/query";
+import { adminProductSchema } from "@/server/query";
 import { adminProductRepository } from "@/server/repositories";
 import { generateSlug, ensureUniqueSlug } from "@/server/slug";
 
@@ -99,18 +99,15 @@ export async function POST(request: NextRequest) {
     if (!slug) {
       slug = generateSlug(data.name);
     }
+    if (!slug) return json({ message: "Vui lòng nhập đường dẫn sản phẩm hợp lệ" }, 400);
+    if (!data.categories.includes(data.category_id)) data.categories.push(data.category_id);
 
     // Check for unique slug
     if (await adminProductRepository.checkSlugExists(slug)) {
       return json({ message: "Slug đã tồn tại", fields: { slug: "Slug này đã được sử dụng" } }, 409);
     }
 
-    const id = await adminProductRepository.create({ ...data, slug });
-
-    // Add categories
-    if (data.categories && data.categories.length > 0) {
-      await adminProductRepository.updateCategories(id, data.categories);
-    }
+    const id = await adminProductRepository.createWithCategories({ ...data, slug });
 
     const product = await adminProductRepository.findById(id);
     return json({ id, ...product }, 201);

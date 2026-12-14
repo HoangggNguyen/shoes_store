@@ -86,6 +86,7 @@ export async function DELETE(
         409
       );
     }
+    if (await adminCategoryRepository.hasCampaigns(categoryId)) return json({ message: "Loại giày đang được dùng trong chiến dịch" }, 409);
 
     await adminCategoryRepository.delete(categoryId);
     return json({ message: "Loại giày đã bị xóa" });

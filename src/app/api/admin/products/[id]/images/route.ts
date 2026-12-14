@@ -1,10 +1,8 @@
 import { type NextRequest } from "next/server";
-import { z } from "zod";
 import { requireAdmin } from "@/server/adminAuth";
 import { json, handleError, notFound } from "@/server/http";
 import { adminImageSchema } from "@/server/query";
 import { adminImageRepository, adminProductRepository } from "@/server/repositories";
-import { createImageStorage } from "@/server/storage/ImageStorage";
 
 export const dynamic = "force-dynamic";
 
@@ -18,7 +16,7 @@ export async function GET(
     const productId = parseInt(id, 10);
 
     const product = await adminProductRepository.findById(productId);
-    if (!product) {
+    if (!product || product.deleted_at) {
       return notFound("Sản phẩm không tìm thấy");
     }
 
@@ -42,7 +40,7 @@ export async function POST(
     const productId = parseInt(id, 10);
 
     const product = await adminProductRepository.findById(productId);
-    if (!product) {
+    if (!product || product.deleted_at) {
       return notFound("Sản phẩm không tìm thấy");
     }
 

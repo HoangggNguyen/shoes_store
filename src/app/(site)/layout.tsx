@@ -3,7 +3,7 @@ import Footer from "@/components/layout/Footer";
 import { catalogService } from "@/server/catalogService";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const settings = await catalogService.siteSettings().catch(() => null);
+  const settings = await catalogService.siteSettings();
   return (
     <>
       <Header siteName={settings?.siteName ?? "ShoesStore"} />

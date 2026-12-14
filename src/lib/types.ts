@@ -8,6 +8,7 @@ export interface ProductSummary {
   name: string;
   brand: BrandRef;
   price: number;
+  regularPrice: number;
   originalPrice: number | null;
   thumbnailUrl: string;
   availableSizes: string[];
@@ -23,7 +24,7 @@ export interface ProductSummary {
 
 export interface ProductPage { items: ProductSummary[]; total: number; page: number; limit: number; totalPages: number }
 
-export interface Variant { id: number; size: Size; color: string; price: number; stock: number; imageUrl: string | null }
+export interface Variant { id: number; size: Size; color: string; price: number; regularPrice: number; stock: number; imageUrl: string | null }
 
 export interface ProductDetail extends ProductSummary {
   category: Category | null;

@@ -26,12 +26,10 @@ export async function PUT(
     });
     const { ids } = schema.parse(body);
 
-    // Verify all images belong to this product
-    for (const imageId of ids) {
-      const image = await adminImageRepository.findById(imageId);
-      if (!image || image.product_id !== productId) {
-        return notFound(`Ảnh ${imageId} không tồn tại hoặc không thuộc sản phẩm này`);
-      }
+    const existing = await adminImageRepository.list(productId);
+    const allowed = new Set(existing.map(image => Number(image.id)));
+    if (ids.length !== allowed.size || new Set(ids).size !== ids.length || ids.some(id => !allowed.has(id))) {
+      return json({ message: "Danh sách phải chứa đầy đủ ảnh của sản phẩm, không trùng lặp" }, 400);
     }
 
     await adminImageRepository.reorder(productId, ids);

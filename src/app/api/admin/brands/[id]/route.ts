@@ -86,6 +86,7 @@ export async function DELETE(
         409
       );
     }
+    if (await adminBrandRepository.hasCampaigns(brandId)) return json({ message: "Thương hiệu đang được dùng trong chiến dịch" }, 409);
 
     await adminBrandRepository.delete(brandId);
     return json({ message: "Thương hiệu đã bị xóa" });

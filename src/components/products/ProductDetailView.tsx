@@ -24,6 +24,7 @@ export default function ProductDetailView({ p }: { p: ProductDetail }) {
   const sizes = p.variants.filter((v) => v.color === color);
   const soldOut = p.totalStock === 0;
   const price = variant?.price ?? p.price;
+  const regularPrice = variant?.regularPrice ?? p.regularPrice;
   const max = Math.max(1, variant?.stock ?? 1);
   const contact = `/contact?product=${p.slug}`;
 
@@ -53,7 +54,8 @@ export default function ProductDetailView({ p }: { p: ProductDetail }) {
         <div>
           <span className="eyebrow">{p.brand.name}</span>
           <h1>{p.name}</h1>
-          <div className="price-lg">{formatVnd(price)}{p.originalPrice && <s>{formatVnd(p.originalPrice)}</s>}</div>
+          <div className="price-lg">{formatVnd(price)}{regularPrice > price ? <><s>{formatVnd(regularPrice)}</s> <span>-{Math.round((1 - price / regularPrice) * 100)}%</span></> :
+            p.originalPrice && p.originalPrice > price && <s>{formatVnd(p.originalPrice)}</s>}</div>
 
           <div className="info-box">
             <h2>Thông tin kiểm định</h2>

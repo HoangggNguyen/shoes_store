@@ -14,15 +14,17 @@ Spec: docs/spec-phase2-admin.md. Quy ước code hiện có: src/server (db.ts, 
 - [x] A8 Site công khai không bị ảnh hưởng (/, /products, /products/[slug], /contact vẫn 200)
 
 ## Wave B – Catalog admin (T-104..T-107)
-- [ ] B1 CRUD sản phẩm admin (list có tìm/lọc/phân trang, tạo, sửa, xóa mềm, bật/tắt is_active, is_featured, is_new_arrival); sản phẩm ẩn/xóa không hiện ở site công khai
-- [ ] B2 CRUD biến thể (size, màu, giá, tồn kho) trong trang sửa sản phẩm; validate zod
-- [ ] B3 Upload ảnh: kiểm MIME thật (magic bytes), ≤5MB, tên random, lưu `public/uploads/`, qua interface `ImageStorage`; từ chối file không hợp lệ (400)
-- [ ] B4 Quản lý ảnh: sắp xếp, chọn ảnh đại diện, gán theo màu, xóa (xóa cả file)
-- [ ] B5 CRUD Thương hiệu, Loại giày, Banner (thứ tự, bật/tắt, thời gian); cài đặt site (sửa -> footer/contact công khai đổi theo)
-- [ ] B6 Sale theo sản phẩm (sale_price + sale_start/sale_end) 
-- [ ] B7 Chiến dịch sale: CRUD, target theo sản phẩm/thương hiệu/loại giày, thời gian, bật/tắt, xem trước sản phẩm bị ảnh hưởng
+- [x] B1 CRUD sản phẩm admin (list có tìm/lọc/phân trang, tạo, sửa, xóa mềm, bật/tắt is_active, is_featured, is_new_arrival); sản phẩm ẩn/xóa không hiện ở site công khai
+- [x] B2 CRUD biến thể (size, màu, giá, tồn kho) trong trang sửa sản phẩm; validate zod
+- [x] B3 Upload ảnh: kiểm MIME thật (magic bytes), ≤5MB, tên random, lưu `public/uploads/`, qua interface `ImageStorage`; từ chối file không hợp lệ (400)
+- [x] B4 Quản lý ảnh: sắp xếp, chọn ảnh đại diện, gán theo màu, xóa (xóa cả file)
+- [x] B5 CRUD Thương hiệu, Loại giày, Banner (thứ tự, bật/tắt, thời gian); cài đặt site (sửa -> footer/contact công khai đổi theo)
+- [x] B6 Sale theo sản phẩm (sale_price + sale_start/sale_end)
+- [x] B7 Chiến dịch sale: CRUD, target theo sản phẩm/thương hiệu/loại giày, thời gian, bật/tắt, xem trước sản phẩm bị ảnh hưởng
 - [ ] B8 Hàm duy nhất `effectivePrice()` (src/server/pricing.ts) dùng cho listing, chi tiết, giỏ, đơn; quy tắc: lấy giá thấp nhất trong hạn; có unit test (hết hạn, chưa bắt đầu, trùng chiến dịch, giảm % và số tiền, không âm)
-- [ ] B9 Site công khai hiển thị giá sale + nhãn -X%; lọc/sắp xếp theo giá dùng giá hiệu lực
+- [x] B9 Site công khai hiển thị giá sale + nhãn -X%; lọc/sắp xếp theo giá dùng giá hiệu lực
+
+B8 chưa nghiệm thu: giỏ và đơn thuộc Wave C chưa tồn tại để tích hợp; catalog hiện dùng biểu thức SQL tương đương để lọc/sắp xếp trước phân trang, chưa dùng duy nhất hàm TypeScript. Cần thống nhất nguồn tính giá và kiểm thử lại khi thực hiện Wave C.
 
 ## Wave C – Giỏ hàng, Đặt hàng, Quản lý đơn (T-108..T-111)
 - [ ] C1 API giỏ: GET/POST/PATCH/DELETE /api/cart, cookie `cart_token` httpOnly; kiểm tồn kho; giá lấy từ effectivePrice ở server (không tin client)

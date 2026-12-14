@@ -3,7 +3,7 @@ import { requireAdmin } from "@/server/adminAuth";
 import { json, handleError, notFound } from "@/server/http";
 import { adminProductSchema } from "@/server/query";
 import { adminProductRepository } from "@/server/repositories";
-import { generateSlug, ensureUniqueSlug } from "@/server/slug";
+import { generateSlug } from "@/server/slug";
 
 export const dynamic = "force-dynamic";
 
@@ -17,7 +17,7 @@ export async function GET(
     const productId = parseInt(id, 10);
 
     const details = await adminProductRepository.findByIdWithDetails(productId);
-    if (!details) {
+    if (!details || details.product.deleted_at) {
       return notFound("Sản phẩm không tìm thấy");
     }
 
@@ -41,10 +41,12 @@ export async function PUT(
 
     const body = await request.json();
     const data = adminProductSchema.parse(body);
+    data.slug = data.slug || generateSlug(data.name);
+    if (!data.slug) return json({ message: "Vui lòng nhập đường dẫn sản phẩm hợp lệ" }, 400);
 
     // Check if product exists
     const existing = await adminProductRepository.findById(productId);
-    if (!existing) {
+    if (!existing || existing.deleted_at) {
       return notFound("Sản phẩm không tìm thấy");
     }
 
@@ -55,12 +57,8 @@ export async function PUT(
       }
     }
 
-    await adminProductRepository.update(productId, data);
-
-    // Update categories if provided
-    if ('categories' in body) {
-      await adminProductRepository.updateCategories(productId, data.categories || []);
-    }
+    if (!data.categories.includes(data.category_id)) data.categories.push(data.category_id);
+    await adminProductRepository.updateWithCategories(productId, data);
 
     const updated = await adminProductRepository.findById(productId);
     return json(updated);
@@ -82,7 +80,7 @@ export async function DELETE(
     const productId = parseInt(id, 10);
 
     const existing = await adminProductRepository.findById(productId);
-    if (!existing) {
+    if (!existing || existing.deleted_at) {
       return notFound("Sản phẩm không tìm thấy");
     }
 

@@ -12,7 +12,8 @@ export default function ProductCard({ p }: { p: ProductSummary }) {
         <div className="name">{p.name}</div>
         <div className="price">
           {formatVnd(p.price)}
-          {p.originalPrice && p.originalPrice > p.price && <s>{formatVnd(p.originalPrice)}</s>}
+          {p.regularPrice > p.price ? <><s>{formatVnd(p.regularPrice)}</s> <span>-{Math.round((1 - p.price / p.regularPrice) * 100)}%</span></> :
+            p.originalPrice && p.originalPrice > p.price && <s>{formatVnd(p.originalPrice)}</s>}
         </div>
         <div className="meta">{p.conditionLabel}{p.availableSizes.length > 0 && ` · Size ${p.availableSizes.slice(0, 4).join(", ")}`}</div>
       </div>

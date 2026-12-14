@@ -3,6 +3,9 @@ import { requireAdmin } from "@/server/adminAuth";
 import { json, handleError, notFound } from "@/server/http";
 import { adminImageRepository } from "@/server/repositories";
 import { createImageStorage } from "@/server/storage/ImageStorage";
+import { z } from "zod";
+import { getPool } from "@/server/db";
+import type { RowDataPacket } from "mysql2";
 
 export const dynamic = "force-dynamic";
 
@@ -20,13 +23,13 @@ export async function PATCH(
       return notFound("Ảnh không tìm thấy");
     }
 
-    const body = await request.json();
+    const body = z.object({
+      color: z.string().trim().max(50).nullable().optional(),
+      label: z.string().trim().max(100).nullable().optional(),
+      sort_order: z.number().int().min(0).optional(),
+    }).strict().parse(await request.json());
     
-    await adminImageRepository.update(id, {
-      color: body.color !== undefined ? body.color : undefined,
-      label: body.label !== undefined ? body.label : undefined,
-      sort_order: body.sort_order !== undefined ? body.sort_order : undefined,
-    });
+    await adminImageRepository.update(id, body);
 
     const updated = await adminImageRepository.findById(id);
     return json(updated);
@@ -52,16 +55,21 @@ export async function DELETE(
       return notFound("Ảnh không tìm thấy");
     }
 
-    // Delete file if it's under /uploads/
     if (image.url && image.url.startsWith("/uploads/")) {
-      try {
-        const storage = createImageStorage();
-        await storage.remove(image.url);
-      } catch (err) {
-        console.warn("Failed to delete file from storage:", err);
-      }
+      const [references] = await getPool().query<RowDataPacket[]>(
+        `SELECT (SELECT COUNT(*) FROM product_images WHERE url = ? AND id <> ?)
+          + (SELECT COUNT(*) FROM products WHERE thumbnail_url = ? AND id <> ?)
+          + (SELECT COUNT(*) FROM product_variants WHERE image_url = ?)
+          + (SELECT COUNT(*) FROM banners WHERE image_url = ?)
+          + (SELECT COUNT(*) FROM brands WHERE logo_url = ?)
+          + (SELECT COUNT(*) FROM site_settings WHERE logo_url = ?) AS total`,
+        [image.url, id, image.url, image.product_id, image.url, image.url, image.url, image.url]
+      );
+      if (Number(references[0].total) > 0) return json({ message: "Ảnh đang được sử dụng ở nơi khác" }, 409);
+      await createImageStorage().remove(image.url);
     }
 
+    await getPool().execute("UPDATE products SET thumbnail_url = NULL WHERE id = ? AND thumbnail_url = ?", [image.product_id, image.url]);
     await adminImageRepository.delete(id);
     return json({ message: "Ảnh đã bị xóa" });
   } catch (e) {

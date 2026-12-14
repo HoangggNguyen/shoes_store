@@ -111,7 +111,9 @@ CREATE TABLE banners (
   link_url   VARCHAR(500) NULL,
   position   VARCHAR(50) NOT NULL DEFAULT 'home_hero',
   sort_order INT NOT NULL DEFAULT 0,
-  is_active  TINYINT(1) NOT NULL DEFAULT 1
+  is_active  TINYINT(1) NOT NULL DEFAULT 1,
+  start_at   DATETIME NULL,
+  end_at     DATETIME NULL
 ) ENGINE=InnoDB;
 
 -- Single-row store configuration used by header/footer/contact page.

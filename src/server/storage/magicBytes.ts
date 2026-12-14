@@ -14,8 +14,8 @@ export function detectImageType(buffer: Buffer): MagicByteResult {
     return { valid: true, ext: 'jpg', mimeType: 'image/jpeg' };
   }
 
-  // PNG: 89 50 4E 47
-  if (buffer[0] === 0x89 && buffer[1] === 0x50 && buffer[2] === 0x4e && buffer[3] === 0x47) {
+  // PNG's full eight-byte signature
+  if (buffer.length >= 8 && buffer.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) {
     return { valid: true, ext: 'png', mimeType: 'image/png' };
   }
 

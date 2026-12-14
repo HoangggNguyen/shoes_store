@@ -24,6 +24,15 @@ npm run admin:create -- <email> <password>  # Tạo tài khoản admin khác
 
 Truy cập admin: http://localhost:3000/admin/login
 
+Ảnh tải lên qua API admin phải là JPEG, PNG hoặc WebP, tối đa 5 MiB.
+Ảnh được thu nhỏ tối đa 1600 × 1600 và lưu dạng WebP trong `public/uploads/`;
+hãy sao lưu thư mục này và dùng bộ nhớ bền vững khi triển khai.
+
+Giá khuyến mãi sản phẩm và chiến dịch được tính theo thời gian UTC: bắt đầu có hiệu lực,
+kết thúc không còn hiệu lực; giá thấp nhất được chọn và không âm. Với biến thể có giá riêng,
+chiến dịch tính trên giá riêng và giá khuyến mãi sản phẩm là mức giá tuyệt đối. Giá phần trăm
+được làm tròn đến đồng. Giá lọc và sắp xếp được tính trong MySQL trước phân trang.
+
 ## Env (`.env`, xem `.env.example`)
 
 `DB_HOST, DB_PORT=3307, DB_USER=shoes, DB_PASSWORD=shoespass, DB_NAME=shoes_store, DB_ALLOW_PUBLIC_KEY=true` (chỉ cho Docker local).
@@ -36,4 +45,5 @@ Truy cập admin: http://localhost:3000/admin/login
 
 ## Ngoài phạm vi
 
-Giỏ hàng, thanh toán, yêu thích, đăng nhập, "pass giày". Nút MUA NGAY / Thêm vào giỏ chuyển tới `/contact?product=<slug>`.
+Giỏ hàng, đặt hàng, thanh toán, tài khoản khách, yêu thích và "pass giày" chưa được triển khai.
+Nút MUA NGAY / Thêm vào giỏ hiện chuyển tới `/contact?product=<slug>`.

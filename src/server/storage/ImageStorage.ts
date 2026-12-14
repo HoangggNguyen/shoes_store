@@ -15,12 +15,8 @@ export class LocalImageStorage implements ImageStorage {
   }
 
   async save(buffer: Buffer, ext: string): Promise<{ url: string; path: string }> {
-    // Create upload dir if it doesn't exist
-    try {
-      await fs.mkdir(this.uploadDir, { recursive: true });
-    } catch (err) {
-      // dir may already exist
-    }
+    await fs.mkdir(this.uploadDir, { recursive: true });
+    if (!/^(jpg|png|webp)$/.test(ext)) throw new Error('Invalid image extension');
 
     const filename = `${randomUUID()}.${ext}`;
     const filePath = join(this.uploadDir, filename);
@@ -35,7 +31,7 @@ export class LocalImageStorage implements ImageStorage {
 
   async remove(url: string): Promise<void> {
     // Only allow removing files from /uploads/
-    if (!url.startsWith('/uploads/')) {
+    if (!/^\/uploads\/[a-f0-9-]{36}\.(jpg|png|webp)$/.test(url)) {
       throw new Error('Invalid URL');
     }
 
@@ -45,12 +41,7 @@ export class LocalImageStorage implements ImageStorage {
     }
 
     const filePath = join(this.uploadDir, filename);
-    try {
-      await fs.unlink(filePath);
-    } catch (err) {
-      // File may already be deleted or not exist
-      console.warn(`Failed to delete file: ${filePath}`, err);
-    }
+    await fs.unlink(filePath);
   }
 }
 

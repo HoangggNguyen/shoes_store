@@ -1,11 +1,13 @@
-import type { RowDataPacket } from "mysql2";
+import type { RowDataPacket, PoolConnection } from "mysql2/promise";
 import { getPool } from "./db";
 import type { BuiltQuery } from "./query";
 import type { Row } from "./mappers";
+import { effectivePriceSql } from "./pricing";
 
 const SUMMARY_SELECT = `
   SELECT p.*, b.name AS brand_name, b.slug AS brand_slug, b.logo_url AS brand_logo,
-         COALESCE((SELECT SUM(v.stock) FROM product_variants v WHERE v.product_id = p.id), 0) AS total_stock
+         COALESCE((SELECT SUM(v.stock) FROM product_variants v WHERE v.product_id = p.id), 0) AS total_stock,
+         ${effectivePriceSql("p.price")} AS effective_price
   FROM products p JOIN brands b ON b.id = p.brand_id`;
 
 async function query<T extends Row = Row>(sql: string, args: unknown[] = []): Promise<T[]> {
@@ -51,7 +53,8 @@ export const productRepository = {
 
   variants: (productId: number) =>
     query(
-      `SELECT v.id, v.color, v.stock, COALESCE(v.price, p.price) AS price, v.image_url, s.label, s.eu, s.us, s.cm
+      `SELECT v.id, v.color, v.stock, COALESCE(v.price, p.price) AS regular_price,
+       ${effectivePriceSql("COALESCE(v.price, p.price)")} AS price, v.image_url, s.label, s.eu, s.us, s.cm
        FROM product_variants v JOIN sizes s ON s.id = v.size_id JOIN products p ON p.id = v.product_id
        WHERE v.product_id = ? ORDER BY v.color, s.sort_order`,
       [productId],
@@ -102,28 +105,31 @@ export const adminProductRepository = {
     return rows.length > 0;
   },
 
-  async create(data: any) {
-    const pool = getPool();
+  async create(data: any, connection?: PoolConnection) {
+    const pool = connection ?? getPool();
     const [res] = await pool.execute<any>(
       `INSERT INTO products (
         name, slug, brand_id, category_id, product_code, short_description, description,
         gender, price, original_price, condition_code, inventory_type, is_authenticated,
-        total_auth_score, verified_date, is_active, is_featured, is_new_arrival, is_best_seller
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        total_auth_score, verified_date, is_active, is_featured, is_new_arrival, is_best_seller,
+        sale_price, sale_start, sale_end
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         data.name, data.slug, data.brand_id, data.category_id, data.product_code || null,
         data.short_description || null, data.description || null, data.gender || 'unisex',
-        data.price, data.original_price || null, data.condition_code || 'NEW',
+        data.price, data.original_price ?? null, data.condition_code || 'NEW',
         data.inventory_type || 'new100', data.is_authenticated ? 1 : 0,
         data.total_auth_score || 0, data.verified_date || null, data.is_active ? 1 : 0,
         data.is_featured ? 1 : 0, data.is_new_arrival ? 1 : 0, data.is_best_seller ? 1 : 0,
+        data.sale_price ?? null, data.sale_start?.slice(0, 19).replace("T", " ") ?? null,
+        data.sale_end?.slice(0, 19).replace("T", " ") ?? null,
       ]
     );
     return res.insertId;
   },
 
-  async update(id: number, data: any) {
-    const pool = getPool();
+  async update(id: number, data: any, connection?: PoolConnection) {
+    const pool = connection ?? getPool();
     const fields: string[] = [];
     const values: any[] = [];
     
@@ -131,7 +137,7 @@ export const adminProductRepository = {
       'name', 'slug', 'brand_id', 'category_id', 'product_code', 'short_description',
       'description', 'gender', 'price', 'original_price', 'condition_code', 'inventory_type',
       'is_authenticated', 'total_auth_score', 'verified_date', 'is_active', 'is_featured',
-      'is_new_arrival', 'is_best_seller'
+      'is_new_arrival', 'is_best_seller', 'sale_price', 'sale_start', 'sale_end'
     ];
 
     for (const field of fieldsToUpdate) {
@@ -140,6 +146,8 @@ export const adminProductRepository = {
         const val = data[field];
         if (typeof val === 'boolean') {
           values.push(val ? 1 : 0);
+        } else if ((field === 'sale_start' || field === 'sale_end') && val) {
+          values.push(val.slice(0, 19).replace("T", " "));
         } else {
           values.push(val ?? null);
         }
@@ -163,8 +171,8 @@ export const adminProductRepository = {
     );
   },
 
-  async updateCategories(productId: number, categoryIds: number[]) {
-    const pool = getPool();
+  async updateCategories(productId: number, categoryIds: number[], connection?: PoolConnection) {
+    const pool = connection ?? getPool();
     await pool.execute(`DELETE FROM product_categories WHERE product_id = ?`, [productId]);
     
     if (categoryIds.length > 0) {
@@ -176,6 +184,31 @@ export const adminProductRepository = {
         );
       }
     }
+  },
+  async createWithCategories(data: any) {
+    const connection = await getPool().getConnection();
+    try {
+      await connection.beginTransaction();
+      const id = await this.create(data, connection);
+      await this.updateCategories(id, [...new Set<number>(data.categories)], connection);
+      await connection.commit();
+      return id;
+    } catch (error) {
+      await connection.rollback();
+      throw error;
+    } finally { connection.release(); }
+  },
+  async updateWithCategories(id: number, data: any) {
+    const connection = await getPool().getConnection();
+    try {
+      await connection.beginTransaction();
+      await this.update(id, data, connection);
+      await this.updateCategories(id, [...new Set<number>(data.categories)], connection);
+      await connection.commit();
+    } catch (error) {
+      await connection.rollback();
+      throw error;
+    } finally { connection.release(); }
   },
 };
 
@@ -199,7 +232,7 @@ export const adminVariantRepository = {
     const [res] = await pool.execute<any>(
       `INSERT INTO product_variants (product_id, size_id, color, price, stock, image_url)
        VALUES (?, ?, ?, ?, ?, ?)`,
-      [data.product_id, data.size_id, data.color, data.price || null, data.stock, data.image_url || null]
+      [data.product_id, data.size_id, data.color, data.price ?? null, data.stock, data.image_url || null]
     );
     return res.insertId;
   },
@@ -211,7 +244,7 @@ export const adminVariantRepository = {
 
     if ('size_id' in data) { updates.push('size_id = ?'); values.push(data.size_id); }
     if ('color' in data) { updates.push('color = ?'); values.push(data.color); }
-    if ('price' in data) { updates.push('price = ?'); values.push(data.price || null); }
+    if ('price' in data) { updates.push('price = ?'); values.push(data.price ?? null); }
     if ('stock' in data) { updates.push('stock = ?'); values.push(data.stock); }
     if ('image_url' in data) { updates.push('image_url = ?'); values.push(data.image_url || null); }
 
@@ -300,13 +333,17 @@ export const adminImageRepository = {
   },
 
   async reorder(productId: number, imageIds: number[]) {
-    const pool = getPool();
-    for (let i = 0; i < imageIds.length; i++) {
-      await pool.execute(
-        `UPDATE product_images SET sort_order = ? WHERE id = ? AND product_id = ?`,
-        [i, imageIds[i], productId]
-      );
-    }
+    const connection = await getPool().getConnection();
+    try {
+      await connection.beginTransaction();
+      for (let i = 0; i < imageIds.length; i++) {
+        await connection.execute("UPDATE product_images SET sort_order = ? WHERE id = ? AND product_id = ?", [i, imageIds[i], productId]);
+      }
+      await connection.commit();
+    } catch (error) {
+      await connection.rollback();
+      throw error;
+    } finally { connection.release(); }
   },
 };
 
@@ -336,7 +373,7 @@ export const adminBrandRepository = {
     const values: any[] = [];
 
     if ('name' in data) { updates.push('name = ?'); values.push(data.name); }
-    if ('slug' in data) { updates.push('slug = ?'); values.push(data.slug); }
+    if (data.slug !== undefined) { updates.push('slug = ?'); values.push(data.slug); }
     if ('logo_url' in data) { updates.push('logo_url = ?'); values.push(data.logo_url || null); }
     if ('description' in data) { updates.push('description = ?'); values.push(data.description || null); }
     if ('is_active' in data) { updates.push('is_active = ?'); values.push(data.is_active ? 1 : 0); }
@@ -368,6 +405,9 @@ export const adminBrandRepository = {
     const rows = await query(`SELECT 1 FROM products WHERE brand_id = ? LIMIT 1`, [id]);
     return rows.length > 0;
   },
+  async hasCampaigns(id: number): Promise<boolean> {
+    return (await query(`SELECT 1 FROM sale_campaign_targets WHERE target_type = 'brand' AND target_id = ? LIMIT 1`, [id])).length > 0;
+  },
 };
 
 export const adminCategoryRepository = {
@@ -395,7 +435,7 @@ export const adminCategoryRepository = {
     const values: any[] = [];
 
     if ('name' in data) { updates.push('name = ?'); values.push(data.name); }
-    if ('slug' in data) { updates.push('slug = ?'); values.push(data.slug); }
+    if (data.slug !== undefined) { updates.push('slug = ?'); values.push(data.slug); }
 
     if (updates.length === 0) return;
     values.push(id);
@@ -421,14 +461,17 @@ export const adminCategoryRepository = {
   },
 
   async hasProducts(id: number): Promise<boolean> {
-    const rows = await query(`SELECT 1 FROM product_categories WHERE category_id = ? LIMIT 1`, [id]);
+    const rows = await query(`SELECT 1 FROM products WHERE category_id = ? UNION ALL SELECT 1 FROM product_categories WHERE category_id = ? LIMIT 1`, [id, id]);
     return rows.length > 0;
+  },
+  async hasCampaigns(id: number): Promise<boolean> {
+    return (await query(`SELECT 1 FROM sale_campaign_targets WHERE target_type = 'category' AND target_id = ? LIMIT 1`, [id])).length > 0;
   },
 };
 
 export const adminBannerRepository = {
   async list() {
-    return query(`SELECT id, title, image_url, link_url, sort_order, is_active FROM banners ORDER BY sort_order, id`);
+    return query(`SELECT id, title, image_url, link_url, sort_order, is_active, start_at, end_at FROM banners ORDER BY sort_order, id`);
   },
 
   async findById(id: number) {
@@ -439,9 +482,9 @@ export const adminBannerRepository = {
   async create(data: any) {
     const pool = getPool();
     const [res] = await pool.execute<any>(
-      `INSERT INTO banners (title, image_url, link_url, sort_order, is_active)
-       VALUES (?, ?, ?, ?, ?)`,
-      [data.title, data.image_url, data.link_url || null, data.sort_order || 0, data.is_active ? 1 : 0]
+      `INSERT INTO banners (title, image_url, link_url, sort_order, is_active, start_at, end_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+      [data.title, data.image_url, data.link_url || null, data.sort_order || 0, data.is_active ? 1 : 0, data.start_at?.slice(0, 19).replace("T", " ") ?? null, data.end_at?.slice(0, 19).replace("T", " ") ?? null]
     );
     return res.insertId;
   },
@@ -456,6 +499,8 @@ export const adminBannerRepository = {
     if ('link_url' in data) { updates.push('link_url = ?'); values.push(data.link_url || null); }
     if ('sort_order' in data) { updates.push('sort_order = ?'); values.push(data.sort_order); }
     if ('is_active' in data) { updates.push('is_active = ?'); values.push(data.is_active ? 1 : 0); }
+    if ('start_at' in data) { updates.push('start_at = ?'); values.push(data.start_at?.slice(0, 19).replace("T", " ") ?? null); }
+    if ('end_at' in data) { updates.push('end_at = ?'); values.push(data.end_at?.slice(0, 19).replace("T", " ") ?? null); }
 
     if (updates.length === 0) return;
     values.push(id);
@@ -473,7 +518,7 @@ export const adminBannerRepository = {
 };
 
 export const siteRepository = {
-  banners: () => query("SELECT id, title, image_url, link_url FROM banners WHERE is_active = 1 ORDER BY sort_order, id"),
+  banners: () => query("SELECT id, title, image_url, link_url FROM banners WHERE is_active = 1 AND (start_at IS NULL OR start_at <= UTC_TIMESTAMP()) AND (end_at IS NULL OR end_at > UTC_TIMESTAMP()) ORDER BY sort_order, id"),
   brands: () => query("SELECT id, name, slug, logo_url AS brand_logo FROM brands WHERE is_active = 1 ORDER BY name"),
   categories: () => query("SELECT id, name, slug FROM categories ORDER BY id"),
   sizes: () => query("SELECT label, eu, us, cm FROM sizes ORDER BY sort_order"),
