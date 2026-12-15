@@ -4,7 +4,8 @@ import { json, handleError } from "@/server/http";
 import { createImageStorage } from "@/server/storage/ImageStorage";
 import { detectImageType } from "@/server/storage/magicBytes";
 import { processImage } from "@/server/storage/processImage";
-import { adminImageRepository, adminProductRepository } from "@/server/repositories";
+import { adminProductRepository } from "@/server/repositories";
+import { assertCanAddImage, insertImageLimited } from "@/server/imageService";
 import { z } from "zod";
 
 export const dynamic = "force-dynamic";
@@ -23,6 +24,8 @@ export async function POST(request: NextRequest) {
       const product = await adminProductRepository.findById(productId);
       if (!product || product.deleted_at) return json({ message: "Sản phẩm không tìm thấy" }, 404);
     }
+
+    if (productId !== null) await assertCanAddImage(productId);
 
     if (!file || !(file instanceof File)) {
       return json({ message: "No file provided", fields: { file: "Vui lòng chọn file" } }, 400);
@@ -60,7 +63,7 @@ export async function POST(request: NextRequest) {
     const { url } = await storage.save(processed, "webp");
     if (productId !== null) {
       try {
-        await adminImageRepository.create({ product_id: productId, url });
+        await insertImageLimited({ product_id: productId, url });
       } catch (error) {
         try { await storage.remove(url); }
         catch (cleanupError) { throw new AggregateError([error, cleanupError], "Không thể gắn ảnh hoặc xóa file tải lên"); }

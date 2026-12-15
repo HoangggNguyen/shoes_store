@@ -107,7 +107,8 @@ export async function POST(request: NextRequest) {
       return json({ message: "Slug đã tồn tại", fields: { slug: "Slug này đã được sử dụng" } }, 409);
     }
 
-    const id = await adminProductRepository.createWithCategories({ ...data, slug });
+    // A new product has no images yet, so it starts hidden until it has at least 6.
+    const id = await adminProductRepository.createWithCategories({ ...data, slug, is_active: false });
 
     const product = await adminProductRepository.findById(id);
     return json({ id, ...product }, 201);

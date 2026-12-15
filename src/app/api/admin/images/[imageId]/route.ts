@@ -2,6 +2,7 @@ import { type NextRequest } from "next/server";
 import { requireAdmin } from "@/server/adminAuth";
 import { json, handleError, notFound } from "@/server/http";
 import { adminImageRepository } from "@/server/repositories";
+import { assertCanRemoveImage } from "@/server/imageService";
 import { createImageStorage } from "@/server/storage/ImageStorage";
 import { z } from "zod";
 import { getPool } from "@/server/db";
@@ -54,6 +55,8 @@ export async function DELETE(
     if (!image) {
       return notFound("Ảnh không tìm thấy");
     }
+
+    await assertCanRemoveImage(image.product_id);
 
     if (image.url && image.url.startsWith("/uploads/")) {
       const [references] = await getPool().query<RowDataPacket[]>(

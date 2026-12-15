@@ -1,0 +1,26 @@
+﻿STT,Giai đoạn,Hạng mục,Mô tả,Trạng thái,Ngày công,Đơn giá (VND),Thành tiền (VND)
+1,Phase 1: Web công khai,Khởi tạo dự án và cơ sở dữ liệu,"Cấu trúc dự án Next.js, schema MySQL, dữ liệu mẫu",Đã xong,0.5,1000000,=F2*G2
+2,Phase 1: Web công khai,Trang chủ,"Banner, thẻ cam kết, lưới thương hiệu, sản phẩm nổi bật có bộ lọc nhanh",Đã xong,0.5,1000000,=F3*G3
+3,Phase 1: Web công khai,Danh sách sản phẩm,"Tìm kiếm, lọc theo thương hiệu/size/tình trạng/giá, sắp xếp, phân trang",Đã xong,1,1000000,=F4*G4
+4,Phase 1: Web công khai,Chi tiết sản phẩm,"Gallery ảnh, chọn màu và size, giá, thông tin kiểm định, mô tả, sản phẩm liên quan",Đã xong,1,1000000,=F5*G5
+5,Phase 1: Web công khai,Trang liên hệ,"Thông tin cửa hàng, form gửi tin nhắn",Đã xong,0.25,1000000,=F6*G6
+6,Phase 1: Web công khai,Giao diện chung,"Header, footer, dark mode, responsive",Đã xong,0.75,1000000,=F7*G7
+7,Phase 2A: Đăng nhập và khung quản trị,Migration và tạo tài khoản admin,"Cập nhật CSDL, lệnh tạo tài khoản quản trị",Đã xong,0.5,1000000,=F8*G8
+8,Phase 2A: Đăng nhập và khung quản trị,Đăng nhập quản trị và bảo mật,"Đăng nhập, giới hạn đăng nhập sai, chống CSRF, chặn truy cập khi chưa đăng nhập",Đã xong,1,1000000,=F9*G9
+9,Phase 2A: Đăng nhập và khung quản trị,Giao diện trang quản trị,"Menu bên trái, trang đăng nhập, nút đăng xuất",Đã xong,0.5,1000000,=F10*G10
+10,Phase 2B: Quản trị sản phẩm,Quản lý sản phẩm và biến thể,"Thêm/sửa/xóa, bật/tắt hiển thị, đánh dấu mới về/nổi bật, size, màu, giá, tồn kho",Chưa làm,1.5,1000000,=F11*G11
+11,Phase 2B: Quản trị sản phẩm,Upload và quản lý hình ảnh,"Tải nhiều ảnh, sắp xếp, chọn ảnh đại diện, gán ảnh theo màu, xóa",Chưa làm,1.25,1000000,=F12*G12
+12,Phase 2B: Quản trị sản phẩm,"Thương hiệu, loại giày, banner, cài đặt site","Quản lý danh mục, banner trang chủ, thông tin cửa hàng hiển thị ra website",Chưa làm,0.75,1000000,=F13*G13
+13,Phase 2B: Quản trị sản phẩm,Giảm giá và chiến dịch sale,"Giá sale theo sản phẩm, chiến dịch theo thương hiệu/loại giày, thời gian áp dụng, xem trước",Chưa làm,1.5,1000000,=F14*G14
+14,Phase 2B: Quản trị sản phẩm,Hiển thị giá sale trên website,"Giá gạch, nhãn phần trăm giảm, lọc và sắp xếp theo giá sau giảm",Chưa làm,0.5,1000000,=F15*G15
+15,Phase 2C: Giỏ hàng và đơn hàng,Giỏ hàng,"Thêm vào giỏ, đổi số lượng, xóa, kiểm tra tồn kho, biểu tượng giỏ ở header",Chưa làm,1.5,1000000,=F16*G16
+16,Phase 2C: Giỏ hàng và đơn hàng,Đặt hàng và tra cứu đơn,"Form đặt hàng COD/nhận tại shop, mã đơn, trang thành công, tra cứu bằng mã đơn và số điện thoại, chống spam",Chưa làm,2,1000000,=F17*G17
+17,Phase 2C: Giỏ hàng và đơn hàng,Quản lý đơn hàng trong admin,"Danh sách, lọc, chi tiết, đổi trạng thái, hủy đơn, ghi chú nội bộ, trừ/hoàn tồn kho, lịch sử trạng thái",Chưa làm,1.5,1000000,=F18*G18
+18,Phase 2C: Giỏ hàng và đơn hàng,"Thông báo đơn mới, dashboard, hộp thư liên hệ","Số đơn mới trên menu, thống kê doanh thu, sản phẩm sắp hết, quản lý tin nhắn liên hệ",Chưa làm,1,1000000,=F19*G19
+19,Phase 2C: Giỏ hàng và đơn hàng,Kiểm thử tự động,"Test tính giá sale, chuyển trạng thái đơn, mã đơn, trừ/hoàn tồn kho",Chưa làm,1,1000000,=F20*G20
+20,Hoàn thiện,Kiểm thử và tài liệu,"Kiểm tra trên trình duyệt, sửa lỗi, tài liệu hướng dẫn sử dụng",Chưa làm,3,1000000,=F21*G21
+21,Triển khai,Triển khai lên máy chủ,"Cài đặt VPS, Nginx, HTTPS, chạy tự động, sao lưu dữ liệu",Chưa làm,1,1000000,=F22*G22
+22,Phase 2C: Giỏ hàng và đơn hàng,Gửi đơn hàng tới Zalo của shop,"Khi khách đặt hàng, nội dung đơn (mã đơn, sản phẩm, size, màu, giá, thông tin khách) được soạn sẵn và gửi tới Zalo của shop",Chưa làm,1,1000000,=F23*G23
+23,Phase 2B: Quản trị sản phẩm,Giới hạn số ảnh mỗi sản phẩm,"Mỗi sản phẩm tối thiểu 6 ảnh và tối đa 12 ảnh, tự động nén ảnh để tiết kiệm dung lượng",Chưa làm,0.5,1000000,=F24*G24
+24,Dự phòng,Dự phòng thay đổi yêu cầu,Khoảng 15% tổng ngày công,Chưa làm,4,1000000,=F25*G25
+,,TỔNG CỘNG,,,=SUM(F2:F25),,=SUM(H2:H25)

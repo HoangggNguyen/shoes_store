@@ -6,7 +6,7 @@ const fields = [
   ["site_name", "Tên cửa hàng"], ["logo_url", "URL logo"], ["hotline", "Hotline"],
   ["email", "Email"], ["address", "Địa chỉ"], ["open_hours", "Giờ mở cửa"],
   ["map_url", "URL bản đồ"], ["facebook_url", "Facebook"], ["instagram_url", "Instagram"],
-  ["tiktok_url", "TikTok"], ["footer_text", "Chân trang"], ["shipping_policy", "Chính sách giao hàng"],
+  ["tiktok_url", "TikTok"], ["zalo_phone", "Số Zalo nhận đơn"], ["footer_text", "Chân trang"], ["shipping_policy", "Chính sách giao hàng"],
   ["return_policy", "Chính sách đổi trả"],
 ] as const;
 

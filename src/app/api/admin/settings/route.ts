@@ -41,9 +41,9 @@ export async function PUT(request: NextRequest) {
     if (!existing || (existing as any[]).length === 0) {
       // Create new settings row
       await pool.execute(
-        `INSERT INTO site_settings (id, site_name, logo_url, hotline, email, address, open_hours, map_url, footer_text, shipping_policy, return_policy, facebook_url, instagram_url, tiktok_url)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-        [1, data.site_name || null, data.logo_url || null, data.hotline || null, data.email || null, data.address || null, data.open_hours || null, data.map_url || null, data.footer_text || null, data.shipping_policy || null, data.return_policy || null, data.facebook_url || null, data.instagram_url || null, data.tiktok_url || null]
+        `INSERT INTO site_settings (id, site_name, logo_url, hotline, email, address, open_hours, map_url, footer_text, shipping_policy, return_policy, facebook_url, instagram_url, tiktok_url, zalo_phone)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [1, data.site_name || null, data.logo_url || null, data.hotline || null, data.email || null, data.address || null, data.open_hours || null, data.map_url || null, data.footer_text || null, data.shipping_policy || null, data.return_policy || null, data.facebook_url || null, data.instagram_url || null, data.tiktok_url || null, data.zalo_phone || null]
       );
     } else {
       // Update existing
@@ -63,6 +63,7 @@ export async function PUT(request: NextRequest) {
       if (data.facebook_url !== undefined) { fields.push('facebook_url = ?'); values.push(data.facebook_url || null); }
       if (data.instagram_url !== undefined) { fields.push('instagram_url = ?'); values.push(data.instagram_url || null); }
       if (data.tiktok_url !== undefined) { fields.push('tiktok_url = ?'); values.push(data.tiktok_url || null); }
+      if (data.zalo_phone !== undefined) { fields.push('zalo_phone = ?'); values.push(data.zalo_phone || null); }
 
       if (fields.length > 0) {
         values.push(1);

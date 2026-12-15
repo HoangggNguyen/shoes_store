@@ -97,6 +97,7 @@ export default function ProductForm({ productId }: { productId?: number }) {
   if (error && !brands.length) return <p role="alert" className="notice bad">{error}</p>;
   return <form onSubmit={submit} style={{ display: "grid", gap: 12, maxWidth: 700, marginBottom: 32 }}>
     <h2>{productId ? "Thông tin sản phẩm" : "Thêm sản phẩm"}</h2>
+    {!productId && <p className="muted">Sản phẩm mới ở trạng thái ẩn. Sau khi tải đủ tối thiểu 6 ảnh (tối đa 12), bật "Hiển thị" để đăng lên website.</p>}
     {error && <p role="alert" className="notice bad">{error}</p>}
     {success && <p role="status" className="notice ok">{success}</p>}
     <label className="field">Tên sản phẩm<input required maxLength={200} value={form.name} onChange={e => change("name", e.target.value)} /></label>

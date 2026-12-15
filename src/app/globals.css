@@ -112,7 +112,42 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .fab { position: fixed; right: 20px; bottom: 20px; width: 52px; height: 52px; border-radius: 50%; background: var(--primary); color: var(--primary-text); display: grid; place-items: center; font-size: 22px; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
 .crumbs { font-size: 14px; color: var(--muted); margin-top: 24px; }
 
+.nav-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 9999; pointer-events: none; opacity: 0; transition: opacity .2s; }
+.nav-progress[data-visible="true"] { opacity: 1; }
+.nav-progress-bar { height: 100%; width: 100%; transform-origin: left; background: linear-gradient(90deg, #2563eb, #7c3aed); box-shadow: 0 0 8px rgba(37, 99, 235, .6); transition: transform .2s ease-out; }
+@media (prefers-reduced-motion: reduce) { .nav-progress-bar { transition: none; } }
+
+/* Blocking overlay for admin navigation. It captures clicks immediately; the dim background
+   and spinner fade in after 150ms so fast navigations do not flash. */
+.nav-overlay { position: fixed; inset: 0; z-index: 9998; display: grid; place-items: center; cursor: wait; background: transparent; animation: nav-dim .2s ease-out .15s forwards; }
+.nav-overlay-box { display: flex; align-items: center; gap: 12px; padding: 16px 22px; border-radius: 14px; background: var(--surface); color: var(--text); border: 1px solid var(--border); box-shadow: 0 12px 32px rgba(0,0,0,.18); font-weight: 600; font-size: 14px; opacity: 0; animation: nav-fade .2s ease-out .15s forwards; }
+.nav-spinner { width: 22px; height: 22px; border-radius: 50%; border: 3px solid color-mix(in srgb, #2563eb 20%, transparent); border-top-color: #2563eb; animation: nav-spin .7s linear infinite; }
+@keyframes nav-dim { to { background: rgba(15, 27, 45, .28); } }
+@keyframes nav-fade { to { opacity: 1; } }
+@keyframes nav-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .nav-spinner { animation-duration: 2s; } }
+
+@media print {
+  .no-print, .site-header, .site-footer, aside { display: none !important; }
+  .container, main { max-width: none; padding: 0; }
+}
+.cart-link { position: relative; }
+.cart-count { position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--danger); color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center; }
+.cart { display: grid; grid-template-columns: 1fr 360px; gap: 32px; align-items: start; }
+.cart-line { display: grid; grid-template-columns: 80px 1fr auto auto auto; gap: 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border); }
+.cart-line img { width: 80px; height: 80px; object-fit: cover; border-radius: 10px; background: var(--soft); }
+.cart-sum { font-weight: 800; min-width: 110px; text-align: right; }
+.cart-total { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; font-size: 14px; }
+.cart-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.cart-summary { position: sticky; top: 88px; }
+.checkout-form { display: flex; flex-direction: column; gap: 14px; }
+.muted { color: var(--muted); font-size: 13px; }
+.warn { color: var(--danger); font-size: 13px; font-weight: 600; }
+
 @media (max-width: 900px) {
+  .cart { grid-template-columns: 1fr; }
+  .cart-line { grid-template-columns: 64px 1fr; }
+  .cart-summary { position: static; }
   .hero, .detail, .contact-grid { grid-template-columns: 1fr; }
   .trust, .footer-grid { grid-template-columns: 1fr 1fr; }
   .listing { grid-template-columns: 1fr; }

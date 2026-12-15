@@ -2,12 +2,18 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { cartApi } from "@/lib/cartClient";
 
 const KEY = "shoes-theme";
 
 export default function Header({ siteName }: { siteName: string }) {
   const [dark, setDark] = useState(false);
+  const [count, setCount] = useState(0);
   useEffect(() => setDark(document.documentElement.dataset.theme === "dark"), []);
+  useEffect(() => {
+    cartApi.get().then((c) => setCount(c.count)).catch(() => {});
+    return cartApi.onChange(setCount);
+  }, []);
 
   const toggle = () => {
     const next = !dark;
@@ -25,7 +31,11 @@ export default function Header({ siteName }: { siteName: string }) {
         </Link>
         <nav className="nav" aria-label="Chính">
           <Link href="/products?inventory=all">Kho giày</Link>
+          <Link href="/order/lookup">Tra cứu đơn</Link>
           <Link href="/contact">Liên hệ</Link>
+          <Link href="/cart" className="cart-link" aria-label={`Giỏ hàng, ${count} sản phẩm`}>
+            🛒{count > 0 && <span className="cart-count">{count}</span>}
+          </Link>
           <button type="button" onClick={toggle} aria-label={dark ? "Chuyển sang chế độ sáng" : "Chuyển sang chế độ tối"}>
             {dark ? "☀️" : "🌙"}
           </button>

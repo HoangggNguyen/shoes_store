@@ -3,6 +3,7 @@ import { requireAdmin } from "@/server/adminAuth";
 import { json, handleError, notFound } from "@/server/http";
 import { adminImageSchema } from "@/server/query";
 import { adminImageRepository, adminProductRepository } from "@/server/repositories";
+import { insertImageLimited } from "@/server/imageService";
 
 export const dynamic = "force-dynamic";
 
@@ -47,10 +48,7 @@ export async function POST(
     const body = await request.json();
     const data = adminImageSchema.parse(body);
 
-    const imageId = await adminImageRepository.create({
-      product_id: productId,
-      ...data,
-    });
+    const imageId = await insertImageLimited({ product_id: productId, ...data });
 
     const image = await adminImageRepository.findById(imageId);
     return json(image, 201);

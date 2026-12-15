@@ -1,0 +1,75 @@
+/* Admin panel styles. Everything is scoped under .admin-content so the public site is unaffected. */
+.admin-content { max-width: 1280px; width: 100%; margin: 0 auto; font-size: 14px; }
+.admin-content h1 { font-size: 24px; font-weight: 800; margin: 0 0 20px; letter-spacing: -.3px; }
+.admin-content h1 small { font-size: 14px; font-weight: 500; color: var(--muted); margin-left: 8px; }
+.admin-content h2 { font-size: 17px; font-weight: 700; margin: 28px 0 12px; }
+.admin-content p { margin: 0 0 12px; }
+.admin-content .muted { color: var(--muted); }
+
+/* Page header: title on the left, primary action on the right */
+.adm-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+.adm-head h1 { margin: 0; }
+
+/* Cards */
+.adm-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.adm-card + .adm-card { margin-top: 16px; }
+
+/* Filter toolbar: controls sit on one row with fixed, sensible widths */
+.adm-toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; padding: 16px; border-bottom: 1px solid var(--border); background: var(--surface); }
+.adm-toolbar .field { flex: 0 0 auto; font-size: 12px; font-weight: 600; color: var(--muted); gap: 4px; margin: 0; }
+.adm-toolbar .field input, .adm-toolbar .field select { width: 180px; height: 38px; padding: 0 12px; font-size: 14px; font-weight: 400; color: var(--text); }
+.adm-toolbar .field.grow input { width: 280px; }
+.adm-toolbar .btn { height: 38px; }
+.adm-toolbar form { display: contents; }
+
+/* Tables */
+.adm-table-wrap { overflow-x: auto; }
+.admin-content table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+.admin-content thead th { text-align: left; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); background: var(--soft); padding: 12px 16px; white-space: nowrap; border-bottom: 1px solid var(--border); }
+.admin-content tbody td { padding: 12px 16px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.admin-content tbody tr:last-child td { border-bottom: 0; }
+.admin-content tbody tr:hover { background: color-mix(in srgb, var(--soft) 60%, transparent); }
+.admin-content td.num, .admin-content th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.admin-content td.actions, .admin-content th.actions { text-align: right; white-space: nowrap; }
+.admin-content td a:not(.btn) { font-weight: 600; }
+.admin-content td a:not(.btn):hover { text-decoration: underline; }
+.adm-thumb { width: 48px; height: 48px; border-radius: 8px; object-fit: cover; background: var(--soft); border: 1px solid var(--border); }
+.adm-empty { padding: 48px 16px; text-align: center; color: var(--muted); }
+
+/* Buttons and status pills */
+.admin-content .btn { padding: 7px 14px; font-size: 13px; }
+.admin-content .btn.sm { padding: 5px 10px; font-size: 12px; }
+.admin-content .btn.danger { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 40%, var(--border)); }
+.adm-pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--soft); color: var(--muted); }
+.adm-pill.ok { background: color-mix(in srgb, var(--success) 15%, transparent); color: var(--success); }
+.adm-pill.bad { background: color-mix(in srgb, var(--danger) 15%, transparent); color: var(--danger); }
+.adm-pill.warn { background: color-mix(in srgb, #f59e0b 20%, transparent); color: #b45309; }
+.adm-pill.info { background: color-mix(in srgb, #2563eb 15%, transparent); color: #2563eb; }
+
+/* Footer of a card: result count + pager */
+.adm-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+.adm-foot .pager { margin: 0; }
+.adm-foot .pager button { min-width: 36px; padding: 6px 10px; font-size: 13px; }
+
+/* Stat cards on the dashboard */
+.adm-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 8px; }
+.adm-stat { padding: 18px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); display: block; transition: border-color .15s; }
+.adm-stat:hover { border-color: var(--primary); }
+.adm-stat .label { color: var(--muted); font-size: 13px; }
+.adm-stat .value { font-size: 30px; font-weight: 800; margin-top: 6px; line-height: 1.1; }
+
+/* Generic forms inside the admin (product form, settings, banners ...) */
+.admin-content form .field { font-size: 13px; font-weight: 600; }
+.admin-content form .field input, .admin-content form .field select, .admin-content form .field textarea { font-weight: 400; font-size: 14px; background: var(--surface); }
+.admin-content input:focus, .admin-content select:focus, .admin-content textarea:focus { outline: 2px solid color-mix(in srgb, var(--primary) 35%, transparent); outline-offset: 0; }
+.admin-content .info-box { margin: 0 0 16px; }
+
+/* Loading skeleton shown while a page is fetched on the server */
+.adm-skel { background: linear-gradient(90deg, var(--soft) 25%, color-mix(in srgb, var(--soft) 50%, var(--surface)) 50%, var(--soft) 75%); background-size: 200% 100%; animation: adm-shimmer 1.2s infinite; border-radius: 8px; }
+@keyframes adm-shimmer { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .adm-skel { animation: none; } }
+
+@media (max-width: 640px) {
+  .adm-toolbar .field, .adm-toolbar .field input, .adm-toolbar .field select, .adm-toolbar .field.grow input { width: 100%; }
+  .adm-toolbar .field { flex: 1 1 100%; }
+}

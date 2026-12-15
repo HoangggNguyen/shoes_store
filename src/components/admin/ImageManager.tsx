@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { MAX_IMAGES, MIN_IMAGES } from "@/server/imageLimits";
 
 type Image = { id: number; url: string; color: string | null; label: string | null };
 
@@ -40,7 +41,7 @@ export default function ImageManager({ productId, initial, initialThumbnail }: {
   async function upload(files: FileList | null) {
     if (!files?.length) return;
     await perform(async () => {
-      for (const file of Array.from(files)) {
+      for (const file of Array.from(files).slice(0, Math.max(0, MAX_IMAGES - images.length))) {
         const form = new FormData();
         form.set("file", file);
         form.set("productId", String(productId));
@@ -64,11 +65,12 @@ export default function ImageManager({ productId, initial, initialThumbnail }: {
   }
 
   return <section>
-    <h2>Ảnh sản phẩm</h2>
+    <h2>Ảnh sản phẩm ({images.length}/{MAX_IMAGES})</h2>
+    {images.length < MIN_IMAGES && <p className="notice bad" role="status">Cần tối thiểu {MIN_IMAGES} ảnh để sản phẩm được hiển thị trên website (còn thiếu {MIN_IMAGES - images.length}).</p>}
     <p>Kéo ảnh để đổi thứ tự. Có thể dùng nút di chuyển thay thế.</p>
     {error && <p className="notice bad" role="alert">{error}</p>}
     <label className="field">Tải ảnh JPEG, PNG hoặc WebP (tối đa 5 MB mỗi ảnh)
-      <input type="file" accept="image/jpeg,image/png,image/webp" multiple disabled={busy}
+      <input type="file" accept="image/jpeg,image/png,image/webp" multiple disabled={busy || images.length >= MAX_IMAGES}
         onChange={event => { void upload(event.target.files); event.target.value = ""; }} />
     </label>
     <div style={{ display: "flex", flexWrap: "wrap", gap: 16, marginTop: 16 }}>

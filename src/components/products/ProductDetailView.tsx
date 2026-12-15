@@ -2,11 +2,14 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import { formatVnd } from "@/lib/api";
+import { cartApi } from "@/lib/cartClient";
 import type { ProductDetail } from "@/lib/types";
 
 export default function ProductDetailView({ p }: { p: ProductDetail }) {
+  const router = useRouter();
   const colors = useMemo(() => [...new Set(p.variants.map((v) => v.color))], [p.variants]);
   const [color, setColor] = useState(colors[0] ?? "");
   const [sizeLabel, setSizeLabel] = useState("");
@@ -27,6 +30,20 @@ export default function ProductDetailView({ p }: { p: ProductDetail }) {
   const regularPrice = variant?.regularPrice ?? p.regularPrice;
   const max = Math.max(1, variant?.stock ?? 1);
   const contact = `/contact?product=${p.slug}`;
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+
+  async function addToCart(buyNow: boolean) {
+    if (!colors.length || !variant) { setMsg({ ok: false, text: "Vui lòng chọn màu và size." }); return; }
+    setBusy(true); setMsg(null);
+    try {
+      await cartApi.add(variant.id, qty);
+      if (buyNow) { router.push("/checkout"); return; }
+      setMsg({ ok: true, text: "Đã thêm vào giỏ hàng." });
+    } catch (e) {
+      setMsg({ ok: false, text: (e as Error).message });
+    } finally { setBusy(false); }
+  }
 
   return (
     <div className="container">
@@ -98,9 +115,13 @@ export default function ProductDetailView({ p }: { p: ProductDetail }) {
               </div>
               {variant && <span style={{ marginLeft: 12, color: "var(--muted)", fontSize: 13 }}>Còn {variant.stock}</span>}
               <div className="buy">
-                <Link className="btn btn-primary" href={contact}>MUA NGAY</Link>
-                <Link className="btn" href={contact}>Thêm vào giỏ</Link>
+                <button type="button" className="btn btn-primary" disabled={busy} onClick={() => addToCart(true)}>MUA NGAY</button>
+                <button type="button" className="btn" disabled={busy} onClick={() => addToCart(false)}>Thêm vào giỏ</button>
+                <Link className="btn" href={contact}>Liên hệ shop</Link>
               </div>
+              {msg && <div className={`notice ${msg.ok ? "ok" : "bad"}`} role="status" style={{ marginTop: 12 }}>
+                {msg.text}{msg.ok && <> <Link href="/cart"><u>Xem giỏ hàng</u></Link></>}
+              </div>}
             </>
           )}
         </div>

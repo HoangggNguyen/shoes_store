@@ -183,6 +183,7 @@ export const adminSettingsSchema = z.object({
   facebook_url: nullableText(z.string().url().max(500)),
   instagram_url: nullableText(z.string().url().max(500)),
   tiktok_url: nullableText(z.string().url().max(500)),
+  zalo_phone: nullableText(z.string().trim().regex(/^[0-9+\s.-]{9,20}$/, "Số Zalo không hợp lệ")),
 });
 export type AdminSettingsInput = z.infer<typeof adminSettingsSchema>;
 

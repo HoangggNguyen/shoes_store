@@ -4,6 +4,7 @@ import { json, handleError, notFound } from "@/server/http";
 import { adminProductSchema } from "@/server/query";
 import { adminProductRepository } from "@/server/repositories";
 import { generateSlug } from "@/server/slug";
+import { assertCanPublish } from "@/server/imageService";
 
 export const dynamic = "force-dynamic";
 
@@ -58,6 +59,7 @@ export async function PUT(
     }
 
     if (!data.categories.includes(data.category_id)) data.categories.push(data.category_id);
+    if (data.is_active) await assertCanPublish(productId);
     await adminProductRepository.updateWithCategories(productId, data);
 
     const updated = await adminProductRepository.findById(productId);

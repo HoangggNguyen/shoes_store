@@ -1,0 +1,25 @@
+﻿STT,Giai đoạn,Hạng mục,Mô tả,Trạng thái,Mức độ
+1,Phase 1: Web công khai,Khởi tạo dự án và cơ sở dữ liệu,"Cấu trúc dự án Next.js, schema MySQL, dữ liệu mẫu",Đã xong,Dễ
+2,Phase 1: Web công khai,Trang chủ,"Banner, thẻ cam kết, lưới thương hiệu, sản phẩm nổi bật có bộ lọc nhanh",Đã xong,Dễ
+3,Phase 1: Web công khai,Danh sách sản phẩm,"Tìm kiếm, lọc theo thương hiệu/size/tình trạng/giá, sắp xếp, phân trang",Đã xong,Trung bình
+4,Phase 1: Web công khai,Chi tiết sản phẩm,"Gallery ảnh, chọn màu và size, giá, thông tin kiểm định, mô tả, sản phẩm liên quan",Đã xong,Trung bình
+5,Phase 1: Web công khai,Trang liên hệ,"Thông tin cửa hàng, form gửi tin nhắn",Đã xong,Dễ
+6,Phase 1: Web công khai,Giao diện chung,"Header, footer, dark mode, responsive",Đã xong,Dễ
+7,Phase 2A: Đăng nhập và khung quản trị,Migration và tạo tài khoản admin,"Cập nhật CSDL, lệnh tạo tài khoản quản trị",Đã xong,Dễ
+8,Phase 2A: Đăng nhập và khung quản trị,Đăng nhập quản trị và bảo mật,"Đăng nhập, giới hạn đăng nhập sai, chống CSRF, chặn truy cập khi chưa đăng nhập",Đã xong,Trung bình
+9,Phase 2A: Đăng nhập và khung quản trị,Giao diện trang quản trị,"Menu bên trái, trang đăng nhập, nút đăng xuất",Đã xong,Dễ
+10,Phase 2B: Quản trị sản phẩm,Quản lý sản phẩm và biến thể,"Thêm/sửa/xóa, bật/tắt hiển thị, đánh dấu mới về/nổi bật, size, màu, giá, tồn kho",Chưa làm,Trung bình
+11,Phase 2B: Quản trị sản phẩm,Upload và quản lý hình ảnh,"Tải nhiều ảnh, sắp xếp, chọn ảnh đại diện, gán ảnh theo màu, xóa",Chưa làm,Khó
+12,Phase 2B: Quản trị sản phẩm,"Thương hiệu, loại giày, banner, cài đặt site","Quản lý danh mục, banner trang chủ, thông tin cửa hàng hiển thị ra website",Chưa làm,Dễ
+13,Phase 2B: Quản trị sản phẩm,Giảm giá và chiến dịch sale,"Giá sale theo sản phẩm, chiến dịch theo thương hiệu/loại giày, thời gian áp dụng, xem trước",Chưa làm,Khó
+14,Phase 2B: Quản trị sản phẩm,Hiển thị giá sale trên website,"Giá gạch, nhãn phần trăm giảm, lọc và sắp xếp theo giá sau giảm",Chưa làm,Trung bình
+15,Phase 2C: Giỏ hàng và đơn hàng,Giỏ hàng,"Thêm vào giỏ, đổi số lượng, xóa, kiểm tra tồn kho, biểu tượng giỏ ở header",Chưa làm,Trung bình
+16,Phase 2C: Giỏ hàng và đơn hàng,Đặt hàng và tra cứu đơn,"Form đặt hàng COD/nhận tại shop, mã đơn, trang thành công, tra cứu bằng mã đơn và số điện thoại, chống spam",Chưa làm,Khó
+17,Phase 2C: Giỏ hàng và đơn hàng,Quản lý đơn hàng trong admin,"Danh sách, lọc, chi tiết, đổi trạng thái, hủy đơn, ghi chú nội bộ, trừ/hoàn tồn kho, lịch sử trạng thái",Chưa làm,Khó
+18,Phase 2C: Giỏ hàng và đơn hàng,"Thông báo đơn mới, dashboard, hộp thư liên hệ","Số đơn mới trên menu, thống kê doanh thu, sản phẩm sắp hết, quản lý tin nhắn liên hệ",Chưa làm,Trung bình
+19,Phase 2C: Giỏ hàng và đơn hàng,Kiểm thử tự động,"Test tính giá sale, chuyển trạng thái đơn, mã đơn, trừ/hoàn tồn kho",Chưa làm,Trung bình
+20,Hoàn thiện,Kiểm thử và tài liệu,"Kiểm tra trên trình duyệt, sửa lỗi, tài liệu hướng dẫn sử dụng",Chưa làm,Trung bình
+21,Triển khai,Triển khai lên máy chủ,"Cài đặt VPS, Nginx, HTTPS, chạy tự động, sao lưu dữ liệu",Chưa làm,Trung bình
+22,Phase 2C: Giỏ hàng và đơn hàng,Gửi đơn hàng tới Zalo của shop,"Sau khi khách đặt hàng, nút mở Zalo của shop với nội dung đơn soạn sẵn (mã đơn, sản phẩm, size, màu, giá, thông tin khách). Lưu ý: khách phải tự bấm gửi trong Zalo, nên nếu khách bỏ qua bước này thì tin nhắn không tới shop. Vì vậy mọi đơn vẫn được lưu trong trang quản trị để shop không bị mất đơn. Nếu muốn tự động gửi tới Zalo shop mà khách không cần bấm, cần dùng Zalo OA/ZNS (sẽ phát sinh thêm phí )",Chưa làm,Dễ
+23,Phase 2B: Quản trị sản phẩm,Giới hạn số ảnh mỗi sản phẩm,"Mỗi sản phẩm tối thiểu 6 ảnh và tối đa 12 ảnh, tự động nén ảnh để tiết kiệm dung lượng",Chưa làm,Dễ
+24,Dự phòng,Dự phòng thay đổi yêu cầu,,Chưa làm,

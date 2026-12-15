@@ -5,6 +5,7 @@ import { getAdminFromToken } from '@/server/adminAuth';
 import styles from './layout.module.css';
 import AdminSidebar from '@/components/admin/Sidebar';
 import AdminHeader from '@/components/admin/Header';
+import '../admin.css';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,7 +27,7 @@ export default async function AdminPanelLayout({ children }: { children: ReactNo
       <AdminSidebar />
       <div className={styles.main}>
         <AdminHeader adminEmail={session.user.email} />
-        <div className={styles.content}>{children}</div>
+        <div className={styles.content}><div className="admin-content">{children}</div></div>
       </div>
     </div>
   );

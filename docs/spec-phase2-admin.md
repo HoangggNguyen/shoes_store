@@ -109,3 +109,30 @@ Mặc định: lưu đĩa cục bộ `public/uploads/` (đơn giản cho dev/VPS
 9. Thông báo (badge, email, Telegram)
 10. Dashboard, contact inbox, nhân viên
 11. Test + QA + tài liệu
+
+## 11. Tiến độ thực hiện (người thực hiện: trinv)
+
+Ngày cập nhật: 15/12/2026. Trạng thái "Đã code" nghĩa là code đã viết, `tsc --noEmit` không lỗi và unit test pass (47/47, chạy bằng `tsx`). Chưa smoke test bằng curl hoặc trình duyệt, nên chưa tick trong `phase2-checklist.md`.
+
+| Hạng mục | Checklist | Trạng thái | Ghi chú |
+|---|---|---|---|
+| Giỏ hàng API + UI | C1, C2 | Đã code | `/api/cart`, `/cart`, icon giỏ ở header, giá lấy từ server. |
+| Đặt hàng, thành công, tra cứu | C3, C4, C5 | Đã code | `/checkout`, `POST /api/orders` (transaction, honeypot, rate limit), `/order/success`, `/order/lookup`. |
+| Quản lý đơn admin | C6, C7 | Đã code | `/admin/orders`, `/admin/orders/[id]`. Đổi trạng thái theo vòng đời, trừ tồn khi `confirmed` (FOR UPDATE), hoàn tồn khi hủy sau đó, lịch sử, ghi chú nội bộ, in đơn. |
+| Badge đơn mới, polling 30s | C8 | Đã code | Badge ở sidebar, danh sách đơn tự làm mới, đơn chưa xem in đậm. |
+| Dashboard | C9 | Đã code | Đơn mới/đang xử lý, doanh thu 14 ngày (đơn hoàn tất), sản phẩm sắp hết (tồn ≤ 3), liên hệ chưa đọc. |
+| Inbox liên hệ | C10 | Đã code | `/admin/contacts`: lọc, đánh dấu đã đọc/đã xử lý. |
+| Nút Zalo gửi đơn | Hạng mục 22 | Đã code | Trang thành công sao chép nội dung đơn rồi mở Zalo của shop. Số Zalo cấu hình ở Cài đặt. Khách phải tự bấm gửi. Không dùng Zalo OA/ZNS. |
+| Giới hạn 6–12 ảnh | Hạng mục 23 | Đã code | Tối đa 12 ảnh (khóa dòng sản phẩm khi thêm). Sản phẩm cần tối thiểu 6 ảnh mới được bật hiển thị; sản phẩm mới tạo ở trạng thái ẩn. Nén ảnh đã có sẵn (sharp). |
+| Trang `/admin/users` | Tùy chọn | Đã code | Thêm, khóa/mở, đặt lại mật khẩu. Không tự khóa mình, luôn còn ít nhất 1 admin hoạt động. |
+| Unit test | C11 | Một phần | Có test chuyển trạng thái, tính delta tồn kho, mã đơn, rate limiter, giới hạn ảnh, quy tắc tài khoản admin, nội dung Zalo. Chưa có test chạy trên DB thật cho trừ/hoàn tồn. |
+
+Thay đổi dữ liệu thêm: migration `db/migrations/004_orders_zalo.sql` (cột `orders.admin_note`, `site_settings.zalo_phone`), đã áp vào DB đang chạy và cập nhật `db/schema.sql`.
+
+### Còn lại
+- Smoke test API (giỏ → đặt hàng → admin xác nhận → kiểm tra tồn kho) và kiểm tra giao diện trên trình duyệt (Q2, Q3).
+- B8: `effectivePrice()` (TypeScript) và `effectivePriceSql` chưa có test chứng minh cho cùng kết quả.
+- Trong DB hiện tại, 60 sản phẩm đều có từ 6 đến 9 ảnh, nên việc bật hiển thị không bị chặn. Cần kiểm tra lại khi nhập sản phẩm mới.
+- `npm test` lỗi trên Node 20 vì cờ `--experimental-strip-types` (cần Node ≥ 22.6). Cần nâng Node hoặc đổi script sang `tsx`.
+- `docs/openapi-admin.yaml`, README, cập nhật `phase2-checklist.md` và các file CSV (`hang-muc.csv`, `danh-sach-trang.csv`).
+- Triển khai VPS.

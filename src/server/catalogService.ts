@@ -90,6 +90,7 @@ export const catalogService = {
       openHours: s.open_hours ?? "",
       mapUrl: s.map_url ?? null,
       socialLinks: { facebook: s.facebook_url ?? "", instagram: s.instagram_url ?? "", tiktok: s.tiktok_url ?? "" },
+      zaloPhone: s.zalo_phone ?? "",
       footerText: s.footer_text ?? "",
       shippingPolicy: s.shipping_policy ?? "",
       returnPolicy: s.return_policy ?? "",

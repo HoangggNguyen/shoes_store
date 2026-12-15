@@ -4,8 +4,8 @@ import { catalogService } from "@/server/catalogService";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Liên hệ | ShoesStore" };
 
-export default async function ContactPage({ searchParams }: { searchParams: Promise<{ product?: string }> }) {
-  const { product } = await searchParams;
+export default async function ContactPage({ searchParams }: { searchParams: Promise<{ product?: string; cart?: string }> }) {
+  const { product, cart } = await searchParams;
   const s = await catalogService.siteSettings();
   return (
     <div className="container">
@@ -20,7 +20,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
             <dt>Giờ mở cửa</dt><dd>{s?.openHours}</dd>
           </dl>
         </div>
-        <ContactForm productSlug={product} />
+        <ContactForm productSlug={product} prefillCart={cart === "1"} />
       </div>
     </div>
   );

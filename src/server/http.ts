@@ -3,7 +3,12 @@ import { ZodError } from "zod";
 
 export const json = (data: unknown, status = 200) => NextResponse.json(data, { status });
 
+export class ApiError extends Error {
+  constructor(public status: number, message: string) { super(message); }
+}
+
 export function handleError(e: unknown) {
+  if (e instanceof ApiError) return json({ message: e.message }, e.status);
   if (e instanceof Error && e.message.startsWith("401:")) return json({ message: "Unauthorized" }, 401);
   if (e instanceof ZodError) {
     const fields: Record<string, string> = {};

@@ -29,6 +29,12 @@ export default function AdminProductList() {
       .catch(e => setError(e instanceof Error ? e.message : "Không thể tải bộ lọc"));
   }, []);
 
+  // Search runs 350ms after the user stops typing.
+  useEffect(() => {
+    const t = setTimeout(() => { setPage(1); setSearch(query.trim()); }, 350);
+    return () => clearTimeout(t);
+  }, [query]);
+
   useEffect(() => {
     const controller = new AbortController();
     setError("");
@@ -56,38 +62,48 @@ export default function AdminProductList() {
     } catch (e) { setError(e instanceof Error ? e.message : "Không thể xóa sản phẩm"); }
   }
 
+  const pages = data ? Math.max(1, Math.ceil(data.total / data.limit)) : 1;
   return (
     <div>
-      <h1>Sản phẩm</h1>
-      <Link className="btn btn-primary" href="/admin/products/new">Thêm sản phẩm</Link>
-      <form onSubmit={e => { e.preventDefault(); setPage(1); setSearch(query); }}>
-        <label className="field">Tìm theo tên hoặc mã<input value={query} onChange={e => setQuery(e.target.value)} /></label>
-        <button className="btn" type="submit">Tìm kiếm</button>
-      </form>
-      <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-        <label className="field">Thương hiệu<select value={brand} onChange={e => { setPage(1); setBrand(e.target.value); }}><option value="">Tất cả</option>{brands.map(x => <option key={x.id} value={x.id}>{x.name}</option>)}</select></label>
-        <label className="field">Loại giày<select value={category} onChange={e => { setPage(1); setCategory(e.target.value); }}><option value="">Tất cả</option>{categories.map(x => <option key={x.id} value={x.id}>{x.name}</option>)}</select></label>
-        <label className="field">Trạng thái<select value={active} onChange={e => { setPage(1); setActive(e.target.value); }}><option value="all">Tất cả</option><option value="1">Hiển thị</option><option value="0">Đã ẩn</option></select></label>
+      <div className="adm-head">
+        <h1>Sản phẩm</h1>
+        <Link className="btn btn-primary" href="/admin/products/new">+ Thêm sản phẩm</Link>
       </div>
       {error && <p role="alert" className="notice bad">{error}</p>}
-      {!data && !error && <p>Đang tải...</p>}
-      {data && <>
-        <p>{data.total} sản phẩm</p>
-        <table>
-          <thead><tr><th>Ảnh</th><th>Sản phẩm</th><th>Thương hiệu</th><th>Giá</th><th>Tồn kho</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
-          <tbody>{data.items.map(p => <tr key={p.id}>
-            <td>{p.thumbnail_url && <img src={p.thumbnail_url} alt="" width={50} height={50} />}</td>
-            <td><Link href={`/admin/products/${p.id}`}>{p.name}</Link></td>
-            <td>{p.brand_name}</td><td>{p.price.toLocaleString("vi-VN")}</td><td>{p.total_stock}</td><td>{p.is_active ? "Hiển thị" : "Đã ẩn"}</td>
-            <td><Link className="btn" href={`/admin/products/${p.id}`}>Sửa</Link>{" "}<button className="btn" type="button" onClick={() => remove(p.id)}>Xóa</button></td>
-          </tr>)}</tbody>
-        </table>
-        <div className="pager">
-          <button type="button" disabled={page <= 1} onClick={() => setPage(p => p - 1)}>Trước</button>
-          <span>Trang {page}</span>
-          <button type="button" disabled={page * data.limit >= data.total} onClick={() => setPage(p => p + 1)}>Sau</button>
+      <div className="adm-card">
+        <div className="adm-toolbar">
+          <label className="field grow">Tìm kiếm<input type="search" placeholder="Tên hoặc mã sản phẩm" value={query} onChange={e => setQuery(e.target.value)} /></label>
+          <label className="field">Thương hiệu<select value={brand} onChange={e => { setPage(1); setBrand(e.target.value); }}><option value="">Tất cả</option>{brands.map(x => <option key={x.id} value={x.id}>{x.name}</option>)}</select></label>
+          <label className="field">Loại giày<select value={category} onChange={e => { setPage(1); setCategory(e.target.value); }}><option value="">Tất cả</option>{categories.map(x => <option key={x.id} value={x.id}>{x.name}</option>)}</select></label>
+          <label className="field">Trạng thái<select value={active} onChange={e => { setPage(1); setActive(e.target.value); }}><option value="all">Tất cả</option><option value="1">Hiển thị</option><option value="0">Đã ẩn</option></select></label>
         </div>
-      </>}
+        <div className="adm-table-wrap">
+          <table>
+            <thead><tr><th>Ảnh</th><th>Sản phẩm</th><th>Thương hiệu</th><th className="num">Giá</th><th className="num">Tồn kho</th><th>Trạng thái</th><th className="actions">Thao tác</th></tr></thead>
+            <tbody>
+              {data?.items.map(p => <tr key={p.id}>
+                <td>{p.thumbnail_url ? <img className="adm-thumb" src={p.thumbnail_url} alt="" width={48} height={48} loading="lazy" /> : <div className="adm-thumb" />}</td>
+                <td><Link href={`/admin/products/${p.id}`}>{p.name}</Link></td>
+                <td>{p.brand_name}</td>
+                <td className="num">{p.price.toLocaleString("vi-VN")} ₫</td>
+                <td className="num">{p.total_stock <= 3 ? <span className="adm-pill bad">{p.total_stock}</span> : p.total_stock}</td>
+                <td><span className={`adm-pill ${p.is_active ? "ok" : ""}`}>{p.is_active ? "Hiển thị" : "Đã ẩn"}</span></td>
+                <td className="actions"><Link className="btn sm" href={`/admin/products/${p.id}`}>Sửa</Link>{" "}<button className="btn sm danger" type="button" onClick={() => remove(p.id)}>Xóa</button></td>
+              </tr>)}
+            </tbody>
+          </table>
+          {!data && !error && <div className="adm-empty">Đang tải...</div>}
+          {data && !data.items.length && <div className="adm-empty">Không có sản phẩm phù hợp.</div>}
+        </div>
+        <div className="adm-foot">
+          <span>{data ? `${data.total} sản phẩm` : ""}</span>
+          <div className="pager">
+            <button type="button" disabled={page <= 1} onClick={() => setPage(p => p - 1)}>‹</button>
+            <button type="button" aria-current="page">{page}/{pages}</button>
+            <button type="button" disabled={page >= pages} onClick={() => setPage(p => p + 1)}>›</button>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
