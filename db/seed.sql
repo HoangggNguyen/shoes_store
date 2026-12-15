@@ -70,7 +70,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','women',1730000,2570000,'S','used',1,82,'2026-12-12','/api/placeholder?text=Anta%20C202%20GT&n=1',0,1,0,478,1,'2026-12-12 14:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','women',1730000,2570000,'S','used',1,82,'2026-12-14','/api/placeholder?text=Anta%20C202%20GT&n=1',0,1,0,478,1,'2026-12-14 12:52:22'),
 (2,'jordan-air-jordan-1-low-002','Jordan Air Jordan 1 Low',8,8,'DD7239','Luf-271301','Giày đi hằng ngày','### Jordan Air Jordan 1 Low – DD7239
 
 Đôi giày dùng cho đi hằng ngày, đã được kiểm tra kỹ trước khi đăng bán.
@@ -83,7 +83,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','women',1230000,2580000,'A','used',1,88,'2026-12-12','/api/placeholder?text=Jordan%20Air%20Jordan%201%20Low&n=1',0,1,0,473,10,'2026-12-12 00:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','women',1230000,2580000,'A','used',1,88,'2026-12-13','/api/placeholder?text=Jordan%20Air%20Jordan%201%20Low&n=1',0,1,0,473,10,'2026-12-13 22:52:22'),
 (3,'lacoste-contest-120-003','Lacoste Contest 120',9,10,'IG4015','Luf-271302','Giày cầu lông','### Lacoste Contest 120 – IG4015
 
 Đôi giày dùng cho cầu lông, đã được kiểm tra kỹ trước khi đăng bán.
@@ -96,7 +96,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',1260000,3090000,'NEW','new100',1,0,'2026-12-11','/api/placeholder?text=Lacoste%20Contest%20120&n=1',0,1,0,463,19,'2026-12-11 10:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',1260000,3090000,'NEW','new100',1,0,'2026-12-13','/api/placeholder?text=Lacoste%20Contest%20120&n=1',0,1,0,463,19,'2026-12-13 08:52:22'),
 (4,'jordan-air-jordan-1-low-004','Jordan Air Jordan 1 Low',8,9,'DD7758','Luf-271303','Giày gym/training','### Jordan Air Jordan 1 Low – DD7758
 
 Đôi giày dùng cho gym/training, đã được kiểm tra kỹ trước khi đăng bán.
@@ -109,7 +109,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','kids',630000,830000,'NEW','new100',1,0,'2026-12-10','/api/placeholder?text=Jordan%20Air%20Jordan%201%20Low&n=1',0,1,0,380,7,'2026-12-10 20:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','kids',630000,830000,'NEW','new100',1,0,'2026-12-12','/api/placeholder?text=Jordan%20Air%20Jordan%201%20Low&n=1',0,1,0,380,7,'2026-12-12 18:52:22'),
 (5,'lacoste-court-slam-005','Lacoste Court Slam',9,9,'HQ7540','Luf-271304','Giày gym/training','### Lacoste Court Slam – HQ7540
 
 Đôi giày dùng cho gym/training, đã được kiểm tra kỹ trước khi đăng bán.
@@ -122,7 +122,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',2880000,5170000,'NEW','new100',1,0,'2026-12-10','/api/placeholder?text=Lacoste%20Court%20Slam&n=1',0,1,0,123,10,'2026-12-10 06:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',2880000,5170000,'NEW','new100',1,0,'2026-12-12','/api/placeholder?text=Lacoste%20Court%20Slam&n=1',0,1,0,123,10,'2026-12-12 04:52:22'),
 (6,'victor-a970-ace-006','Victor A970 Ace',16,10,'IG7052','Luf-271305','Giày cầu lông','### Victor A970 Ace – IG7052
 
 Đôi giày dùng cho cầu lông, đã được kiểm tra kỹ trước khi đăng bán.
@@ -135,7 +135,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','women',640000,900000,'A','used',1,73,'2026-12-09','/api/placeholder?text=Victor%20A970%20Ace&n=1',0,1,0,54,3,'2026-12-09 16:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','women',640000,900000,'A','used',1,73,'2026-12-11','/api/placeholder?text=Victor%20A970%20Ace&n=1',0,1,0,54,3,'2026-12-11 14:52:22'),
 (7,'jogarbola-classic-runner-007','Jogarbola Classic Runner',7,8,'JH3357','Luf-271306','Giày đi hằng ngày','### Jogarbola Classic Runner – JH3357
 
 Đôi giày dùng cho đi hằng ngày, đã được kiểm tra kỹ trước khi đăng bán.
@@ -148,7 +148,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','women',1370000,2930000,'B','used',1,79,'2026-12-09','/api/placeholder?text=Jogarbola%20Classic%20Runner&n=1',0,1,1,89,6,'2026-12-09 02:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','women',1370000,2930000,'B','used',1,79,'2026-12-11','/api/placeholder?text=Jogarbola%20Classic%20Runner&n=1',0,1,1,89,6,'2026-12-11 00:52:22'),
 (8,'babolat-propulse-fury-008','Babolat Propulse Fury',4,4,'DD1646','Luf-271307','Giày bóng đá','### Babolat Propulse Fury – DD1646
 
 Đôi giày dùng cho bóng đá, đã được kiểm tra kỹ trước khi đăng bán.
@@ -161,7 +161,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','women',3870000,7820000,'NEW','new100',1,0,'2026-12-08','/api/placeholder?text=Babolat%20Propulse%20Fury&n=1',0,1,0,255,15,'2026-12-08 12:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','women',3870000,7820000,'NEW','new100',1,0,'2026-12-10','/api/placeholder?text=Babolat%20Propulse%20Fury&n=1',0,1,0,255,15,'2026-12-10 10:52:22'),
 (9,'le-coq-sportif-street-low-009','Le Coq Sportif Street Low',10,3,'DD1084','Luf-271308','Giày pickleball','### Le Coq Sportif Street Low – DD1084
 
 Đôi giày dùng cho pickleball, đã được kiểm tra kỹ trước khi đăng bán.
@@ -174,7 +174,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',1790000,3310000,'NEW','new100',1,0,'2026-12-07','/api/placeholder?text=Le%20Coq%20Sportif%20Street%20Low&n=1',1,1,0,223,15,'2026-12-07 22:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',1790000,3310000,'NEW','new100',1,0,'2026-12-09','/api/placeholder?text=Le%20Coq%20Sportif%20Street%20Low&n=1',1,1,0,223,15,'2026-12-09 20:52:22'),
 (10,'babolat-jet-mach-3-00a','Babolat Jet Mach 3',4,10,'DD3000','Luf-271309','Giày cầu lông','### Babolat Jet Mach 3 – DD3000
 
 Đôi giày dùng cho cầu lông, đã được kiểm tra kỹ trước khi đăng bán.
@@ -187,7 +187,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','women',1990000,4360000,'S','used',1,92,'2026-12-07','/api/placeholder?text=Babolat%20Jet%20Mach%203&n=1',0,1,0,253,6,'2026-12-07 08:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','women',1990000,4360000,'S','used',1,92,'2026-12-09','/api/placeholder?text=Babolat%20Jet%20Mach%203&n=1',0,1,0,253,6,'2026-12-09 06:52:22'),
 (11,'anta-kt9-00b','Anta KT9',2,5,'JH7511','Luf-271310','Giày bóng rổ','### Anta KT9 – JH7511
 
 Đôi giày dùng cho bóng rổ, đã được kiểm tra kỹ trước khi đăng bán.
@@ -200,7 +200,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',3300000,7500000,'NEW','new100',1,0,'2026-12-06','/api/placeholder?text=Anta%20KT9&n=1',0,1,0,130,16,'2026-12-06 18:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',3300000,7500000,'NEW','new100',1,0,'2026-12-08','/api/placeholder?text=Anta%20KT9&n=1',0,1,0,130,16,'2026-12-08 16:52:22'),
 (12,'asics-gel-kayano-30-00c','Asics Gel-Kayano 30',3,10,'HQ7761','Luf-271311','Giày cầu lông','### Asics Gel-Kayano 30 – HQ7761
 
 Đôi giày dùng cho cầu lông, đã được kiểm tra kỹ trước khi đăng bán.
@@ -213,7 +213,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','kids',1310000,2320000,'NEW','new100',1,0,'2026-12-06','/api/placeholder?text=Asics%20Gel-Kayano%2030&n=1',0,1,0,156,14,'2026-12-06 04:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','kids',1310000,2320000,'NEW','new100',1,0,'2026-12-08','/api/placeholder?text=Asics%20Gel-Kayano%2030&n=1',0,1,0,156,14,'2026-12-08 02:52:22'),
 (13,'sketchers-go-walk-6-00d','Sketchers Go Walk 6',15,9,'JH5532','Luf-271312','Giày gym/training','### Sketchers Go Walk 6 – JH5532
 
 Đôi giày dùng cho gym/training, đã được kiểm tra kỹ trước khi đăng bán.
@@ -226,7 +226,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','kids',870000,2160000,'A','used',1,70,'2026-12-05','/api/placeholder?text=Sketchers%20Go%20Walk%206&n=1',0,0,0,257,10,'2026-12-05 14:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','kids',870000,2160000,'A','used',1,70,'2026-12-07','/api/placeholder?text=Sketchers%20Go%20Walk%206&n=1',0,0,0,257,10,'2026-12-07 12:52:22'),
 (14,'lacoste-contest-120-00e','Lacoste Contest 120',9,8,'DD2113','Luf-271313','Giày đi hằng ngày','### Lacoste Contest 120 – DD2113
 
 Đôi giày dùng cho đi hằng ngày, đã được kiểm tra kỹ trước khi đăng bán.
@@ -239,7 +239,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','women',2160000,4300000,'NEW','new100',1,0,'2026-12-05','/api/placeholder?text=Lacoste%20Contest%20120&n=1',0,0,1,408,19,'2026-12-05 00:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','women',2160000,4300000,'NEW','new100',1,0,'2026-12-06','/api/placeholder?text=Lacoste%20Contest%20120&n=1',0,0,1,408,19,'2026-12-06 22:52:22'),
 (15,'babolat-jet-mach-3-00f','Babolat Jet Mach 3',4,10,'IG9389','Luf-271314','Giày cầu lông','### Babolat Jet Mach 3 – IG9389
 
 Đôi giày dùng cho cầu lông, đã được kiểm tra kỹ trước khi đăng bán.
@@ -252,7 +252,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','kids',2220000,5160000,'NEW','new100',1,0,'2026-12-04','/api/placeholder?text=Babolat%20Jet%20Mach%203&n=1',0,0,0,440,18,'2026-12-04 10:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','kids',2220000,5160000,'NEW','new100',1,0,'2026-12-06','/api/placeholder?text=Babolat%20Jet%20Mach%203&n=1',0,0,0,440,18,'2026-12-06 08:52:22'),
 (16,'jordan-air-jordan-1-low-010','Jordan Air Jordan 1 Low',8,7,'JH1729','Luf-271315','Giày golf','### Jordan Air Jordan 1 Low – JH1729
 
 Đôi giày dùng cho golf, đã được kiểm tra kỹ trước khi đăng bán.
@@ -265,7 +265,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','women',1260000,2650000,'NEW','new100',1,0,'2026-12-03','/api/placeholder?text=Jordan%20Air%20Jordan%201%20Low&n=1',0,0,0,172,0,'2026-12-03 20:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','women',1260000,2650000,'NEW','new100',1,0,'2026-12-05','/api/placeholder?text=Jordan%20Air%20Jordan%201%20Low&n=1',0,0,0,172,0,'2026-12-05 18:52:22'),
 (17,'sketchers-go-walk-6-011','Sketchers Go Walk 6',15,5,'IG6978','Luf-271316','Giày bóng rổ','### Sketchers Go Walk 6 – IG6978
 
 Đôi giày dùng cho bóng rổ, đã được kiểm tra kỹ trước khi đăng bán.
@@ -278,7 +278,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',810000,1260000,'A','used',1,72,'2026-12-03','/api/placeholder?text=Sketchers%20Go%20Walk%206&n=1',0,0,0,487,15,'2026-12-03 06:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',810000,1260000,'A','used',1,72,'2026-12-05','/api/placeholder?text=Sketchers%20Go%20Walk%206&n=1',0,0,0,487,15,'2026-12-05 04:52:22'),
 (18,'fila-ray-tracer-012','Fila Ray Tracer',6,4,'DD7987','Luf-271317','Giày bóng đá','### Fila Ray Tracer – DD7987
 
 Đôi giày dùng cho bóng đá, đã được kiểm tra kỹ trước khi đăng bán.
@@ -291,7 +291,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',500000,670000,'A','used',1,93,'2026-12-02','/api/placeholder?text=Fila%20Ray%20Tracer&n=1',1,0,0,348,8,'2026-12-02 16:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',500000,670000,'A','used',1,93,'2026-12-04','/api/placeholder?text=Fila%20Ray%20Tracer&n=1',1,0,0,348,8,'2026-12-04 14:52:22'),
 (19,'babolat-propulse-fury-013','Babolat Propulse Fury',4,4,'JH1680','Luf-271318','Giày bóng đá','### Babolat Propulse Fury – JH1680
 
 Đôi giày dùng cho bóng đá, đã được kiểm tra kỹ trước khi đăng bán.
@@ -304,7 +304,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',3100000,4600000,'S','used',1,71,'2026-12-02','/api/placeholder?text=Babolat%20Propulse%20Fury&n=1',0,0,0,14,16,'2026-12-02 02:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',3100000,4600000,'S','used',1,71,'2026-12-04','/api/placeholder?text=Babolat%20Propulse%20Fury&n=1',0,0,0,14,16,'2026-12-04 00:52:22'),
 (20,'adidas-adizero-aruku-014','Adidas Adizero Aruku',1,1,'HQ4603','Luf-271319','Giày chạy bộ','### Adidas Adizero Aruku – HQ4603
 
 Đôi giày dùng cho chạy bộ, đã được kiểm tra kỹ trước khi đăng bán.
@@ -317,7 +317,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','women',2180000,4090000,'NEW','new100',1,0,'2026-12-01','/api/placeholder?text=Adidas%20Adizero%20Aruku&n=1',0,0,0,140,13,'2026-12-01 12:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','women',2180000,4090000,'NEW','new100',1,0,'2026-12-03','/api/placeholder?text=Adidas%20Adizero%20Aruku&n=1',0,0,0,140,13,'2026-12-03 10:52:22'),
 (21,'jordan-jordan-max-aura-015','Jordan Jordan Max Aura',8,5,'FZ3130','Luf-271320','Giày bóng rổ','### Jordan Jordan Max Aura – FZ3130
 
 Đôi giày dùng cho bóng rổ, đã được kiểm tra kỹ trước khi đăng bán.
@@ -330,7 +330,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','men',2890000,4940000,'A','used',1,91,'2026-11-30','/api/placeholder?text=Jordan%20Jordan%20Max%20Aura&n=1',0,0,1,173,4,'2026-11-30 22:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','men',2890000,4940000,'A','used',1,91,'2026-12-02','/api/placeholder?text=Jordan%20Jordan%20Max%20Aura&n=1',0,0,1,173,4,'2026-12-02 20:52:22'),
 (22,'jordan-luka-3-016','Jordan Luka 3',8,4,'HQ4739','Luf-271321','Giày bóng đá','### Jordan Luka 3 – HQ4739
 
 Đôi giày dùng cho bóng đá, đã được kiểm tra kỹ trước khi đăng bán.
@@ -343,7 +343,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','kids',4350000,5840000,'B','used',1,72,'2026-11-30','/api/placeholder?text=Jordan%20Luka%203&n=1',0,0,0,382,2,'2026-11-30 08:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','kids',4350000,5840000,'B','used',1,72,'2026-12-02','/api/placeholder?text=Jordan%20Luka%203&n=1',0,0,0,382,2,'2026-12-02 06:52:22'),
 (23,'willson-street-low-017','Willson Street Low',17,9,'DD6363','Luf-271322','Giày gym/training','### Willson Street Low – DD6363
 
 Đôi giày dùng cho gym/training, đã được kiểm tra kỹ trước khi đăng bán.
@@ -356,7 +356,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','kids',2160000,4050000,'NEW','new100',1,0,'2026-11-29','/api/placeholder?text=Willson%20Street%20Low&n=1',0,0,0,363,6,'2026-11-29 18:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','kids',2160000,4050000,'NEW','new100',1,0,'2026-12-01','/api/placeholder?text=Willson%20Street%20Low&n=1',0,0,0,363,6,'2026-12-01 16:52:22'),
 (24,'converse-chuck-70-high-018','Converse Chuck 70 High',5,4,'JH9372','Luf-271323','Giày bóng đá','### Converse Chuck 70 High – JH9372
 
 Đôi giày dùng cho bóng đá, đã được kiểm tra kỹ trước khi đăng bán.
@@ -369,7 +369,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',3540000,6310000,'C','used',1,82,'2026-11-29','/api/placeholder?text=Converse%20Chuck%2070%20High&n=1',0,0,0,189,14,'2026-11-29 04:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',3540000,6310000,'C','used',1,82,'2026-12-01','/api/placeholder?text=Converse%20Chuck%2070%20High&n=1',0,0,0,189,14,'2026-12-01 02:52:22'),
 (25,'lacoste-court-slam-019','Lacoste Court Slam',9,6,'HQ3044','Luf-271324','Giày bóng chuyền','### Lacoste Court Slam – HQ3044
 
 Đôi giày dùng cho bóng chuyền, đã được kiểm tra kỹ trước khi đăng bán.
@@ -382,7 +382,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',3580000,8840000,'B','used',1,86,'2026-11-28','/api/placeholder?text=Lacoste%20Court%20Slam&n=1',0,0,0,94,1,'2026-11-28 14:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',3580000,8840000,'B','used',1,86,'2026-11-30','/api/placeholder?text=Lacoste%20Court%20Slam&n=1',0,0,0,94,1,'2026-11-30 12:52:22'),
 (26,'victor-a970-ace-01a','Victor A970 Ace',16,7,'HQ3043','Luf-271325','Giày golf','### Victor A970 Ace – HQ3043
 
 Đôi giày dùng cho golf, đã được kiểm tra kỹ trước khi đăng bán.
@@ -395,7 +395,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',760000,1460000,'A','used',1,89,'2026-11-28','/api/placeholder?text=Victor%20A970%20Ace&n=1',0,0,0,159,0,'2026-11-28 00:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',760000,1460000,'A','used',1,89,'2026-11-29','/api/placeholder?text=Victor%20A970%20Ace&n=1',0,0,0,159,0,'2026-11-29 22:52:22'),
 (27,'converse-run-star-hike-01b','Converse Run Star Hike',5,2,'JH1909','Luf-271326','Giày tennis','### Converse Run Star Hike – JH1909
 
 Đôi giày dùng cho tennis, đã được kiểm tra kỹ trước khi đăng bán.
@@ -408,7 +408,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','men',1370000,2220000,'NEW','new100',1,0,'2026-11-27','/api/placeholder?text=Converse%20Run%20Star%20Hike&n=1',1,0,0,301,7,'2026-11-27 10:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','men',1370000,2220000,'NEW','new100',1,0,'2026-11-29','/api/placeholder?text=Converse%20Run%20Star%20Hike&n=1',1,0,0,301,7,'2026-11-29 08:52:22'),
 (28,'lacoste-court-slam-01c','Lacoste Court Slam',9,8,'JH6059','Luf-271327','Giày đi hằng ngày','### Lacoste Court Slam – JH6059
 
 Đôi giày dùng cho đi hằng ngày, đã được kiểm tra kỹ trước khi đăng bán.
@@ -421,7 +421,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','women',3890000,7100000,'NEW','new100',1,0,'2026-11-26','/api/placeholder?text=Lacoste%20Court%20Slam&n=1',0,0,1,161,6,'2026-11-26 20:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','women',3890000,7100000,'NEW','new100',1,0,'2026-11-28','/api/placeholder?text=Lacoste%20Court%20Slam&n=1',0,0,1,161,6,'2026-11-28 18:52:22'),
 (29,'sketchers-go-walk-6-01d','Sketchers Go Walk 6',15,6,'JH3231','Luf-271328','Giày bóng chuyền','### Sketchers Go Walk 6 – JH3231
 
 Đôi giày dùng cho bóng chuyền, đã được kiểm tra kỹ trước khi đăng bán.
@@ -434,7 +434,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','women',2820000,4310000,'A','used',1,70,'2026-11-26','/api/placeholder?text=Sketchers%20Go%20Walk%206&n=1',0,0,0,191,17,'2026-11-26 06:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','women',2820000,4310000,'A','used',1,70,'2026-11-28','/api/placeholder?text=Sketchers%20Go%20Walk%206&n=1',0,0,0,191,17,'2026-11-28 04:52:22'),
 (30,'converse-run-star-hike-01e','Converse Run Star Hike',5,3,'DD5338','Luf-271329','Giày pickleball','### Converse Run Star Hike – DD5338
 
 Đôi giày dùng cho pickleball, đã được kiểm tra kỹ trước khi đăng bán.
@@ -447,7 +447,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','men',3220000,5620000,'NEW','new100',1,0,'2026-11-25','/api/placeholder?text=Converse%20Run%20Star%20Hike&n=1',0,0,0,320,18,'2026-11-25 16:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','men',3220000,5620000,'NEW','new100',1,0,'2026-11-27','/api/placeholder?text=Converse%20Run%20Star%20Hike&n=1',0,0,0,320,18,'2026-11-27 14:52:22'),
 (31,'jogarbola-classic-runner-01f','Jogarbola Classic Runner',7,5,'JH2260','Luf-271330','Giày bóng rổ','### Jogarbola Classic Runner – JH2260
 
 Đôi giày dùng cho bóng rổ, đã được kiểm tra kỹ trước khi đăng bán.
@@ -460,7 +460,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',1420000,2610000,'S','used',1,76,'2026-11-25','/api/placeholder?text=Jogarbola%20Classic%20Runner&n=1',0,0,0,131,14,'2026-11-25 02:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',1420000,2610000,'S','used',1,76,'2026-11-27','/api/placeholder?text=Jogarbola%20Classic%20Runner&n=1',0,0,0,131,14,'2026-11-27 00:52:22'),
 (32,'anta-c202-gt-020','Anta C202 GT',2,8,'JH7391','Luf-271331','Giày đi hằng ngày','### Anta C202 GT – JH7391
 
 Đôi giày dùng cho đi hằng ngày, đã được kiểm tra kỹ trước khi đăng bán.
@@ -473,7 +473,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',3550000,5300000,'B','used',1,70,'2026-11-24','/api/placeholder?text=Anta%20C202%20GT&n=1',0,0,0,387,2,'2026-11-24 12:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',3550000,5300000,'B','used',1,70,'2026-11-26','/api/placeholder?text=Anta%20C202%20GT&n=1',0,0,0,387,2,'2026-11-26 10:52:22'),
 (33,'asics-court-ff-3-021','Asics Court FF 3',3,2,'JH9995','Luf-271332','Giày tennis','### Asics Court FF 3 – JH9995
 
 Đôi giày dùng cho tennis, đã được kiểm tra kỹ trước khi đăng bán.
@@ -486,7 +486,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',1570000,3080000,'B','used',1,78,'2026-11-23','/api/placeholder?text=Asics%20Court%20FF%203&n=1',0,0,0,346,9,'2026-11-23 22:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',1570000,3080000,'B','used',1,78,'2026-11-25','/api/placeholder?text=Asics%20Court%20FF%203&n=1',0,0,0,346,9,'2026-11-25 20:52:22'),
 (34,'converse-run-star-hike-022','Converse Run Star Hike',5,1,'JH1343','Luf-271333','Giày chạy bộ','### Converse Run Star Hike – JH1343
 
 Đôi giày dùng cho chạy bộ, đã được kiểm tra kỹ trước khi đăng bán.
@@ -499,7 +499,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','women',1030000,1840000,'NEW','new100',1,0,'2026-11-23','/api/placeholder?text=Converse%20Run%20Star%20Hike&n=1',0,0,0,44,2,'2026-11-23 08:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','women',1030000,1840000,'NEW','new100',1,0,'2026-11-25','/api/placeholder?text=Converse%20Run%20Star%20Hike&n=1',0,0,0,44,2,'2026-11-25 06:52:22'),
 (35,'babolat-propulse-fury-023','Babolat Propulse Fury',4,5,'JH7285','Luf-271334','Giày bóng rổ','### Babolat Propulse Fury – JH7285
 
 Đôi giày dùng cho bóng rổ, đã được kiểm tra kỹ trước khi đăng bán.
@@ -512,7 +512,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','women',3580000,8220000,'NEW','new100',1,0,'2026-11-22','/api/placeholder?text=Babolat%20Propulse%20Fury&n=1',0,0,1,302,2,'2026-11-22 18:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','women',3580000,8220000,'NEW','new100',1,0,'2026-11-24','/api/placeholder?text=Babolat%20Propulse%20Fury&n=1',0,0,1,302,2,'2026-11-24 16:52:22'),
 (36,'newbalance-480-low-024','Newbalance 480 Low',12,5,'HQ8672','Luf-271335','Giày bóng rổ','### Newbalance 480 Low – HQ8672
 
 Đôi giày dùng cho bóng rổ, đã được kiểm tra kỹ trước khi đăng bán.
@@ -525,7 +525,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',1470000,2020000,'C','used',1,79,'2026-11-22','/api/placeholder?text=Newbalance%20480%20Low&n=1',1,0,0,316,4,'2026-11-22 04:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',1470000,2020000,'C','used',1,79,'2026-11-24','/api/placeholder?text=Newbalance%20480%20Low&n=1',1,0,0,316,4,'2026-11-24 02:52:22'),
 (37,'victor-a970-ace-025','Victor A970 Ace',16,8,'IG9725','Luf-271336','Giày đi hằng ngày','### Victor A970 Ace – IG9725
 
 Đôi giày dùng cho đi hằng ngày, đã được kiểm tra kỹ trước khi đăng bán.
@@ -538,7 +538,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',3410000,5400000,'A','used',1,90,'2026-11-21','/api/placeholder?text=Victor%20A970%20Ace&n=1',0,0,0,36,15,'2026-11-21 14:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',3410000,5400000,'A','used',1,90,'2026-11-23','/api/placeholder?text=Victor%20A970%20Ace&n=1',0,0,0,36,15,'2026-11-23 12:52:22'),
 (38,'converse-chuck-70-high-026','Converse Chuck 70 High',5,1,'FZ6697','Luf-271337','Giày chạy bộ','### Converse Chuck 70 High – FZ6697
 
 Đôi giày dùng cho chạy bộ, đã được kiểm tra kỹ trước khi đăng bán.
@@ -551,7 +551,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','women',3610000,7250000,'S','used',1,88,'2026-11-21','/api/placeholder?text=Converse%20Chuck%2070%20High&n=1',0,0,0,80,2,'2026-11-21 00:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','women',3610000,7250000,'S','used',1,88,'2026-11-22','/api/placeholder?text=Converse%20Chuck%2070%20High&n=1',0,0,0,80,2,'2026-11-22 22:52:22'),
 (39,'babolat-jet-mach-3-027','Babolat Jet Mach 3',4,6,'IG4621','Luf-271338','Giày bóng chuyền','### Babolat Jet Mach 3 – IG4621
 
 Đôi giày dùng cho bóng chuyền, đã được kiểm tra kỹ trước khi đăng bán.
@@ -564,7 +564,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','women',3170000,7300000,'NEW','new100',1,0,'2026-11-20','/api/placeholder?text=Babolat%20Jet%20Mach%203&n=1',0,0,0,105,1,'2026-11-20 10:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','women',3170000,7300000,'NEW','new100',1,0,'2026-11-22','/api/placeholder?text=Babolat%20Jet%20Mach%203&n=1',0,0,0,105,1,'2026-11-22 08:52:22'),
 (40,'adidas-adizero-aruku-028','Adidas Adizero Aruku',1,6,'IG1059','Luf-271339','Giày bóng chuyền','### Adidas Adizero Aruku – IG1059
 
 Đôi giày dùng cho bóng chuyền, đã được kiểm tra kỹ trước khi đăng bán.
@@ -577,7 +577,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',1230000,1680000,'NEW','new100',1,0,'2026-11-19','/api/placeholder?text=Adidas%20Adizero%20Aruku&n=1',0,0,0,358,3,'2026-11-19 20:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',1230000,1680000,'NEW','new100',1,0,'2026-11-21','/api/placeholder?text=Adidas%20Adizero%20Aruku&n=1',0,0,0,358,3,'2026-11-21 18:52:22'),
 (41,'puma-flyer-lite-3-029','Puma Flyer Lite 3',14,1,'FZ4166','Luf-271340','Giày chạy bộ','### Puma Flyer Lite 3 – FZ4166
 
 Đôi giày dùng cho chạy bộ, đã được kiểm tra kỹ trước khi đăng bán.
@@ -590,7 +590,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',4040000,5320000,'B','used',1,71,'2026-11-19','/api/placeholder?text=Puma%20Flyer%20Lite%203&n=1',0,0,0,86,16,'2026-11-19 06:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',4040000,5320000,'B','used',1,71,'2026-11-21','/api/placeholder?text=Puma%20Flyer%20Lite%203&n=1',0,0,0,86,16,'2026-11-21 04:52:22'),
 (42,'asics-gel-1130-02a','Asics Gel-1130',3,6,'FZ5335','Luf-271341','Giày bóng chuyền','### Asics Gel-1130 – FZ5335
 
 Đôi giày dùng cho bóng chuyền, đã được kiểm tra kỹ trước khi đăng bán.
@@ -603,7 +603,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','women',3500000,6690000,'NEW','new100',1,0,'2026-11-18','/api/placeholder?text=Asics%20Gel-1130&n=1',0,0,1,382,1,'2026-11-18 16:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','women',3500000,6690000,'NEW','new100',1,0,'2026-11-20','/api/placeholder?text=Asics%20Gel-1130&n=1',0,0,1,382,1,'2026-11-20 14:52:22'),
 (43,'jordan-jordan-max-aura-02b','Jordan Jordan Max Aura',8,9,'JH4841','Luf-271342','Giày gym/training','### Jordan Jordan Max Aura – JH4841
 
 Đôi giày dùng cho gym/training, đã được kiểm tra kỹ trước khi đăng bán.
@@ -616,7 +616,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','women',1460000,3270000,'NEW','new100',1,0,'2026-11-18','/api/placeholder?text=Jordan%20Jordan%20Max%20Aura&n=1',0,0,0,129,8,'2026-11-18 02:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','women',1460000,3270000,'NEW','new100',1,0,'2026-11-20','/api/placeholder?text=Jordan%20Jordan%20Max%20Aura&n=1',0,0,0,129,8,'2026-11-20 00:52:22'),
 (44,'sketchers-go-walk-6-02c','Sketchers Go Walk 6',15,9,'DD4064','Luf-271343','Giày gym/training','### Sketchers Go Walk 6 – DD4064
 
 Đôi giày dùng cho gym/training, đã được kiểm tra kỹ trước khi đăng bán.
@@ -629,7 +629,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',3410000,7930000,'NEW','new100',1,0,'2026-11-17','/api/placeholder?text=Sketchers%20Go%20Walk%206&n=1',0,0,0,210,6,'2026-11-17 12:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',3410000,7930000,'NEW','new100',1,0,'2026-11-19','/api/placeholder?text=Sketchers%20Go%20Walk%206&n=1',0,0,0,210,6,'2026-11-19 10:52:22'),
 (45,'lacoste-contest-120-02d','Lacoste Contest 120',9,3,'JH8709','Luf-271344','Giày pickleball','### Lacoste Contest 120 – JH8709
 
 Đôi giày dùng cho pickleball, đã được kiểm tra kỹ trước khi đăng bán.
@@ -642,7 +642,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',2680000,4650000,'NEW','new100',1,0,'2026-11-16','/api/placeholder?text=Lacoste%20Contest%20120&n=1',1,0,0,478,19,'2026-11-16 22:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',2680000,4650000,'NEW','new100',1,0,'2026-11-18','/api/placeholder?text=Lacoste%20Contest%20120&n=1',1,0,0,478,19,'2026-11-18 20:52:22'),
 (46,'jordan-jordan-max-aura-02e','Jordan Jordan Max Aura',8,8,'DD3573','Luf-271345','Giày đi hằng ngày','### Jordan Jordan Max Aura – DD3573
 
 Đôi giày dùng cho đi hằng ngày, đã được kiểm tra kỹ trước khi đăng bán.
@@ -655,7 +655,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',3130000,7460000,'S','used',1,93,'2026-11-16','/api/placeholder?text=Jordan%20Jordan%20Max%20Aura&n=1',0,0,0,79,15,'2026-11-16 08:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',3130000,7460000,'S','used',1,93,'2026-11-18','/api/placeholder?text=Jordan%20Jordan%20Max%20Aura&n=1',0,0,0,79,15,'2026-11-18 06:52:22'),
 (47,'babolat-jet-mach-3-02f','Babolat Jet Mach 3',4,5,'FZ4478','Luf-271346','Giày bóng rổ','### Babolat Jet Mach 3 – FZ4478
 
 Đôi giày dùng cho bóng rổ, đã được kiểm tra kỹ trước khi đăng bán.
@@ -668,7 +668,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',3780000,5250000,'NEW','new100',1,0,'2026-11-15','/api/placeholder?text=Babolat%20Jet%20Mach%203&n=1',0,0,0,258,17,'2026-11-15 18:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',3780000,5250000,'NEW','new100',1,0,'2026-11-17','/api/placeholder?text=Babolat%20Jet%20Mach%203&n=1',0,0,0,258,17,'2026-11-17 16:52:22'),
 (48,'babolat-jet-mach-3-030','Babolat Jet Mach 3',4,9,'FZ9962','Luf-271347','Giày gym/training','### Babolat Jet Mach 3 – FZ9962
 
 Đôi giày dùng cho gym/training, đã được kiểm tra kỹ trước khi đăng bán.
@@ -681,7 +681,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',2540000,5240000,'NEW','new100',1,0,'2026-11-15','/api/placeholder?text=Babolat%20Jet%20Mach%203&n=1',0,0,0,301,14,'2026-11-15 04:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',2540000,5240000,'NEW','new100',1,0,'2026-11-17','/api/placeholder?text=Babolat%20Jet%20Mach%203&n=1',0,0,0,301,14,'2026-11-17 02:52:22'),
 (49,'anta-kt9-031','Anta KT9',2,4,'DD3398','Luf-271348','Giày bóng đá','### Anta KT9 – DD3398
 
 Đôi giày dùng cho bóng đá, đã được kiểm tra kỹ trước khi đăng bán.
@@ -694,7 +694,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','kids',1930000,3070000,'NEW','new100',1,0,'2026-11-14','/api/placeholder?text=Anta%20KT9&n=1',0,0,1,190,13,'2026-11-14 14:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','kids',1930000,3070000,'NEW','new100',1,0,'2026-11-16','/api/placeholder?text=Anta%20KT9&n=1',0,0,1,190,13,'2026-11-16 12:52:22'),
 (50,'fila-ray-tracer-032','Fila Ray Tracer',6,4,'JH1056','Luf-271349','Giày bóng đá','### Fila Ray Tracer – JH1056
 
 Đôi giày dùng cho bóng đá, đã được kiểm tra kỹ trước khi đăng bán.
@@ -707,7 +707,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','kids',1190000,2200000,'NEW','new100',1,0,'2026-11-14','/api/placeholder?text=Fila%20Ray%20Tracer&n=1',0,0,0,300,2,'2026-11-14 00:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','kids',1190000,2200000,'NEW','new100',1,0,'2026-11-15','/api/placeholder?text=Fila%20Ray%20Tracer&n=1',0,0,0,300,2,'2026-11-15 22:52:22'),
 (51,'lacoste-contest-120-033','Lacoste Contest 120',9,9,'HQ5657','Luf-271350','Giày gym/training','### Lacoste Contest 120 – HQ5657
 
 Đôi giày dùng cho gym/training, đã được kiểm tra kỹ trước khi đăng bán.
@@ -720,7 +720,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','kids',3890000,5330000,'S','used',1,76,'2026-11-13','/api/placeholder?text=Lacoste%20Contest%20120&n=1',0,0,0,227,8,'2026-11-13 10:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','kids',3890000,5330000,'S','used',1,76,'2026-11-15','/api/placeholder?text=Lacoste%20Contest%20120&n=1',0,0,0,227,8,'2026-11-15 08:52:22'),
 (52,'nike-metcon-9-034','Nike Metcon 9',13,2,'HQ5486','Luf-271351','Giày tennis','### Nike Metcon 9 – HQ5486
 
 Đôi giày dùng cho tennis, đã được kiểm tra kỹ trước khi đăng bán.
@@ -733,7 +733,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',3440000,6480000,'B','used',1,80,'2026-11-12','/api/placeholder?text=Nike%20Metcon%209&n=1',0,0,0,464,3,'2026-11-12 20:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',3440000,6480000,'B','used',1,80,'2026-11-14','/api/placeholder?text=Nike%20Metcon%209&n=1',0,0,0,464,3,'2026-11-14 18:52:22'),
 (53,'converse-run-star-hike-035','Converse Run Star Hike',5,7,'HQ3695','Luf-271352','Giày golf','### Converse Run Star Hike – HQ3695
 
 Đôi giày dùng cho golf, đã được kiểm tra kỹ trước khi đăng bán.
@@ -746,7 +746,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','men',4280000,9540000,'NEW','new100',1,0,'2026-11-12','/api/placeholder?text=Converse%20Run%20Star%20Hike&n=1',0,0,0,117,13,'2026-11-12 06:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','men',4280000,9540000,'NEW','new100',1,0,'2026-11-14','/api/placeholder?text=Converse%20Run%20Star%20Hike&n=1',0,0,0,117,13,'2026-11-14 04:52:22'),
 (54,'mizuno-wave-rider-27-036','Mizuno Wave Rider 27',18,3,'FZ3513','Luf-271353','Giày pickleball','### Mizuno Wave Rider 27 – FZ3513
 
 Đôi giày dùng cho pickleball, đã được kiểm tra kỹ trước khi đăng bán.
@@ -759,7 +759,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','kids',3930000,6540000,'NEW','new100',1,0,'2026-11-11','/api/placeholder?text=Mizuno%20Wave%20Rider%2027&n=1',1,0,0,177,14,'2026-11-11 16:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','kids',3930000,6540000,'NEW','new100',1,0,'2026-11-13','/api/placeholder?text=Mizuno%20Wave%20Rider%2027&n=1',1,0,0,177,14,'2026-11-13 14:52:22'),
 (55,'lacoste-contest-120-037','Lacoste Contest 120',9,3,'IG5133','Luf-271354','Giày pickleball','### Lacoste Contest 120 – IG5133
 
 Đôi giày dùng cho pickleball, đã được kiểm tra kỹ trước khi đăng bán.
@@ -772,7 +772,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',1260000,2640000,'A','used',1,92,'2026-11-11','/api/placeholder?text=Lacoste%20Contest%20120&n=1',0,0,0,32,11,'2026-11-11 02:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',1260000,2640000,'A','used',1,92,'2026-11-13','/api/placeholder?text=Lacoste%20Contest%20120&n=1',0,0,0,32,11,'2026-11-13 00:52:22'),
 (56,'lining-ultra-light-038','Lining Ultra Light',11,4,'IG2526','Luf-271355','Giày bóng đá','### Lining Ultra Light – IG2526
 
 Đôi giày dùng cho bóng đá, đã được kiểm tra kỹ trước khi đăng bán.
@@ -785,7 +785,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','women',4280000,9790000,'A','used',1,70,'2026-11-10','/api/placeholder?text=Lining%20Ultra%20Light&n=1',0,0,1,187,8,'2026-11-10 12:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','women',4280000,9790000,'A','used',1,70,'2026-11-12','/api/placeholder?text=Lining%20Ultra%20Light&n=1',0,0,1,187,8,'2026-11-12 10:52:22'),
 (57,'converse-chuck-70-high-039','Converse Chuck 70 High',5,6,'HQ5032','Luf-271356','Giày bóng chuyền','### Converse Chuck 70 High – HQ5032
 
 Đôi giày dùng cho bóng chuyền, đã được kiểm tra kỹ trước khi đăng bán.
@@ -798,7 +798,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','men',3070000,5890000,'NEW','new100',1,0,'2026-11-09','/api/placeholder?text=Converse%20Chuck%2070%20High&n=1',0,0,0,134,20,'2026-11-09 22:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','men',3070000,5890000,'NEW','new100',1,0,'2026-11-11','/api/placeholder?text=Converse%20Chuck%2070%20High&n=1',0,0,0,134,20,'2026-11-11 20:52:22'),
 (58,'sketchers-go-walk-6-03a','Sketchers Go Walk 6',15,5,'HQ2218','Luf-271357','Giày bóng rổ','### Sketchers Go Walk 6 – HQ2218
 
 Đôi giày dùng cho bóng rổ, đã được kiểm tra kỹ trước khi đăng bán.
@@ -811,7 +811,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',3140000,4770000,'NEW','new100',1,0,'2026-11-09','/api/placeholder?text=Sketchers%20Go%20Walk%206&n=1',0,0,0,70,12,'2026-11-09 08:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',3140000,4770000,'NEW','new100',1,0,'2026-11-11','/api/placeholder?text=Sketchers%20Go%20Walk%206&n=1',0,0,0,70,12,'2026-11-11 06:52:22'),
 (59,'lining-ultra-light-03b','Lining Ultra Light',11,7,'HQ5241','Luf-271358','Giày golf','### Lining Ultra Light – HQ5241
 
 Đôi giày dùng cho golf, đã được kiểm tra kỹ trước khi đăng bán.
@@ -824,7 +824,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',800000,1670000,'NEW','new100',1,0,'2026-11-08','/api/placeholder?text=Lining%20Ultra%20Light&n=1',0,0,0,404,8,'2026-11-08 18:23:23'),
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','unisex',800000,1670000,'NEW','new100',1,0,'2026-11-10','/api/placeholder?text=Lining%20Ultra%20Light&n=1',0,0,0,404,8,'2026-11-10 16:52:22'),
 (60,'lacoste-contest-120-03c','Lacoste Contest 120',9,10,'JH5432','Luf-271359','Giày cầu lông','### Lacoste Contest 120 – JH5432
 
 Đôi giày dùng cho cầu lông, đã được kiểm tra kỹ trước khi đăng bán.
@@ -837,7 +837,7 @@ INSERT INTO products (id,slug,name,brand_id,category_id,product_code,auth_id,sho
 - Form hơi ôm với người bàn chân bè.
 
 **Lưu ý**
-- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','women',3180000,5600000,'NEW','new100',1,0,'2026-11-08','/api/placeholder?text=Lacoste%20Contest%20120&n=1',0,0,0,14,15,'2026-11-08 04:23:23');
+- Nên chọn đúng size thường mang. Hàng chỉ là dữ liệu mẫu để thử nghiệm.','women',3180000,5600000,'NEW','new100',1,0,'2026-11-10','/api/placeholder?text=Lacoste%20Contest%20120&n=1',0,0,0,14,15,'2026-11-10 02:52:22');
 
 INSERT INTO product_categories (product_id,category_id) VALUES
 (1,6),
