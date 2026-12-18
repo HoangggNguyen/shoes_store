@@ -29,7 +29,7 @@ export default function AdminLoginPage() {
         return;
       }
 
-      router.push('/admin');
+      router.push('/admin/products');
     } catch (e) {
       setError('Có lỗi xảy ra');
     } finally {

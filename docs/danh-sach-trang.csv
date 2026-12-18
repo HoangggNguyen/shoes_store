@@ -8,13 +8,13 @@
 7,Website khách hàng,Đặt hàng thành công,/order/success,Hiển thị mã đơn và thông báo shop sẽ gọi xác nhận,Phase 2C,Chưa làm,Dễ
 8,Website khách hàng,Tra cứu đơn hàng,/order/lookup,Tra cứu tình trạng đơn bằng mã đơn và số điện thoại,Phase 2C,Chưa làm,Dễ
 9,Quản trị,Đăng nhập quản trị,/admin/login,"Đăng nhập bằng email và mật khẩu, khóa tạm khi nhập sai nhiều lần",Phase 2A,Đã xong,Dễ
-10,Quản trị,Tổng quan (Dashboard),/admin,"Đơn mới, doanh thu theo ngày, sản phẩm sắp hết hàng, liên hệ chưa đọc",Phase 2C,Chưa làm,Trung bình
+10,Quản trị,Tổng quan (Dashboard),/admin,"Đơn mới, doanh thu theo ngày, sản phẩm sắp hết hàng, liên hệ chưa đọc",Phase 2C,Đã bỏ khỏi phạm vi (khách yêu cầu),Trung bình
 11,Quản trị,Quản lý sản phẩm,/admin/products,"Danh sách, tìm kiếm, lọc, thêm/sửa/xóa, bật/tắt hiển thị, đánh dấu mới về/nổi bật",Phase 2B,Chưa làm,Trung bình
 12,Quản trị,Sửa sản phẩm (biến thể và hình ảnh),/admin/products/[mã],"Quản lý size, màu, giá, tồn kho; tải ảnh, sắp xếp, chọn ảnh đại diện, gán ảnh theo màu; mô tả có xem trước",Phase 2B,Chưa làm,Khó
 13,Quản trị,Thương hiệu và loại giày,/admin/catalog,Thêm/sửa/xóa thương hiệu và loại giày,Phase 2B,Chưa làm,Dễ
-14,Quản trị,Chiến dịch giảm giá,/admin/campaigns,"Tạo chiến dịch sale theo sản phẩm/thương hiệu/loại giày, thời gian áp dụng, xem trước giá sau giảm",Phase 2B,Chưa làm,Khó
+14,Quản trị,Chiến dịch giảm giá,/admin/campaigns,"Tạo chiến dịch sale theo sản phẩm/thương hiệu/loại giày, thời gian áp dụng, xem trước giá sau giảm",Phase 2B,Đã bỏ khỏi phạm vi (khách yêu cầu),Khó
 15,Quản trị,Banner,/admin/banners,"Thêm/sửa/xóa banner trang chủ, thứ tự hiển thị, thời gian hiển thị, bật/tắt",Phase 2B,Chưa làm,Dễ
-16,Quản trị,Quản lý đơn hàng,/admin/orders,"Danh sách đơn, lọc theo trạng thái và ngày, chi tiết đơn, đổi trạng thái, hủy đơn, ghi chú nội bộ, in đơn",Phase 2C,Chưa làm,Khó
+16,Quản trị,Quản lý đơn hàng,/admin/orders,"Danh sách đơn, lọc theo trạng thái và ngày, chi tiết đơn, đổi trạng thái, hủy đơn, ghi chú nội bộ, in đơn",Phase 2C,Đã bỏ khỏi phạm vi (khách yêu cầu),Khó
 17,Quản trị,Tin nhắn liên hệ,/admin/contacts,"Xem tin nhắn khách gửi, đánh dấu đã đọc và đã xử lý",Phase 2C,Chưa làm,Dễ
 18,Quản trị,Cài đặt website,/admin/settings,"Tên cửa hàng, hotline, email, địa chỉ, giờ mở cửa, chính sách, mạng xã hội",Phase 2B,Chưa làm,Dễ
 19,Quản trị,Quản lý tài khoản quản trị (tùy chọn),/admin/users,Thêm/khóa/mở tài khoản quản trị viên,Phase 2C,Chưa làm,Dễ

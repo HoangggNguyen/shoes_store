@@ -23,6 +23,8 @@ const empty: Product = {
   is_featured: false, is_new_arrival: false, is_best_seller: false, categories: [],
 };
 
+const FLAGS = [["is_active", "Hiển thị"], ["is_featured", "Nổi bật"], ["is_new_arrival", "Mới về"], ["is_best_seller", "Bán chạy"], ["is_authenticated", "Đã kiểm định"]] as const;
+
 function localDate(value: string | null) {
   if (!value) return "";
   const date = new Date(value);
@@ -76,7 +78,7 @@ export default function ProductForm({ productId }: { productId?: number }) {
     return () => { active = false; };
   }, [productId]);
 
-  const change = <K extends keyof Product>(key: K, value: Product[K]) => setForm(f => ({ ...f, [key]: value }));
+  const change = <K extends keyof Product>(key: K, value: Product[K]) => { setSuccess(""); setForm(f => ({ ...f, [key]: value })); };
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     setBusy(true); setError(""); setSuccess("");
@@ -93,35 +95,82 @@ export default function ProductForm({ productId }: { productId?: number }) {
     finally { setBusy(false); }
   }
 
-  if (loading) return <p>Đang tải thông tin sản phẩm...</p>;
+  if (loading) return <div className="adm-card"><div className="adm-empty">Đang tải thông tin sản phẩm...</div></div>;
   if (error && !brands.length) return <p role="alert" className="notice bad">{error}</p>;
-  return <form onSubmit={submit} style={{ display: "grid", gap: 12, maxWidth: 700, marginBottom: 32 }}>
-    <h2>{productId ? "Thông tin sản phẩm" : "Thêm sản phẩm"}</h2>
-    {!productId && <p className="muted">Sản phẩm mới ở trạng thái ẩn. Sau khi tải đủ tối thiểu 6 ảnh (tối đa 12), bật "Hiển thị" để đăng lên website.</p>}
-    {error && <p role="alert" className="notice bad">{error}</p>}
-    {success && <p role="status" className="notice ok">{success}</p>}
-    <label className="field">Tên sản phẩm<input required maxLength={200} value={form.name} onChange={e => change("name", e.target.value)} /></label>
-    <label className="field">Đường dẫn (để trống để tạo tự động)<input maxLength={200} value={form.slug} onChange={e => change("slug", e.target.value)} /></label>
-    <label className="field">Thương hiệu<select required value={form.brand_id} onChange={e => change("brand_id", e.target.value)}><option value="">Chọn thương hiệu</option>{brands.map(x => <option key={x.id} value={x.id}>{x.name}</option>)}</select></label>
-    <label className="field">Loại giày chính<select required value={form.category_id} onChange={e => change("category_id", e.target.value)}><option value="">Chọn loại giày</option>{categories.map(x => <option key={x.id} value={x.id}>{x.name}</option>)}</select></label>
-    <fieldset><legend>Loại giày bổ sung</legend>{categories.map(x => <label key={x.id} style={{ display: "inline-block", marginRight: 12 }}><input type="checkbox" checked={form.categories.includes(x.id)} onChange={e => change("categories", e.target.checked ? [...form.categories, x.id] : form.categories.filter(id => id !== x.id))} /> {x.name}</label>)}</fieldset>
-    <label className="field">Mã sản phẩm<input maxLength={50} value={form.product_code} onChange={e => change("product_code", e.target.value)} /></label>
-    <label className="field">Giá bán<input type="number" min={0} step={1} required value={form.price} onChange={e => change("price", e.target.value)} /></label>
-    <label className="field">Giá gốc<input type="number" min={0} step={1} value={form.original_price} onChange={e => change("original_price", e.target.value)} /></label>
-    <label className="field">Giá khuyến mãi<input type="number" min={0} step={1} value={form.sale_price} onChange={e => change("sale_price", e.target.value)} /></label>
-    <label className="field">Bắt đầu khuyến mãi<input type="datetime-local" value={form.sale_start} onChange={e => change("sale_start", e.target.value)} /></label>
-    <label className="field">Kết thúc khuyến mãi<input type="datetime-local" value={form.sale_end} onChange={e => change("sale_end", e.target.value)} /></label>
-    <label className="field">Giới tính<select value={form.gender} onChange={e => change("gender", e.target.value)}><option value="unisex">Unisex</option><option value="men">Nam</option><option value="women">Nữ</option><option value="kids">Trẻ em</option></select></label>
-    <label className="field">Tình trạng<select value={form.condition_code} onChange={e => change("condition_code", e.target.value)}>{["NEW", "S", "A", "B", "C"].map(x => <option key={x} value={x}>{x}</option>)}</select></label>
-    <label className="field">Kho<select value={form.inventory_type} onChange={e => change("inventory_type", e.target.value)}><option value="new100">Mới 100%</option><option value="used">Đã qua sử dụng</option></select></label>
-    <label className="field">Điểm kiểm định<input type="number" min={0} max={100} step={1} value={form.total_auth_score} onChange={e => change("total_auth_score", e.target.value)} /></label>
-    <label className="field">Ngày kiểm định<input type="date" value={form.verified_date} onChange={e => change("verified_date", e.target.value)} /></label>
-    <label className="field">Mô tả ngắn<textarea maxLength={255} value={form.short_description} onChange={e => change("short_description", e.target.value)} /></label>
-    <label className="field">Mô tả Markdown<textarea rows={8} value={form.description} onChange={e => change("description", e.target.value)} /></label>
-    <button className="btn" type="button" onClick={() => setPreview(!preview)}>{preview ? "Ẩn xem trước" : "Xem trước mô tả"}</button>
-    {preview && <div className="info-box markdown"><ReactMarkdown>{form.description}</ReactMarkdown></div>}
-    {([["is_active", "Hiển thị"], ["is_featured", "Nổi bật"], ["is_new_arrival", "Mới về"], ["is_best_seller", "Bán chạy"], ["is_authenticated", "Đã kiểm định"]] as const).map(([key, label]) =>
-      <label key={key}><input type="checkbox" checked={form[key]} onChange={e => change(key, e.target.checked)} /> {label}</label>)}
-    <button className="btn btn-primary" disabled={busy}>{busy ? "Đang lưu..." : "Lưu sản phẩm"}</button>
-  </form>;
+  return (
+    <form onSubmit={submit} className="adm-card">
+      {!productId && <div className="adm-section"><p className="hint" style={{ margin: 0 }}>Sản phẩm mới ở trạng thái ẩn. Sau khi tải đủ tối thiểu 6 ảnh (tối đa 12), bật "Hiển thị" để đăng lên website.</p></div>}
+
+      <section className="adm-section">
+        <h3>Thông tin cơ bản</h3>
+        <p className="hint">Tên, thương hiệu và phân loại sản phẩm.</p>
+        <div className="adm-grid">
+          <label className="field span-2">Tên sản phẩm *<input required maxLength={200} value={form.name} onChange={e => change("name", e.target.value)} /></label>
+          <label className="field">Thương hiệu *<select required value={form.brand_id} onChange={e => change("brand_id", e.target.value)}><option value="">Chọn thương hiệu</option>{brands.map(x => <option key={x.id} value={x.id}>{x.name}</option>)}</select></label>
+          <label className="field">Loại giày chính *<select required value={form.category_id} onChange={e => change("category_id", e.target.value)}><option value="">Chọn loại giày</option>{categories.map(x => <option key={x.id} value={x.id}>{x.name}</option>)}</select></label>
+          <div className="field span-2">Loại giày bổ sung
+            <div className="adm-checks">{categories.map(x => (
+              <label key={x.id} className="adm-check"><input type="checkbox" checked={form.categories.includes(x.id)} onChange={e => change("categories", e.target.checked ? [...form.categories, x.id] : form.categories.filter(id => id !== x.id))} />{x.name}</label>
+            ))}</div>
+          </div>
+          <label className="field">Mã sản phẩm<input maxLength={50} value={form.product_code} onChange={e => change("product_code", e.target.value)} /></label>
+          <label className="field">Đường dẫn (để trống để tự tạo)<input maxLength={200} value={form.slug} onChange={e => change("slug", e.target.value)} /></label>
+          <label className="field">Giới tính<select value={form.gender} onChange={e => change("gender", e.target.value)}><option value="unisex">Unisex</option><option value="men">Nam</option><option value="women">Nữ</option><option value="kids">Trẻ em</option></select></label>
+          <label className="field">Kho<select value={form.inventory_type} onChange={e => change("inventory_type", e.target.value)}><option value="new100">Mới 100%</option><option value="used">Đã qua sử dụng</option></select></label>
+        </div>
+      </section>
+
+      <section className="adm-section">
+        <h3>Giá bán</h3>
+        <p className="hint">Đơn vị: đồng. Giá khuyến mãi chỉ áp dụng trong khoảng thời gian đã đặt.</p>
+        <div className="adm-grid">
+          <label className="field">Giá bán *<input type="number" min={0} step={1} required value={form.price} onChange={e => change("price", e.target.value)} /></label>
+          <label className="field">Giá gốc (hiển thị gạch ngang)<input type="number" min={0} step={1} value={form.original_price} onChange={e => change("original_price", e.target.value)} /></label>
+          <label className="field">Giá khuyến mãi<input type="number" min={0} step={1} value={form.sale_price} onChange={e => change("sale_price", e.target.value)} /></label>
+          <span />
+          <label className="field">Bắt đầu khuyến mãi<input type="datetime-local" value={form.sale_start} onChange={e => change("sale_start", e.target.value)} /></label>
+          <label className="field">Kết thúc khuyến mãi<input type="datetime-local" value={form.sale_end} onChange={e => change("sale_end", e.target.value)} /></label>
+        </div>
+      </section>
+
+      <section className="adm-section">
+        <h3>Kiểm định</h3>
+        <div className="adm-grid">
+          <label className="field">Tình trạng<select value={form.condition_code} onChange={e => change("condition_code", e.target.value)}>{["NEW", "S", "A", "B", "C"].map(x => <option key={x} value={x}>{x}</option>)}</select></label>
+          <label className="field">Điểm kiểm định (0-100)<input type="number" min={0} max={100} step={1} value={form.total_auth_score} onChange={e => change("total_auth_score", e.target.value)} /></label>
+          <label className="field">Ngày kiểm định<input type="date" value={form.verified_date} onChange={e => change("verified_date", e.target.value)} /></label>
+        </div>
+      </section>
+
+      <section className="adm-section">
+        <h3>Mô tả</h3>
+        <p className="hint">Mô tả chi tiết hỗ trợ Markdown (**đậm**, danh sách, tiêu đề).</p>
+        <div className="adm-grid">
+          <label className="field span-2">Mô tả ngắn<textarea rows={2} maxLength={255} value={form.short_description} onChange={e => change("short_description", e.target.value)} /></label>
+          <div className="field span-2">
+            <div className="adm-seg" role="group" aria-label="Chế độ mô tả">
+              <button type="button" aria-pressed={!preview} onClick={() => setPreview(false)}>Soạn thảo</button>
+              <button type="button" aria-pressed={preview} onClick={() => setPreview(true)}>Xem trước</button>
+            </div>
+            {preview
+              ? <div className="info-box markdown" style={{ margin: 0, minHeight: 180 }}>{form.description ? <ReactMarkdown>{form.description}</ReactMarkdown> : <span className="muted">Chưa có nội dung.</span>}</div>
+              : <textarea rows={8} value={form.description} onChange={e => change("description", e.target.value)} aria-label="Mô tả Markdown" />}
+          </div>
+        </div>
+      </section>
+
+      <section className="adm-section">
+        <h3>Hiển thị</h3>
+        <div className="adm-checks">{FLAGS.map(([key, label]) => (
+          <label key={key} className="adm-check"><input type="checkbox" checked={form[key]} onChange={e => change(key, e.target.checked)} />{label}</label>
+        ))}</div>
+      </section>
+
+      <div className="adm-savebar">
+        {error && <span role="alert" className="notice bad">{error}</span>}
+        {success && <span role="status" className="notice ok">{success}</span>}
+        <button className="btn btn-primary" disabled={busy}>{busy ? "Đang lưu..." : productId ? "Lưu thay đổi" : "Tạo sản phẩm"}</button>
+      </div>
+    </form>
+  );
 }

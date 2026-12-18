@@ -1,45 +1,8 @@
 import { describe, test } from "node:test";
 import { strict as assert } from "node:assert";
-import { allowedNext, canTransition, ORDER_STATUSES, stockDeltas, stockEffect } from "../src/server/orderState.ts";
 import { canAddImage, canPublish, canRemoveImage } from "../src/server/imageLimits.ts";
 import { buildZaloMessage, zaloLink } from "../src/lib/zaloMessage.ts";
 import { checkDeactivate } from "../src/server/adminUsers.ts";
-
-describe("order lifecycle", () => {
-  test("allows only the forward path and cancellation", () => {
-    assert.deepEqual(allowedNext("new"), ["confirmed", "cancelled"]);
-    assert.equal(canTransition("confirmed", "shipping"), true);
-    assert.equal(canTransition("shipping", "completed"), true);
-    assert.equal(canTransition("shipping", "cancelled"), true);
-  });
-  test("rejects skipping, going back and leaving final states", () => {
-    assert.equal(canTransition("new", "shipping"), false);
-    assert.equal(canTransition("new", "completed"), false);
-    assert.equal(canTransition("confirmed", "new"), false);
-    for (const to of ORDER_STATUSES) {
-      assert.equal(canTransition("completed", to), false);
-      assert.equal(canTransition("cancelled", to), false);
-      assert.equal(canTransition("new", "new"), false);
-    }
-  });
-});
-
-describe("stock effects", () => {
-  test("deducts on confirm, restores on cancel after confirm only", () => {
-    assert.equal(stockEffect("new", "confirmed"), "deduct");
-    assert.equal(stockEffect("new", "cancelled"), "none");
-    assert.equal(stockEffect("confirmed", "cancelled"), "restore");
-    assert.equal(stockEffect("shipping", "cancelled"), "restore");
-    assert.equal(stockEffect("confirmed", "shipping"), "none");
-    assert.equal(stockEffect("shipping", "completed"), "none");
-  });
-  test("builds signed deltas, merges duplicates, orders by variant id", () => {
-    const items = [{ variantId: 9, quantity: 1 }, { variantId: 3, quantity: 2 }, { variantId: 9, quantity: 2 }];
-    assert.deepEqual(stockDeltas("deduct", items), [{ variantId: 3, delta: -2 }, { variantId: 9, delta: -3 }]);
-    assert.deepEqual(stockDeltas("restore", items), [{ variantId: 3, delta: 2 }, { variantId: 9, delta: 3 }]);
-    assert.deepEqual(stockDeltas("none", items), []);
-  });
-});
 
 describe("image limits", () => {
   test("caps at 12 images and requires 6 to publish", () => {

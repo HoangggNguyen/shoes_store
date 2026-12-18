@@ -151,23 +151,6 @@ export const adminBannerSchema = z.object({
 }).refine(data => !data.start_at || !data.end_at || Date.parse(data.start_at) < Date.parse(data.end_at), { message: "Thời gian kết thúc phải sau thời gian bắt đầu", path: ["end_at"] });
 export type AdminBannerInput = z.infer<typeof adminBannerSchema>;
 
-export const campaignSchema = z.object({
-  name: z.string().trim().min(1).max(255),
-  discount_type: z.enum(["percent", "amount"]),
-  discount_value: z.coerce.number().min(0).max(99_999_999.99),
-  start_at: z.string().datetime(),
-  end_at: z.string().datetime(),
-  is_active: z.boolean(),
-  targets: z.array(z.object({ target_type: z.enum(["product", "brand", "category"]), target_id: z.coerce.number().int().positive() })).min(1).max(1000),
-}).superRefine((data, ctx) => {
-  if (Date.parse(data.start_at) >= Date.parse(data.end_at)) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["end_at"], message: "Thời gian kết thúc phải sau thời gian bắt đầu" });
-  if (data.discount_type === "percent" && data.discount_value > 100) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["discount_value"], message: "Mức giảm tối đa là 100%" });
-  if (Math.abs(Math.round(data.discount_value * 100) - data.discount_value * 100) > 1e-6) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["discount_value"], message: "Tối đa hai chữ số thập phân" });
-  if (data.discount_type === "amount" && !Number.isInteger(data.discount_value)) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["discount_value"], message: "Số tiền phải là số nguyên" });
-  if (new Set(data.targets.map(t => `${t.target_type}:${t.target_id}`)).size !== data.targets.length) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["targets"], message: "Đối tượng bị trùng" });
-});
-export type CampaignInput = z.infer<typeof campaignSchema>;
-
 const nullableText = (schema: z.ZodString) => z.preprocess(v => v === "" ? null : v, schema.nullable().optional());
 export const adminSettingsSchema = z.object({
   site_name: z.string().trim().min(1).max(200).optional(),

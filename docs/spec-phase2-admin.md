@@ -136,3 +136,16 @@ Thay đổi dữ liệu thêm: migration `db/migrations/004_orders_zalo.sql` (c�
 - `npm test` lỗi trên Node 20 vì cờ `--experimental-strip-types` (cần Node ≥ 22.6). Cần nâng Node hoặc đổi script sang `tsx`.
 - `docs/openapi-admin.yaml`, README, cập nhật `phase2-checklist.md` và các file CSV (`hang-muc.csv`, `danh-sach-trang.csv`).
 - Triển khai VPS.
+
+### Thay đổi phạm vi (khách xác nhận, người thực hiện: trinv)
+
+Ba trang quản trị sau đã bị **bỏ khỏi phạm vi** và code đã được xóa:
+- Tổng quan (Dashboard) `/admin`. Truy cập `/admin` giờ chuyển sang `/admin/products`. Sau đăng nhập cũng vào thẳng `/admin/products`.
+- Chiến dịch giảm giá `/admin/campaigns` (trang, API, `campaignSchema`).
+- Quản lý đơn hàng `/admin/orders` (danh sách, chi tiết, đổi trạng thái, trừ/hoàn tồn kho, ghi chú nội bộ, in đơn, badge đơn mới).
+
+Hệ quả cần lưu ý:
+- Giỏ hàng, đặt hàng, tra cứu đơn và nút Zalo phía khách vẫn còn. Đơn khách đặt được lưu vào bảng `orders` nhưng **admin hiện không có màn hình để xem hay xử lý đơn**. Cần chốt cách shop nhận đơn (Zalo/điện thoại) hoặc bỏ luôn giỏ hàng và đặt hàng.
+- Các bảng `sale_campaigns`, `sale_campaign_targets` vẫn còn trong DB, và `effectivePriceSql` vẫn tính theo chiến dịch nếu có dữ liệu. Giá sale theo từng sản phẩm vẫn dùng được.
+- Các mục C6–C9, C11 (phần đơn hàng) và B7 trong `phase2-checklist.md` không còn áp dụng.
+- Vẫn giữ: inbox liên hệ, `/admin/users`, giới hạn 6–12 ảnh, nút Zalo.

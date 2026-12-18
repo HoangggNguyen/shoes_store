@@ -1,7 +1,6 @@
 import { describe, test } from "node:test";
 import { strict as assert } from "node:assert";
 import { effectivePrice } from "../src/server/pricing.ts";
-import { campaignSchema } from "../src/server/query.ts";
 
 describe("sale pricing", () => {
   const now = new Date("2030-01-02T00:00:00Z");
@@ -23,12 +22,5 @@ describe("sale pricing", () => {
   test("clamps to zero and rounds percentage to dong", () => {
     assert.equal(effectivePrice(101, null, [{ type: "percent", value: 25, start, end, active: true }], now), 76);
     assert.equal(effectivePrice(100, null, [{ type: "amount", value: 500, start, end, active: true }], now), 0);
-  });
-  test("validates campaign value, dates and unique targets", () => {
-    const input = { name: "Sale", discount_type: "percent", discount_value: 10, start_at: start.toISOString(), end_at: end.toISOString(), is_active: true, targets: [{ target_type: "brand", target_id: 1 }] };
-    assert.equal(campaignSchema.safeParse(input).success, true);
-    assert.equal(campaignSchema.safeParse({ ...input, discount_value: 101 }).success, false);
-    assert.equal(campaignSchema.safeParse({ ...input, end_at: input.start_at }).success, false);
-    assert.equal(campaignSchema.safeParse({ ...input, targets: [...input.targets, ...input.targets] }).success, false);
   });
 });

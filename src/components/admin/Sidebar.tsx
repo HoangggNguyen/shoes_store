@@ -3,13 +3,9 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import styles from './Sidebar.module.css';
-import { useAdminCounters } from './useAdminCounters';
 
 const MENU_ITEMS = [
-  { name: 'Dashboard', href: '/admin', icon: '📊' },
   { name: 'Sản phẩm', href: '/admin/products', icon: '👟' },
-  { name: 'Chiến dịch sale', href: '/admin/campaigns', icon: '🎉' },
-  { name: 'Đơn hàng', href: '/admin/orders', icon: '📦' },
   { name: 'Liên hệ', href: '/admin/contacts', icon: '💬' },
   { name: 'Banner', href: '/admin/banners', icon: '🖼️' },
   { name: 'Thương hiệu/Loại', href: '/admin/catalog', icon: '🏷️' },
@@ -19,7 +15,6 @@ const MENU_ITEMS = [
 
 export default function AdminSidebar() {
   const pathname = usePathname();
-  const { newOrders } = useAdminCounters();
 
   return (
     <aside className={styles.sidebar}>
@@ -33,9 +28,6 @@ export default function AdminSidebar() {
           >
             <span className={styles.icon}>{item.icon}</span>
             <span>{item.name}</span>
-            {item.href === '/admin/orders' && newOrders > 0 && (
-              <span className={styles.badge} aria-label={`${newOrders} đơn mới`}>{newOrders}</span>
-            )}
           </Link>
         ))}
       </nav>
