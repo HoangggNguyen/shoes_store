@@ -1,0 +1,19 @@
+﻿STT,Nhóm,Tên màn hình,Đường dẫn,File chính,Trạng thái
+1,Website khách hàng,Trang chủ,/,src/app/(site)/page.tsx,Đã xong
+2,Website khách hàng,Danh sách sản phẩm,/products,src/app/(site)/products/page.tsx,Đã xong
+3,Website khách hàng,Chi tiết sản phẩm,/products/[slug],src/app/(site)/products/[slug]/page.tsx,Đã xong
+4,Website khách hàng,Liên hệ,/contact,src/app/(site)/contact/page.tsx,Đã xong
+5,Website khách hàng,Giỏ hàng,/cart,src/app/(site)/cart/page.tsx,Đã code
+6,Website khách hàng,Đặt hàng,/checkout,src/app/(site)/checkout/page.tsx,Đã code
+7,Website khách hàng,Đặt hàng thành công,/order/success,src/app/(site)/order/success/page.tsx,Đã code
+8,Website khách hàng,Tra cứu đơn hàng,/order/lookup,src/app/(site)/order/lookup/page.tsx,Đã code
+9,Quản trị,Đăng nhập quản trị,/admin/login,src/app/admin/login/page.tsx,Đã xong
+10,Quản trị,Danh sách sản phẩm,/admin/products,src/app/admin/(panel)/products/page.tsx,Đã code
+11,Quản trị,Thêm sản phẩm,/admin/products/new,src/app/admin/(panel)/products/new/page.tsx,Đã code
+12,Quản trị,"Sửa sản phẩm (3 tab: thông tin, biến thể, hình ảnh)",/admin/products/[id],src/app/admin/(panel)/products/[id]/page.tsx,Đã code
+13,Quản trị,Thương hiệu và loại giày,/admin/catalog,src/app/admin/(panel)/catalog/page.tsx,Đã code
+14,Quản trị,Banner,/admin/banners,src/app/admin/(panel)/banners/page.tsx,Đã code
+15,Quản trị,Tin nhắn liên hệ,/admin/contacts,src/app/admin/(panel)/contacts/page.tsx,Đã code
+16,Quản trị,Cài đặt website,/admin/settings,src/app/admin/(panel)/settings/page.tsx,Đã code
+17,Quản trị,Tài khoản quản trị,/admin/users,src/app/admin/(panel)/users/page.tsx,Đã code
+,,"Ghi chú: /admin tự chuyển sang /admin/products. Dashboard, Chiến dịch sale, Quản lý đơn đã xóa theo yêu cầu khách.",,,

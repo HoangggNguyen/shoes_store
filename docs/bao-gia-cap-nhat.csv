@@ -1,0 +1,28 @@
+﻿STT,Nhóm,Hạng mục,Căn cứ trong mã nguồn,Trạng thái,Ngày công (có AI),Đơn giá/ngày (VND),Thành tiền (VND)
+1,Phase 1,Khởi tạo dự án và cơ sở dữ liệu,"db/schema.sql, db/seed.sql, scripts/migrate.mjs, gen-seed.mjs",Đã xong,0.5,1000000,=F2*G2
+2,Phase 1,Trang chủ,"(site)/page.tsx, FeaturedSection, /api/home",Đã xong,0.5,1000000,=F3*G3
+3,Phase 1,Danh sách sản phẩm,"ProductsView, /api/products, /api/filters, query.ts",Đã xong,1,1000000,=F4*G4
+4,Phase 1,Chi tiết sản phẩm,"ProductDetailView, /api/products/[slug], related",Đã xong,1,1000000,=F5*G5
+5,Phase 1,Trang liên hệ,"contact/page.tsx, ContactForm, /api/contact",Đã xong,0.25,1000000,=F6*G6
+6,Phase 1,"Giao diện chung (header, footer, dark mode, responsive)","layout/Header, Footer, globals.css",Đã xong,0.75,1000000,=F7*G7
+7,Phase 2A,Migration và lệnh tạo tài khoản admin,"002_phase2.sql, scripts/create-admin.mjs",Đã xong,0.5,1000000,=F8*G8
+8,Phase 2A,"Đăng nhập admin và bảo mật (giới hạn sai, CSRF, middleware)","adminAuth.ts, middleware.ts, rateLimit.ts, /api/admin/auth",Đã xong,1,1000000,=F9*G9
+9,Phase 2A,Khung giao diện admin (sidebar, header),"admin/(panel)/layout.tsx, Sidebar, Header",Đã xong,0.5,1000000,=F10*G10
+10,Phase 2B,Quản lý sản phẩm và biến thể,"AdminProductList, ProductForm, VariantManager, /api/admin/products, variants",Đã xong,1.5,1000000,=F11*G11
+11,Phase 2B,"Upload và quản lý hình ảnh (sắp xếp, ảnh đại diện, gán màu)","ImageManager, storage/, imageService.ts, /api/admin/uploads",Đã xong,1.25,1000000,=F12*G12
+12,Phase 2B,"Thương hiệu, loại giày, banner, cài đặt site","CatalogManager, BannerManager, SettingsForm, /api/admin/brands|categories|banners|settings",Đã xong,0.75,1000000,=F13*G13
+13,Phase 2B,"Giá sale theo sản phẩm (phần chiến dịch sale đã bỏ theo yêu cầu khách)","pricing.ts, variantPricing.ts",Đã xong (một phần),0.5,1000000,=F14*G14
+14,Phase 2B,Hiển thị giá sale trên website,"giá gạch, nhãn -X%, lọc/sắp xếp theo giá hiệu lực",Đã xong,0.5,1000000,=F15*G15
+15,Phase 2B,Giới hạn 6 đến 12 ảnh mỗi sản phẩm và nén ảnh,"imageLimits.ts, processImage.ts",Đã code,0.5,1000000,=F16*G16
+16,Phase 3,Giỏ hàng,"CartView, cartService.ts, cartClient.ts, /api/cart",Đã code,1.5,1000000,=F17*G17
+17,Phase 3,Đặt hàng và tra cứu đơn (COD / nhận tại shop),"CheckoutForm, OrderLookupForm, orderService.ts, /api/orders",Đã code,2,1000000,=F18*G18
+18,Phase 3,Nút gửi đơn qua Zalo (khách tự bấm gửi),"ZaloButton, zaloMessage.ts, 004_orders_zalo.sql",Đã code,0.5,1000000,=F19*G19
+19,Phase 3,Hộp thư liên hệ trong admin,"ContactInbox, /api/admin/contacts",Đã code,0.25,1000000,=F20*G20
+20,Phase 3,Quản lý tài khoản admin,"UserManager, /api/admin/users, adminUsers.ts",Đã code,0.5,1000000,=F21*G21
+21,Phase 3,"Làm lại giao diện admin (bảng, 3 tab sửa sản phẩm, thanh tiến trình, lớp phủ chờ)","NavProgress, admin.css, ProductEditor",Đã code,1,1000000,=F22*G22
+22,Phase 3,"Kiểm thử tự động (8 file test, 42 test)","tests/*.test.ts",Đã xong,1,1000000,=F23*G23
+,,TỔNG ĐÃ LÀM,,,=SUM(F2:F23),,=SUM(H2:H23)
+,,,,,,,
+,Chưa làm,"Kiểm tra trên trình duyệt, sửa lỗi, tài liệu hướng dẫn","Phần lớn mục Phase 3 trong checklist chưa tick",Chưa làm,3,1000000,=F26*G26
+,Chưa làm,"Triển khai lên VPS (Nginx, HTTPS, sao lưu)","Mới có docker-compose.yml",Chưa làm,1,1000000,=F27*G27
+,Ngoài phạm vi,"Dashboard, chiến dịch sale, quản lý đơn hàng admin",Đã xóa theo yêu cầu khách (checklist H1),Bỏ,0,1000000,=F28*G28
