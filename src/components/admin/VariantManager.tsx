@@ -41,7 +41,7 @@ export default function VariantManager({ productId, sizes, initial, onChange }: 
       await refresh();
       reset();
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Không thể lưu biến thể");
+      const m = e instanceof Error ? e.message : "Không thể lưu biến thể"; setError(m); toast.error(m);
     } finally { setBusy(false); }
   }
 
@@ -54,7 +54,7 @@ export default function VariantManager({ productId, sizes, initial, onChange }: 
       await refresh();
       if (editing === id) reset();
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Không thể xóa biến thể");
+      const m = e instanceof Error ? e.message : "Không thể xóa biến thể"; setError(m); toast.error(m);
     } finally { setBusy(false); }
   }
 

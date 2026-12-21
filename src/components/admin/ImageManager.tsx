@@ -113,7 +113,7 @@ export default function ImageManager({ productId, initial, initialThumbnail, col
                   })}>★</button>
                   <button type="button" className="btn danger" title="Xóa ảnh" disabled={busy} onClick={() => {
                     if (!window.confirm("Xóa ảnh này?")) return;
-                    void perform(async () => { await request(`/api/admin/images/${image.id}`, "DELETE"); if (isThumb) setThumbnail(null); await refresh(); });
+                    void perform(async () => { await request(`/api/admin/images/${image.id}`, "DELETE"); if (isThumb) setThumbnail(null); await refresh(); }, "Đã xóa ảnh.");
                   }}>Xóa</button>
                 </div>
               </div>

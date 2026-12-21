@@ -45,15 +45,20 @@ export default function ProductsView() {
   };
 
   const apply = () => push((p) => {
+    const keepAccessory = p.get("category") === "phu-kien";
     FILTER_KEYS.forEach((k) => (draft[k] ? p.set(k, draft[k]) : p.delete(k)));
+    if (keepAccessory) p.set("category", "phu-kien"); // the category select is hidden on this page
     p.delete("page");
   });
   const reset = () => push((p) => {
+    const keepAccessory = p.get("category") === "phu-kien";
     FILTER_KEYS.forEach((k) => p.delete(k));
+    if (keepAccessory) p.set("category", "phu-kien"); // stay on the Phụ kiện page
     p.delete("page");
   });
 
   const set = (k: string, v: string) => setDraft((d) => ({ ...d, [k]: v }));
+  const isAcc = sp.get("category") === "phu-kien";
   const page = data?.page ?? 1;
   const totalPages = data?.totalPages ?? 1;
   const pages = Array.from({ length: totalPages }, (_, i) => i + 1).filter((n) => n === 1 || n === totalPages || Math.abs(n - page) <= 2);
@@ -62,9 +67,9 @@ export default function ProductsView() {
     <div className="container">
       <div className="listing-head">
         <div>
-          <span className="eyebrow">Kho giày</span>
-          <h1>Tất Cả Kho Giày</h1>
-          <div style={{ color: "var(--muted)" }}>{data ? `${data.total} đôi trong kho` : ""}</div>
+          <span className="eyebrow">{isAcc ? "Phụ kiện" : "Kho giày"}</span>
+          <h1>{isAcc ? "Phụ Kiện (Túi, áo, lót...)" : "Tất Cả Kho Giày"}</h1>
+          <div style={{ color: "var(--muted)" }}>{data ? `${data.total} ${isAcc ? "sản phẩm" : "đôi trong kho"}` : ""}</div>
         </div>
         <div style={{ display: "flex", gap: 8 }}>
           <select aria-label="Sắp xếp" className="btn" value={sp.get("sort") ?? "newest"}
@@ -89,19 +94,19 @@ export default function ProductsView() {
                 {filters?.brands.map((b) => <option key={b.id} value={b.slug}>{b.name}</option>)}
               </select>
             </label>
-            <label className="field">Loại giày
+            {!isAcc && <label className="field">Loại giày
               <select value={draft.category ?? ""} onChange={(e) => set("category", e.target.value)}>
                 <option value="">Tất cả</option>
                 {filters?.categories.map((c) => <option key={c.id} value={c.slug}>{c.name}</option>)}
               </select>
-            </label>
+            </label>}
             <label className="field">Size
               <select value={draft.size ?? ""} onChange={(e) => set("size", e.target.value)}>
                 <option value="">Tất cả</option>
-                {filters?.sizes.map((s) => <option key={s.label} value={s.label}>{s.label}</option>)}
+                {filters?.sizes.filter((s) => (s.kind === "accessory") === isAcc).map((s) => <option key={s.label} value={s.label}>{s.label}</option>)}
               </select>
             </label>
-            <label className="field">Tình trạng
+            {!isAcc && <><label className="field">Tình trạng
               <select value={draft.condition ?? ""} onChange={(e) => set("condition", e.target.value)}>
                 <option value="">Tất cả</option>
                 <option value="used">Đã qua sử dụng</option>
@@ -113,7 +118,7 @@ export default function ProductsView() {
                 <option value="">Tất cả</option>
                 {filters?.genders.map((g) => <option key={g.code} value={g.code}>{g.label}</option>)}
               </select>
-            </label>
+            </label></>}
             <label className="field">Giá từ<input type="number" min={0} value={draft.minPrice ?? ""} onChange={(e) => set("minPrice", e.target.value)} /></label>
             <label className="field">Giá đến<input type="number" min={0} value={draft.maxPrice ?? ""} onChange={(e) => set("maxPrice", e.target.value)} /></label>
             <div className="filter-actions">

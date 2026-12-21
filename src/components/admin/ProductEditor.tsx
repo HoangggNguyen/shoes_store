@@ -14,8 +14,8 @@ const TABS = [["info", "Thông tin"], ["variants", "Biến thể"], ["images", "
 type Tab = (typeof TABS)[number][0];
 
 /** Edit page for one product. All tabs stay mounted so unsaved input is kept when switching. */
-export default function ProductEditor({ productId, sizes, variants, images, thumbnail }: {
-  productId: number; sizes: Size[]; variants: Variant[]; images: Image[]; thumbnail: string | null;
+export default function ProductEditor({ productId, type = "shoe", sizes, variants, images, thumbnail }: {
+  productId: number; type?: "shoe" | "accessory"; sizes: Size[]; variants: Variant[]; images: Image[]; thumbnail: string | null;
 }) {
   const [tab, setTab] = useState<Tab>("info");
   const [colors, setColors] = useState(() => [...new Set(variants.map(v => v.color))]);
@@ -32,7 +32,7 @@ export default function ProductEditor({ productId, sizes, variants, images, thum
           </button>
         ))}
       </div>
-      <div role="tabpanel" id="panel-info" aria-labelledby="tab-info" hidden={tab !== "info"}><ProductForm productId={productId} /></div>
+      <div role="tabpanel" id="panel-info" aria-labelledby="tab-info" hidden={tab !== "info"}><ProductForm productId={productId} type={type} /></div>
       <div role="tabpanel" id="panel-variants" aria-labelledby="tab-variants" hidden={tab !== "variants"}>
         <VariantManager productId={productId} sizes={sizes} initial={variants} onChange={list => { setColors([...new Set(list.map(v => v.color))]); setVariantCount(list.length); }} />
       </div>

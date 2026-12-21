@@ -39,7 +39,7 @@ export default function CatalogManager() {
       if (!res.ok) throw new Error(result.message || `HTTP ${res.status}`);
       setName(""); setSlug(""); setEditing(null);
       await load(kind);
-    } catch (e) { setError(e instanceof Error ? e.message : "Không thể lưu"); }
+    } catch (e) { const m = e instanceof Error ? e.message : "Không thể lưu"; setError(m); toast.error(m); }
     finally { setBusy(false); }
   }
 
@@ -58,8 +58,7 @@ export default function CatalogManager() {
   return <div>
     <h1>Thương hiệu &amp; Loại giày</h1>
     <div className="chips"><button type="button" className="chip" aria-pressed={kind === "brands"} onClick={() => setKind("brands")}>Thương hiệu</button><button type="button" className="chip" aria-pressed={kind === "categories"} onClick={() => setKind("categories")}>Loại giày</button></div>
-    {error && <p role="alert" className="notice bad">{error}</p>}
-    <form onSubmit={save} style={{ display: "grid", gap: 12, maxWidth: 450 }}>
+   <form onSubmit={save} style={{ display: "grid", gap: 12, maxWidth: 450 }}>
       <label className="field">Tên<input required maxLength={100} value={name} onChange={e => setName(e.target.value)} /></label>
       <label className="field">Đường dẫn<input value={slug} onChange={e => setSlug(e.target.value)} placeholder="Để trống để tạo tự động" /></label>
       <div><button className="btn btn-primary" disabled={busy}>{editing ? "Lưu" : "Thêm"}</button>{" "}{editing && <button className="btn" type="button" onClick={() => { setEditing(null); setName(""); setSlug(""); }}>Hủy sửa</button>}</div>

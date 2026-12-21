@@ -3,7 +3,7 @@ import ZaloButton from "@/components/cart/ZaloButton";
 import { catalogService } from "@/server/catalogService";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Đặt hàng thành công | ShoesStore" };
+export const metadata = { title: "Đặt hàng thành công | thaotranBMT" };
 
 export default async function OrderSuccessPage({ searchParams }: { searchParams: Promise<{ code?: string }> }) {
   const { code } = await searchParams;

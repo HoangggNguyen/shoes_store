@@ -7,7 +7,7 @@ export default function Footer({ s }: { s: SiteSettings | null }) {
       <div className="container">
         <div className="footer-grid">
           <div>
-            <h4>{s?.siteName ?? "ShoesStore"}</h4>
+            <h4>{s?.siteName ?? "thaotranBMT"}</h4>
             <p style={{ color: "var(--muted)" }}>Xem ảnh thực tế, tình trạng, size, giá và thông tin kiểm định trên từng sản phẩm. Liên hệ cửa hàng khi cần tư vấn.</p>
           </div>
           <div>

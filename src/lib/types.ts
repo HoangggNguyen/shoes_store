@@ -1,6 +1,6 @@
 export interface BrandRef { id: number; name: string; slug: string; logoUrl: string | null }
 export interface Category { id: number; name: string; slug: string }
-export interface Size { label: string; eu: number; us: number; cm: number }
+export interface Size { label: string; eu: number; us: number; cm: number; kind?: "shoe" | "accessory" }
 
 export interface ProductSummary {
   id: number;
@@ -20,6 +20,7 @@ export interface ProductSummary {
   isAuthenticated: boolean;
   authId: string | null;
   productCode: string | null;
+  isAccessory: boolean;
 }
 
 export interface ProductPage { items: ProductSummary[]; total: number; page: number; limit: number; totalPages: number }
@@ -44,7 +45,7 @@ export interface ProductDetail extends ProductSummary {
 export interface Filters {
   brands: BrandRef[];
   categories: Category[];
-  sizes: Size[];
+  sizes: (Size & { kind?: "shoe" | "accessory" })[];
   conditions: { code: string; label: string }[];
   genders: { code: string; label: string }[];
 }

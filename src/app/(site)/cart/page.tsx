@@ -1,6 +1,6 @@
 import CartView from "@/components/cart/CartView";
 
-export const metadata = { title: "Giỏ hàng | ShoesStore" };
+export const metadata = { title: "Giỏ hàng | thaotranBMT" };
 
 export default function CartPage() {
   return (

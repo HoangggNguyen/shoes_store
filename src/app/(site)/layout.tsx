@@ -6,7 +6,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   const settings = await catalogService.siteSettings();
   return (
     <>
-      <Header siteName={settings?.siteName ?? "ShoesStore"} />
+      <Header siteName={settings?.siteName ?? "thaotranBMT"} />
       <main>{children}</main>
       <Footer s={settings} />
     </>

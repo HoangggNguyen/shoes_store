@@ -44,8 +44,7 @@ export default function BannerManager() {
     });
   }
   return <div><h1>Banner</h1>
-    {error && <p role="alert" className="notice bad">{error}</p>}
-    <form onSubmit={save} style={{ display: "grid", gap: 12, maxWidth: 650 }}>
+   <form onSubmit={save} style={{ display: "grid", gap: 12, maxWidth: 650 }}>
       <label className="field">Tiêu đề<input required value={draft.title} onChange={e => setDraft({ ...draft, title: e.target.value })} /></label>
       <label className="field">URL ảnh<input required value={draft.image_url} onChange={e => setDraft({ ...draft, image_url: e.target.value })} /></label>
       <label className="field">Tải ảnh<input type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={e => {
@@ -63,7 +62,7 @@ export default function BannerManager() {
     <table><thead><tr><th>Ảnh</th><th>Tiêu đề</th><th>Thứ tự</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>
       {banners.map(b => <tr key={b.id}><td><img src={b.image_url} alt="" width={100} /></td><td>{b.title}</td><td>{b.sort_order}</td><td>{b.is_active ? "Bật" : "Tắt"}</td><td>
         <button className="btn" type="button" disabled={busy} onClick={() => { setEditing(b.id); setDraft({ title: b.title, image_url: b.image_url, link_url: b.link_url ?? "", sort_order: String(b.sort_order), is_active: !!b.is_active, start_at: localDate(b.start_at), end_at: localDate(b.end_at) }); }}>Sửa</button>{" "}
-        <button className="btn" type="button" disabled={busy} onClick={() => { if (window.confirm("Xóa banner này?")) void action(async () => { await request(`/api/admin/banners/${b.id}`, "DELETE"); await load(); }); }}>Xóa</button>
+        <button className="btn" type="button" disabled={busy} onClick={() => { if (window.confirm("Xóa banner này?")) void action(async () => { await request(`/api/admin/banners/${b.id}`, "DELETE"); await load(); }, "Đã xóa banner."); }}>Xóa</button>
       </td></tr>)}
     </tbody></table>
   </div>;

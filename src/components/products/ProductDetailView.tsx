@@ -48,7 +48,7 @@ export default function ProductDetailView({ p }: { p: ProductDetail }) {
   return (
     <div className="container">
       <div className="crumbs">
-        <Link href="/">Trang chủ</Link> / <Link href="/products?inventory=all">Kho giày</Link> / {p.name}
+        <Link href="/">Trang chủ</Link> / {p.isAccessory ? <Link href="/products?category=phu-kien">Phụ kiện</Link> : <Link href="/products?inventory=all">Kho giày</Link>} / {p.name}
       </div>
       <div className="detail">
         <div className="gallery">
@@ -72,9 +72,9 @@ export default function ProductDetailView({ p }: { p: ProductDetail }) {
           <span className="eyebrow">{p.brand.name}</span>
           <h1>{p.name}</h1>
           <div className="price-lg">{formatVnd(price)}{regularPrice > price ? <><s>{formatVnd(regularPrice)}</s> <span>-{Math.round((1 - price / regularPrice) * 100)}%</span></> :
-            p.originalPrice && p.originalPrice > price && <s>{formatVnd(p.originalPrice)}</s>}</div>
+            p.originalPrice && p.originalPrice > price && <><s>{formatVnd(p.originalPrice)}</s> <span>-{Math.round((1 - price / p.originalPrice) * 100)}%</span></>}</div>
 
-          <div className="info-box">
+          {!p.isAccessory && <div className="info-box">
             <h2>Thông tin kiểm định</h2>
             <dl>
               <dt>Tình trạng</dt><dd>{p.conditionLabel}</dd>
@@ -84,7 +84,7 @@ export default function ProductDetailView({ p }: { p: ProductDetail }) {
               {p.verifiedDate && <><dt>Ngày kiểm định</dt><dd>{p.verifiedDate}</dd></>}
               {p.category && <><dt>Loại giày</dt><dd>{p.category.name}</dd></>}
             </dl>
-          </div>
+          </div>}
 
           {colors.length > 0 && (
             <>

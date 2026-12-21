@@ -7,7 +7,8 @@ type Product = { id: number; name: string; brand_name: string; price: number; to
 type Result = { items: Product[]; total: number; page: number; limit: number };
 type Ref = { id: number; name: string };
 
-export default function AdminProductList() {
+export default function AdminProductList({ type = "shoe" }: { type?: "shoe" | "accessory" }) {
+  const accessory = type === "accessory";
   const [query, setQuery] = useState("");
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
@@ -42,6 +43,7 @@ export default function AdminProductList() {
     if (brand) params.set("brand", brand);
     if (category) params.set("category", category);
     params.set("active", active);
+    params.set("type", type);
     fetch(`/api/admin/products?${params}`, { signal: controller.signal })
       .then(async response => {
         if (!response.ok) throw new Error(`Không thể tải sản phẩm (HTTP ${response.status})`);
@@ -50,7 +52,7 @@ export default function AdminProductList() {
       .then(setData)
       .catch(e => { if (!controller.signal.aborted) setError(e instanceof Error ? e.message : "Không thể tải sản phẩm"); });
     return () => controller.abort();
-  }, [search, page, brand, category, active, revision]);
+  }, [search, page, brand, category, active, revision, type]);
 
   async function remove(id: number) {
     if (!window.confirm("Xóa sản phẩm này khỏi cửa hàng?")) return;
@@ -66,15 +68,15 @@ export default function AdminProductList() {
   return (
     <div>
       <div className="adm-head">
-        <h1>Sản phẩm</h1>
-        <Link className="btn btn-primary" href="/admin/products/new">+ Thêm sản phẩm</Link>
+        <h1>{accessory ? "Phụ kiện" : "Giày"}</h1>
+        <Link className="btn btn-primary" href={accessory ? "/admin/products/new?type=accessory" : "/admin/products/new"}>{accessory ? "+ Thêm phụ kiện" : "+ Thêm giày"}</Link>
       </div>
       {error && <p role="alert" className="notice bad">{error}</p>}
       <div className="adm-card">
         <div className="adm-toolbar">
           <label className="field grow">Tìm kiếm<input type="search" placeholder="Tên hoặc mã sản phẩm" value={query} onChange={e => setQuery(e.target.value)} /></label>
           <label className="field">Thương hiệu<select value={brand} onChange={e => { setPage(1); setBrand(e.target.value); }}><option value="">Tất cả</option>{brands.map(x => <option key={x.id} value={x.id}>{x.name}</option>)}</select></label>
-          <label className="field">Loại giày<select value={category} onChange={e => { setPage(1); setCategory(e.target.value); }}><option value="">Tất cả</option>{categories.map(x => <option key={x.id} value={x.id}>{x.name}</option>)}</select></label>
+          {!accessory && <label className="field">Loại giày<select value={category} onChange={e => { setPage(1); setCategory(e.target.value); }}><option value="">Tất cả</option>{categories.map(x => <option key={x.id} value={x.id}>{x.name}</option>)}</select></label>}
           <label className="field">Trạng thái<select value={active} onChange={e => { setPage(1); setActive(e.target.value); }}><option value="all">Tất cả</option><option value="1">Hiển thị</option><option value="0">Đã ẩn</option></select></label>
         </div>
         <div className="adm-table-wrap">
@@ -83,20 +85,20 @@ export default function AdminProductList() {
             <tbody>
               {data?.items.map(p => <tr key={p.id}>
                 <td>{p.thumbnail_url ? <img className="adm-thumb" src={p.thumbnail_url} alt="" width={48} height={48} loading="lazy" /> : <div className="adm-thumb" />}</td>
-                <td><Link href={`/admin/products/${p.id}`}>{p.name}</Link></td>
+                <td><Link href={`/admin/products/${p.id}${accessory ? "?type=accessory" : ""}`}>{p.name}</Link></td>
                 <td>{p.brand_name}</td>
                 <td className="num">{p.price.toLocaleString("vi-VN")} ₫</td>
                 <td className="num">{p.total_stock <= 3 ? <span className="adm-pill bad">{p.total_stock}</span> : p.total_stock}</td>
                 <td><span className={`adm-pill ${p.is_active ? "ok" : ""}`}>{p.is_active ? "Hiển thị" : "Đã ẩn"}</span></td>
-                <td className="actions"><Link className="btn sm" href={`/admin/products/${p.id}`}>Sửa</Link>{" "}<button className="btn sm danger" type="button" onClick={() => remove(p.id)}>Xóa</button></td>
+                <td className="actions"><Link className="btn sm" href={`/admin/products/${p.id}${accessory ? "?type=accessory" : ""}`}>Sửa</Link>{" "}<button className="btn sm danger" type="button" onClick={() => remove(p.id)}>Xóa</button></td>
               </tr>)}
             </tbody>
           </table>
           {!data && !error && <div className="adm-empty">Đang tải...</div>}
-          {data && !data.items.length && <div className="adm-empty">Không có sản phẩm phù hợp.</div>}
+          {data && !data.items.length && <div className="adm-empty">{accessory ? "Chưa có phụ kiện nào." : "Không có sản phẩm phù hợp."}</div>}
         </div>
         <div className="adm-foot">
-          <span>{data ? `${data.total} sản phẩm` : ""}</span>
+          <span>{data ? `${data.total} ${accessory ? "phụ kiện" : "sản phẩm"}` : ""}</span>
           <div className="pager">
             <button type="button" disabled={page <= 1} onClick={() => setPage(p => p - 1)}>‹</button>
             <button type="button" aria-current="page">{page}/{pages}</button>

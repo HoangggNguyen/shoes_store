@@ -7,6 +7,7 @@ import { effectivePriceSql } from "./pricing";
 const SUMMARY_SELECT = `
   SELECT p.*, b.name AS brand_name, b.slug AS brand_slug, b.logo_url AS brand_logo,
          COALESCE((SELECT SUM(v.stock) FROM product_variants v WHERE v.product_id = p.id), 0) AS total_stock,
+         EXISTS (SELECT 1 FROM categories c_acc WHERE c_acc.id = p.category_id AND c_acc.slug = 'phu-kien') AS is_accessory,
          ${effectivePriceSql("p.price")} AS effective_price
   FROM products p JOIN brands b ON b.id = p.brand_id`;
 
@@ -520,8 +521,8 @@ export const adminBannerRepository = {
 export const siteRepository = {
   banners: () => query("SELECT id, title, image_url, link_url FROM banners WHERE is_active = 1 AND (start_at IS NULL OR start_at <= UTC_TIMESTAMP()) AND (end_at IS NULL OR end_at > UTC_TIMESTAMP()) ORDER BY sort_order, id"),
   brands: () => query("SELECT id, name, slug, logo_url AS brand_logo FROM brands WHERE is_active = 1 ORDER BY name"),
-  categories: () => query("SELECT id, name, slug FROM categories ORDER BY id"),
-  sizes: () => query("SELECT label, eu, us, cm FROM sizes ORDER BY sort_order"),
+  categories: () => query("SELECT id, name, slug FROM categories WHERE slug <> 'phu-kien' ORDER BY id"),
+  sizes: () => query("SELECT label, eu, us, cm, kind FROM sizes WHERE is_active = 1 ORDER BY sort_order"),
   async settings() {
     const [r] = await query("SELECT * FROM site_settings WHERE id = 1");
     return r as Row | undefined;

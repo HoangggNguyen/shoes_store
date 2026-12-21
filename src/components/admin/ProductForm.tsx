@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import ReactMarkdown from "react-markdown";
+import { MAX_IMAGES, MIN_IMAGES } from "@/server/imageLimits";
+import { toast } from "./Toast";
 
-type Ref = { id: number; name: string };
+type Ref = { id: number; name: string; slug?: string; kind?: string };
 type Product = {
   name: string; slug: string; brand_id: number | string; category_id: number | string;
   product_code: string; short_description: string; description: string; gender: string;
@@ -23,7 +25,7 @@ const empty: Product = {
   is_featured: false, is_new_arrival: false, is_best_seller: false, categories: [],
 };
 
-const FLAGS = [["is_active", "Hiển thị"], ["is_featured", "Nổi bật"], ["is_new_arrival", "Mới về"], ["is_best_seller", "Bán chạy"], ["is_authenticated", "Đã kiểm định"]] as const;
+const FLAGS = [["is_active", "Hiển thị"], ["is_featured", "Nổi bật"], ["is_new_arrival", "Mới về"], ["is_best_seller", "Bán chạy"]] as const;
 
 function localDate(value: string | null) {
   if (!value) return "";
@@ -38,7 +40,7 @@ async function getJson(url: string) {
   return body;
 }
 
-export default function ProductForm({ productId }: { productId?: number }) {
+export default function ProductForm({ productId, type = "shoe" }: { productId?: number; type?: "shoe" | "accessory" }) {
   const router = useRouter();
   const [form, setForm] = useState<Product>(empty);
   const [brands, setBrands] = useState<Ref[]>([]);
@@ -46,18 +48,33 @@ export default function ProductForm({ productId }: { productId?: number }) {
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
   const [preview, setPreview] = useState(false);
+  const [sizes, setSizes] = useState<Ref[]>([]);
+  const [picked, setPicked] = useState<number[]>([]);
+  const [color, setColor] = useState("Mặc định");
+  const [stockEach, setStockEach] = useState("1");
+  const [files, setFiles] = useState<File[]>([]);
+  const previews = useMemo(() => files.map(f => URL.createObjectURL(f)), [files]);
+  useEffect(() => () => previews.forEach(u => URL.revokeObjectURL(u)), [previews]);
+
+  function pickFiles(list: FileList | null) {
+    if (!list) return;
+    const next = [...files, ...Array.from(list).filter(f => /^image\/(jpeg|png|webp)$/.test(f.type))].slice(0, MAX_IMAGES);
+    setFiles(next);
+  }
 
   useEffect(() => {
     let active = true;
     Promise.all([
-      getJson("/api/admin/brands"), getJson("/api/admin/categories"),
+      getJson("/api/admin/brands"), getJson("/api/admin/categories"), productId ? Promise.resolve({ sizes: [] }) : getJson("/api/admin/sizes"),
       productId ? getJson(`/api/admin/products/${productId}`) : Promise.resolve(null),
-    ]).then(([b, c, detail]) => {
+    ]).then(([b, c, s, detail]) => {
       if (!active) return;
       setBrands(b.brands);
       setCategories(c.categories);
+      setSizes(s.sizes.map((x: { id: number; label: string; kind: string }) => ({ id: x.id, name: x.label, kind: x.kind })));
+      const accId = (c.categories as Ref[]).find(x => x.slug === "phu-kien")?.id;
+      if (!detail && type === "accessory" && accId) setForm(f => ({ ...f, category_id: accId }));
       if (detail) {
         const p = detail.product;
         setForm({
@@ -76,12 +93,20 @@ export default function ProductForm({ productId }: { productId?: number }) {
     }).catch(e => { if (active) setError(e instanceof Error ? e.message : "Không thể tải dữ liệu"); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, [productId]);
+  }, [productId, type]);
 
-  const change = <K extends keyof Product>(key: K, value: Product[K]) => { setSuccess(""); setForm(f => ({ ...f, [key]: value })); };
+  const accCategory = categories.find(x => x.slug === "phu-kien");
+  const isAccessory = type === "accessory" || (!!accCategory && String(form.category_id) === String(accCategory.id));
+  const shoeCategories = categories.filter(x => x.slug !== "phu-kien");
+  const sizeOptions = sizes.filter(s => (s.kind === "accessory") === isAccessory);
+
+  const change = <K extends keyof Product>(key: K, value: Product[K]) => { setForm(f => ({ ...f, [key]: value })); };
   async function submit(event: React.FormEvent) {
     event.preventDefault();
-    setBusy(true); setError(""); setSuccess("");
+    if (form.original_price !== "" && Number(form.original_price) <= Number(form.price)) {
+      const m = "Giá cũ phải lớn hơn giá bán (để trống nếu không giảm giá)."; setError(m); toast.error(m); return;
+    }
+    setBusy(true); setError("");
     try {
       const res = await fetch(productId ? `/api/admin/products/${productId}` : "/api/admin/products", {
         method: productId ? "PUT" : "POST", headers: { "Content-Type": "application/json" },
@@ -89,10 +114,49 @@ export default function ProductForm({ productId }: { productId?: number }) {
       });
       const body = await res.json();
       if (!res.ok) throw new Error(body.message || `HTTP ${res.status}`);
-      if (!productId) router.push(`/admin/products/${body.id}`);
-      else { setSuccess("Đã lưu sản phẩm."); router.refresh(); }
-    } catch (e) { setError(e instanceof Error ? e.message : "Không thể lưu sản phẩm"); }
+      if (!productId) {
+        const sizeFailed = await createVariants(body.id);
+        const failed = await uploadImages(body.id, body.slug);
+        if (sizeFailed) toast.error(`${sizeFailed} size chưa tạo được, hãy thêm lại ở tab Biến thể.`);
+        router.push(`/admin/products/${body.id}`);
+        if (failed) window.alert(`Đã tạo sản phẩm nhưng ${failed} ảnh tải lên thất bại. Hãy thêm lại ở tab Hình ảnh.`);
+        return;
+      }
+      else { toast.success("Đã lưu sản phẩm."); router.refresh(); }
+    } catch (e) { const m = e instanceof Error ? e.message : "Không thể lưu sản phẩm"; setError(m); toast.error(m); }
     finally { setBusy(false); }
+  }
+
+  async function createVariants(id: number) {
+    let failed = 0;
+    for (const sizeId of picked.filter(sid => sizeOptions.some(s => s.id === sid))) {
+      const res = await fetch(`/api/admin/products/${id}/variants`, { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ size_id: sizeId, color: color.trim() || "Mặc định", stock: stockEach || "0" }) });
+      if (!res.ok) failed++;
+    }
+    return failed;
+  }
+
+  async function uploadImages(id: number, slug: string) {
+    let failed = 0;
+    let firstId: number | null = null;
+    for (const file of files) {
+      const fd = new FormData();
+      fd.set("file", file);
+      fd.set("productId", String(id));
+      const res = await fetch("/api/admin/uploads", { method: "POST", body: fd });
+      if (!res.ok) { failed++; continue; }
+    }
+    if (files.length > failed) {
+      const list = await fetch(`/api/admin/products/${id}/images`).then(r => r.json()).catch(() => null);
+      firstId = list?.images?.[0]?.id ?? null;
+      if (firstId) await fetch(`/api/admin/products/${id}/thumbnail`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ imageId: firstId }) });
+      // Show the product on the site as soon as it has enough photos.
+      if (form.is_active && list?.images?.length >= MIN_IMAGES) {
+        await fetch(`/api/admin/products/${id}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...form, slug, sale_start: "", sale_end: "", is_active: true }) });
+      }
+    }
+    return failed;
   }
 
   if (loading) return <div className="adm-card"><div className="adm-empty">Đang tải thông tin sản phẩm...</div></div>;
@@ -103,44 +167,81 @@ export default function ProductForm({ productId }: { productId?: number }) {
 
       <section className="adm-section">
         <h3>Thông tin cơ bản</h3>
-        <p className="hint">Tên, thương hiệu và phân loại sản phẩm.</p>
+        <p className="hint">{isAccessory ? "Tên và thương hiệu. Chọn thương hiệu \"Khác\" nếu không có." : "Tên, thương hiệu và phân loại sản phẩm."}</p>
         <div className="adm-grid">
           <label className="field span-2">Tên sản phẩm *<input required maxLength={200} value={form.name} onChange={e => change("name", e.target.value)} /></label>
           <label className="field">Thương hiệu *<select required value={form.brand_id} onChange={e => change("brand_id", e.target.value)}><option value="">Chọn thương hiệu</option>{brands.map(x => <option key={x.id} value={x.id}>{x.name}</option>)}</select></label>
-          <label className="field">Loại giày chính *<select required value={form.category_id} onChange={e => change("category_id", e.target.value)}><option value="">Chọn loại giày</option>{categories.map(x => <option key={x.id} value={x.id}>{x.name}</option>)}</select></label>
-          <div className="field span-2">Loại giày bổ sung
-            <div className="adm-checks">{categories.map(x => (
+          {isAccessory
+            ? <div className="field">Danh mục<div className="adm-pill info" style={{ alignSelf: "flex-start", padding: "8px 14px" }}>Phụ Kiện (Túi, áo, lót...)</div></div>
+            : <label className="field">Loại giày chính *<select required value={form.category_id} onChange={e => change("category_id", e.target.value)}><option value="">Chọn loại giày</option>{shoeCategories.map(x => <option key={x.id} value={x.id}>{x.name}</option>)}</select></label>}
+          {!isAccessory && <div className="field span-2">Loại giày bổ sung
+            <div className="adm-checks">{shoeCategories.map(x => (
               <label key={x.id} className="adm-check"><input type="checkbox" checked={form.categories.includes(x.id)} onChange={e => change("categories", e.target.checked ? [...form.categories, x.id] : form.categories.filter(id => id !== x.id))} />{x.name}</label>
             ))}</div>
-          </div>
+          </div>}
           <label className="field">Mã sản phẩm<input maxLength={50} value={form.product_code} onChange={e => change("product_code", e.target.value)} /></label>
-          <label className="field">Đường dẫn (để trống để tự tạo)<input maxLength={200} value={form.slug} onChange={e => change("slug", e.target.value)} /></label>
-          <label className="field">Giới tính<select value={form.gender} onChange={e => change("gender", e.target.value)}><option value="unisex">Unisex</option><option value="men">Nam</option><option value="women">Nữ</option><option value="kids">Trẻ em</option></select></label>
-          <label className="field">Kho<select value={form.inventory_type} onChange={e => change("inventory_type", e.target.value)}><option value="new100">Mới 100%</option><option value="used">Đã qua sử dụng</option></select></label>
+
+          {!isAccessory && <><label className="field">Giới tính<select value={form.gender} onChange={e => change("gender", e.target.value)}><option value="unisex">Unisex</option><option value="men">Nam</option><option value="women">Nữ</option><option value="kids">Trẻ em</option></select></label>
+          <label className="field">Kho<select value={form.inventory_type} onChange={e => change("inventory_type", e.target.value)}><option value="new100">Mới 100%</option><option value="used">Đã qua sử dụng</option></select></label></>}
         </div>
       </section>
 
       <section className="adm-section">
         <h3>Giá bán</h3>
-        <p className="hint">Đơn vị: đồng. Giá khuyến mãi chỉ áp dụng trong khoảng thời gian đã đặt.</p>
+        <p className="hint">Giá cũ hiển thị gạch ngang trên website, kèm phần trăm giảm.</p>
         <div className="adm-grid">
-          <label className="field">Giá bán *<input type="number" min={0} step={1} required value={form.price} onChange={e => change("price", e.target.value)} /></label>
-          <label className="field">Giá gốc (hiển thị gạch ngang)<input type="number" min={0} step={1} value={form.original_price} onChange={e => change("original_price", e.target.value)} /></label>
-          <label className="field">Giá khuyến mãi<input type="number" min={0} step={1} value={form.sale_price} onChange={e => change("sale_price", e.target.value)} /></label>
-          <span />
-          <label className="field">Bắt đầu khuyến mãi<input type="datetime-local" value={form.sale_start} onChange={e => change("sale_start", e.target.value)} /></label>
-          <label className="field">Kết thúc khuyến mãi<input type="datetime-local" value={form.sale_end} onChange={e => change("sale_end", e.target.value)} /></label>
+          <label className="field">Giá bán (đồng) *<input type="number" min={0} step={1} required value={form.price} onChange={e => change("price", e.target.value)} /></label>
+          <label className="field">Giá cũ (để trống nếu không giảm)<input type="number" min={0} step={1} value={form.original_price} onChange={e => change("original_price", e.target.value)} /></label>
         </div>
       </section>
 
-      <section className="adm-section">
-        <h3>Kiểm định</h3>
-        <div className="adm-grid">
-          <label className="field">Tình trạng<select value={form.condition_code} onChange={e => change("condition_code", e.target.value)}>{["NEW", "S", "A", "B", "C"].map(x => <option key={x} value={x}>{x}</option>)}</select></label>
-          <label className="field">Điểm kiểm định (0-100)<input type="number" min={0} max={100} step={1} value={form.total_auth_score} onChange={e => change("total_auth_score", e.target.value)} /></label>
-          <label className="field">Ngày kiểm định<input type="date" value={form.verified_date} onChange={e => change("verified_date", e.target.value)} /></label>
-        </div>
-      </section>
+
+      {!productId && (
+        <section className="adm-section">
+          <h3>Size còn hàng</h3>
+          {sizeOptions.length === 0 && <p className="notice bad">Chưa có size {isAccessory ? "phụ kiện" : "giày"}. Hãy chạy `npm run db:migrate`.</p>}
+          <p className="hint">Tích các size đang có. Mỗi size tạo một biến thể với số lượng bên dưới. Có thể chỉnh chi tiết sau ở tab Biến thể.</p>
+          <div className="adm-checks">
+            {sizeOptions.map(s => (
+              <label key={s.id} className="adm-check">
+                <input type="checkbox" checked={picked.includes(s.id)} onChange={e => setPicked(e.target.checked ? [...picked, s.id] : picked.filter(id => id !== s.id))} />{s.name}
+              </label>
+            ))}
+          </div>
+          {picked.length > 0 && (
+            <div className="adm-grid" style={{ marginTop: 16 }}>
+              <label className="field">Màu<input maxLength={50} value={color} onChange={e => setColor(e.target.value)} /></label>
+              <label className="field">Số lượng mỗi size<input type="number" min={0} step={1} value={stockEach} onChange={e => setStockEach(e.target.value)} /></label>
+            </div>
+          )}
+        </section>
+      )}
+      {!productId && (
+        <section className="adm-section">
+          <h3>Hình ảnh</h3>
+          <p className="hint">Chọn {MIN_IMAGES} đến {MAX_IMAGES} ảnh (JPEG, PNG hoặc WebP, tối đa 5 MB mỗi ảnh). Ảnh đầu tiên là ảnh đại diện. Ảnh được tải lên khi bạn bấm "Tạo sản phẩm".</p>
+          <label className="btn" style={{ display: "inline-flex", cursor: "pointer" }}>
+            + Chọn ảnh
+            <input type="file" accept="image/jpeg,image/png,image/webp" multiple hidden disabled={files.length >= MAX_IMAGES}
+              onChange={e => { pickFiles(e.target.files); e.target.value = ""; }} />
+          </label>
+          <span className="muted" style={{ marginLeft: 12 }}>{files.length}/{MAX_IMAGES} ảnh{files.length > 0 && files.length < MIN_IMAGES ? ` (cần tối thiểu ${MIN_IMAGES} để hiển thị trên website)` : ""}</span>
+          {files.length > 0 && (
+            <div className="adm-images" style={{ padding: "16px 0 0" }}>
+              {files.map((f, i) => (
+                <div key={previews[i]} className="adm-img">
+                  <div className="pic">
+                    <img src={previews[i]} alt={f.name} />
+                    {i === 0 && <span className="adm-pill">Ảnh đại diện</span>}
+                    <span className="num">{i + 1}</span>
+                  </div>
+                  <div className="body"><button type="button" className="btn danger sm" onClick={() => setFiles(files.filter((_, k) => k !== i))}>Bỏ ảnh</button></div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
 
       <section className="adm-section">
         <h3>Mô tả</h3>
@@ -168,8 +269,7 @@ export default function ProductForm({ productId }: { productId?: number }) {
 
       <div className="adm-savebar">
         {error && <span role="alert" className="notice bad">{error}</span>}
-        {success && <span role="status" className="notice ok">{success}</span>}
-        <button className="btn btn-primary" disabled={busy}>{busy ? "Đang lưu..." : productId ? "Lưu thay đổi" : "Tạo sản phẩm"}</button>
+       <button className="btn btn-primary" disabled={busy}>{busy ? "Đang lưu..." : productId ? "Lưu thay đổi" : "Tạo sản phẩm"}</button>
       </div>
     </form>
   );

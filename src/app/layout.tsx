@@ -6,7 +6,7 @@ import NavProgress from "@/components/NavProgress";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "ShoesStore — Giày authentic chính hãng",
+  title: "thaotranBMT — Giày authentic chính hãng",
   description: "Mua bán giày authentic, giày pass chính hãng đã kiểm định.",
 };
 

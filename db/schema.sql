@@ -25,7 +25,9 @@ CREATE TABLE sizes (
   eu         DECIMAL(4,1) NOT NULL,
   us         DECIMAL(4,1) NOT NULL,
   cm         DECIMAL(4,1) NOT NULL,
-  sort_order INT NOT NULL DEFAULT 0
+  sort_order INT NOT NULL DEFAULT 0,
+  kind       ENUM('shoe','accessory') NOT NULL DEFAULT 'shoe',
+  is_active  TINYINT(1) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB;
 
 CREATE TABLE products (

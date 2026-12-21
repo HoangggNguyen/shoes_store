@@ -31,7 +31,8 @@ export function toSummary(r: Row, sizes: string[] = []) {
     isAuthenticated: !!r.is_authenticated,
     authId: r.auth_id ?? null,
     productCode: r.product_code ?? null,
+    isAccessory: !!r.is_accessory,
   };
 }
 
-export const toSize = (r: Row) => ({ label: r.label, eu: r.eu, us: r.us, cm: r.cm });
+export const toSize = (r: Row) => ({ label: r.label, eu: r.eu, us: r.us, cm: r.cm, kind: (r.kind ?? "shoe") as "shoe" | "accessory" });

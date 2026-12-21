@@ -1,6 +1,6 @@
 import CheckoutForm from "@/components/cart/CheckoutForm";
 
-export const metadata = { title: "Đặt hàng | ShoesStore" };
+export const metadata = { title: "Đặt hàng | thaotranBMT" };
 
 export default function CheckoutPage() {
   return (

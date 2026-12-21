@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import ProductsView from "@/components/products/ProductsView";
 
-export const metadata = { title: "Tất cả kho giày | ShoesStore" };
+export const metadata = { title: "Tất cả kho giày | thaotranBMT" };
 
 export default function ProductsPage() {
   return (

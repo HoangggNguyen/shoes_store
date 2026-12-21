@@ -1,9 +1,12 @@
 import { z } from "zod";
 import { effectivePriceSql } from "./pricing.ts";
+import { UPLOAD_URL_RE } from "./storage/uploadPath.ts";
 
 const emptyToUndef = (v: unknown) => (v === "" || v === null ? undefined : v);
 const optStr = z.preprocess(emptyToUndef, z.string().trim().max(100).optional());
 const optInt = (min: number, max: number) => z.preprocess(emptyToUndef, z.coerce.number().int().min(min).max(max).optional());
+
+export const ACCESSORY_SLUG = "phu-kien";
 
 export const SORTS = ["newest", "price_asc", "price_desc", "auth_score"] as const;
 
@@ -51,6 +54,8 @@ export function buildListQuery(f: ListQuery): BuiltQuery {
     w.push("EXISTS (SELECT 1 FROM product_categories pc JOIN categories c ON c.id = pc.category_id WHERE pc.product_id = p.id AND c.slug = ?)");
     args.push(f.category);
   }
+  // "Kho giày" and "Phụ kiện" are separate menus: accessories only show when that category is asked for.
+  if (f.category !== ACCESSORY_SLUG) w.push("p.category_id NOT IN (SELECT id FROM categories WHERE slug = 'phu-kien')");
   if (f.size) {
     w.push("EXISTS (SELECT 1 FROM product_variants v2 JOIN sizes s ON s.id = v2.size_id WHERE v2.product_id = p.id AND s.label = ? AND v2.stock > 0)");
     args.push(f.size);
@@ -110,7 +115,7 @@ export const adminVariantSchema = z.object({
   stock: z.coerce.number().int().min(0),
   image_url: z.preprocess(emptyToUndef, z.union([
     z.string().url().max(500),
-    z.string().regex(/^\/uploads\/[a-f0-9-]{36}\.(?:jpg|png|webp)$/),
+    z.string().regex(UPLOAD_URL_RE),
   ]).optional()),
 });
 export type AdminVariantInput = z.infer<typeof adminVariantSchema>;
@@ -118,7 +123,7 @@ export type AdminVariantInput = z.infer<typeof adminVariantSchema>;
 export const adminImageSchema = z.object({
   url: z.union([
     z.string().url().max(500),
-    z.string().regex(/^\/uploads\/[a-f0-9-]{36}\.(?:jpg|png|webp)$/),
+    z.string().regex(UPLOAD_URL_RE),
   ]),
   color: z.preprocess(emptyToUndef, z.string().trim().max(50).optional()),
   label: z.preprocess(emptyToUndef, z.string().trim().max(100).optional()),
@@ -142,7 +147,7 @@ export type AdminCategoryInput = z.infer<typeof adminCategorySchema>;
 
 export const adminBannerSchema = z.object({
   title: z.string().trim().min(1).max(200),
-  image_url: z.union([z.string().url().max(500), z.string().regex(/^\/uploads\/[a-f0-9-]{36}\.(?:jpg|png|webp)$/)]),
+  image_url: z.union([z.string().url().max(500), z.string().regex(UPLOAD_URL_RE)]),
   link_url: z.preprocess(emptyToUndef, z.union([z.string().url().max(500), z.string().regex(/^\/(?!\/)[^\s]*$/).max(500)]).optional()),
   sort_order: z.preprocess(emptyToUndef, z.coerce.number().int().min(0).optional()).default(0),
   is_active: z.preprocess(v => v === undefined ? true : v === true || v === 'true' || v === 1 || v === '1', z.boolean()),

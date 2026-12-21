@@ -41,8 +41,7 @@ export default function ContactInbox() {
   return (
     <div>
       <h1>Liên hệ {unread > 0 && <small>({unread} chưa đọc)</small>}</h1>
-      {error && <p className="notice bad" role="alert">{error}</p>}
-      <div className="chips">
+     <div className="chips">
         {([["", "Tất cả"], ["new", "Chưa đọc"], ["read", "Đã đọc"], ["handled", "Đã xử lý"]] as const).map(([v, l]) => (
           <button key={v} type="button" className="chip" aria-pressed={filter === v} onClick={() => { setPage(1); setFilter(v); }}>{l}</button>
         ))}

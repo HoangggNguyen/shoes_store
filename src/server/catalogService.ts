@@ -63,7 +63,7 @@ export const catalogService = {
     return {
       brands: brands.map((b) => ({ id: b.id, name: b.name, slug: b.slug, logoUrl: b.brand_logo ?? null })),
       categories,
-      sizes: sizes.map(toSize),
+      sizes: sizes.map((s) => ({ ...toSize(s), kind: s.kind ?? "shoe" })),
       conditions: Object.entries(CONDITION_LABELS).map(([code, label]) => ({ code, label })),
       genders: Object.entries(GENDER_LABELS).map(([code, label]) => ({ code, label })),
     };

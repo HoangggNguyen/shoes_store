@@ -31,6 +31,7 @@ export default function Header({ siteName }: { siteName: string }) {
         </Link>
         <nav className="nav" aria-label="Chính">
           <Link href="/products?inventory=all">Kho giày</Link>
+          <Link href="/products?category=phu-kien" title="Túi, áo, lót...">Phụ Kiện</Link>
           <Link href="/order/lookup">Tra cứu đơn</Link>
           <Link href="/contact">Liên hệ</Link>
           <Link href="/cart" className="cart-link" aria-label={`Giỏ hàng, ${count} sản phẩm`}>

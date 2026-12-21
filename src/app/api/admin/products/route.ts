@@ -13,6 +13,7 @@ const listSchema = z.object({
   brand: z.preprocess(v => v === null ? undefined : v, z.coerce.number().int().positive().optional()),
   category: z.preprocess(v => v === null ? undefined : v, z.coerce.number().int().positive().optional()),
   active: z.preprocess(v => v === null ? 'all' : v, z.enum(['0', '1', 'all']).default('all')),
+  type: z.preprocess(v => v === null ? 'shoe' : v, z.enum(['shoe', 'accessory']).default('shoe')),
   page: z.preprocess(v => v === null ? 1 : v, z.coerce.number().int().min(1).default(1)),
   limit: z.preprocess(v => v === null ? 20 : v, z.coerce.number().int().min(1).max(100).default(20)),
 });
@@ -27,6 +28,7 @@ export async function GET(request: NextRequest) {
       brand: searchParams.get('brand'),
       category: searchParams.get('category'),
       active: searchParams.get('active'),
+      type: searchParams.get('type'),
       page: searchParams.get('page'),
       limit: searchParams.get('limit'),
     });
@@ -49,6 +51,11 @@ export async function GET(request: NextRequest) {
       where.push("EXISTS (SELECT 1 FROM product_categories WHERE product_id = p.id AND category_id = ?)");
       args.push(filters.category);
     }
+
+    // "Giày" and "Phụ kiện" admin menus: split on the main category.
+    where.push(filters.type === "accessory"
+      ? "p.category_id IN (SELECT id FROM categories WHERE slug = 'phu-kien')"
+      : "p.category_id NOT IN (SELECT id FROM categories WHERE slug = 'phu-kien')");
 
     if (filters.active !== 'all') {
       where.push("p.is_active = ?");
@@ -98,6 +105,8 @@ export async function POST(request: NextRequest) {
     let slug = data.slug;
     if (!slug) {
       slug = generateSlug(data.name);
+      // The slug field is no longer on the add form, so make a duplicate name unique instead of failing.
+      if (slug) slug = await ensureUniqueSlug(slug, (s) => adminProductRepository.checkSlugExists(s));
     }
     if (!slug) return json({ message: "Vui lòng nhập đường dẫn sản phẩm hợp lệ" }, 400);
     if (!data.categories.includes(data.category_id)) data.categories.push(data.category_id);

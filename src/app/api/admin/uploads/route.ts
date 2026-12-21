@@ -60,7 +60,7 @@ export async function POST(request: NextRequest) {
       return json({ message: "Ảnh không hợp lệ hoặc vượt kích thước cho phép" }, 400);
     }
     const storage = createImageStorage();
-    const { url } = await storage.save(processed, "webp");
+    const { url } = await storage.save(processed, "webp", file.name);
     if (productId !== null) {
       try {
         await insertImageLimited({ product_id: productId, url });

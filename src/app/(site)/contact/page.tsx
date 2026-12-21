@@ -2,7 +2,7 @@ import ContactForm from "@/components/ContactForm";
 import { catalogService } from "@/server/catalogService";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Liên hệ | ShoesStore" };
+export const metadata = { title: "Liên hệ | thaotranBMT" };
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ product?: string; cart?: string }> }) {
   const { product, cart } = await searchParams;
