@@ -1,6 +1,6 @@
 import { productRepository as products, siteRepository as site } from "./repositories";
 import { buildListQuery, type ContactInput, type ListQuery } from "./query";
-import { CONDITION_LABELS, GENDER_LABELS, toSize, toSummary, type Row } from "./mappers";
+import { GENDER_LABELS, toSize, toSummary, type Row } from "./mappers";
 
 async function summaries(rows: Row[]) {
   const sizes = await products.availableSizes(rows.map((r) => r.id));
@@ -64,7 +64,7 @@ export const catalogService = {
       brands: brands.map((b) => ({ id: b.id, name: b.name, slug: b.slug, logoUrl: b.brand_logo ?? null })),
       categories,
       sizes: sizes.map((s) => ({ ...toSize(s), kind: s.kind ?? "shoe" })),
-      conditions: Object.entries(CONDITION_LABELS).map(([code, label]) => ({ code, label })),
+      conditions: [{ code: "NEW", label: "Mới 100%" }, { code: "used", label: "Đã qua sử dụng" }],
       genders: Object.entries(GENDER_LABELS).map(([code, label]) => ({ code, label })),
     };
   },
