@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { toast } from "./Toast";
 
 type Banner = { id: number; title: string; image_url: string; link_url: string | null; sort_order: number; is_active: number; start_at: string | null; end_at: string | null };
 type Draft = { title: string; image_url: string; link_url: string; sort_order: string; is_active: boolean; start_at: string; end_at: string };
@@ -28,9 +29,10 @@ export default function BannerManager() {
   }
   async function load() { const data = await request("/api/admin/banners"); setBanners(data.banners); }
   useEffect(() => { load().catch(e => setError(e instanceof Error ? e.message : "Không thể tải banner")); }, []);
-  async function action(fn: () => Promise<void>) {
+  async function action(fn: () => Promise<void>, successMessage?: string) {
     setBusy(true); setError("");
-    try { await fn(); } catch (e) { setError(e instanceof Error ? e.message : "Thao tác thất bại"); }
+    try { await fn(); if (successMessage) toast.success(successMessage); }
+    catch (e) { const msg = e instanceof Error ? e.message : "Thao tác thất bại"; setError(msg); toast.error(msg); }
     finally { setBusy(false); }
   }
   async function save(e: React.FormEvent) {
@@ -41,7 +43,7 @@ export default function BannerManager() {
         end_at: draft.end_at ? new Date(draft.end_at).toISOString() : "",
       });
       setDraft(empty()); setEditing(null); await load();
-    });
+    }, "Đã lưu banner.");
   }
   return <div><h1>Banner</h1>
    <form onSubmit={save} style={{ display: "grid", gap: 12, maxWidth: 650 }}>
