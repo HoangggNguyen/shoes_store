@@ -7,6 +7,7 @@ import styles from './Sidebar.module.css';
 const MENU_ITEMS = [
   { name: 'Giày', href: '/admin/products', icon: '👟' },
   { name: 'Phụ kiện', href: '/admin/products?type=accessory', icon: '👜' },
+  { name: 'Đơn hàng', href: '/admin/orders', icon: '🧾' },
   { name: 'Liên hệ', href: '/admin/contacts', icon: '💬' },
   { name: 'Banner', href: '/admin/banners', icon: '🖼️' },
   { name: 'Thương hiệu/Loại', href: '/admin/catalog', icon: '🏷️' },

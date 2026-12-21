@@ -1,0 +1,23 @@
+﻿STT,Hạng mục,Mô tả,Độ khó,Đơn giá (VND),Số lượng,Thành tiền (VND)
+1,Trang chủ,"Banner, thương hiệu, sản phẩm nổi bật",Dễ,200000,1,=E2*F2
+2,Danh sách sản phẩm,"Tìm kiếm, lọc, sắp xếp, phân trang",Trung bình,250000,1,=E3*F3
+3,Chi tiết sản phẩm,"Ảnh, chọn màu và size, giá sale, sản phẩm liên quan",Trung bình,250000,1,=E4*F4
+4,Liên hệ,Thông tin cửa hàng và form gửi tin nhắn,Dễ,200000,1,=E5*F5
+5,Giỏ hàng,"Đổi số lượng, xóa, kiểm tra tồn kho, cảnh báo đổi giá",Trung bình,250000,1,=E6*F6
+6,Đặt hàng,"Form đặt hàng, kiểm tồn kho, tạo mã đơn, chống spam",Khó,350000,1,=E7*F7
+7,Đặt hàng thành công,Hiển thị mã đơn và nút gửi đơn qua Zalo,Dễ,200000,1,=E8*F8
+8,Tra cứu đơn hàng,Tra cứu bằng mã đơn và số điện thoại,Dễ,200000,1,=E9*F9
+9,Đăng nhập admin,Đăng nhập và khóa tạm khi nhập sai nhiều lần,Dễ,200000,1,=E10*F10
+10,Quản lý sản phẩm,"Danh sách, thêm, sửa, xóa, chi tiết, biến thể, hình ảnh",Khó,350000,1,=E11*F11
+11,Quản lý thương hiệu và loại giày,"Danh sách, thêm, sửa, xóa, chi tiết",Dễ,200000,1,=E12*F12
+12,Quản lý banner,"Danh sách, thêm, sửa, xóa, chi tiết",Dễ,200000,1,=E13*F13
+13,Tin nhắn liên hệ,Xem tin nhắn và đánh dấu đã đọc/đã xử lý,Dễ,200000,1,=E14*F14
+14,Cài đặt website,"Tên cửa hàng, hotline, địa chỉ, Zalo, mạng xã hội",Dễ,200000,1,=E15*F15
+15,Quản lý tài khoản admin,"Thêm, khóa, mở khóa tài khoản",Dễ,200000,1,=E16*F16
+,TỔNG 15 PAGE ĐÃ LÀM,,,,,=SUM(G2:G16)
+16,Quản lý kho phụ kiện (mới),"Danh sách, thêm, sửa, xóa, chi tiết, tồn kho",Trung bình,250000,1,=E18*F18
+,TỔNG 16 PAGE,,,,,=G17+G18
+17,Cài đặt server,"1 ngày: VPS, Nginx, HTTPS, tự chạy lại khi lỗi, sao lưu dữ liệu",,1000000,1,=E20*F20
+18,Thuê VPS,120000 VND/tháng,,120000,1,=E21*F21
+19,Tên miền,Thuê 1 năm,,247000,1,=E22*F22
+,TỔNG CỘNG,,,,,=G19+G20+G21+G22
