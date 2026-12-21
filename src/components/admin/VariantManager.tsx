@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { toast } from "./Toast";
 
 type Size = { id: number; label: string };
 type Variant = { id: number; size_id: number; color: string; price: number | null; stock: number; image_url: string | null };

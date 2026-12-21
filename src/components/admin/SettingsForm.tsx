@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { toast } from "./Toast";
 
 const fields = [
   ["site_name", "Tên cửa hàng"], ["logo_url", "URL logo"], ["hotline", "Hotline"],
@@ -29,7 +30,7 @@ export default function SettingsForm() {
       const res = await fetch("/api/admin/settings", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(values) });
       const data = await res.json();
       if (!res.ok) throw new Error(data.message || `HTTP ${res.status}`);
-      setSaved(true);
+      toast.success("Đã lưu cài đặt.");
     } catch (e) { const m = e instanceof Error ? e.message : "Không thể lưu cài đặt"; setError(m); toast.error(m); }
     finally { setBusy(false); }
   }

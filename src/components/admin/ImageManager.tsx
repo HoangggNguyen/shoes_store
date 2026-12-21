@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { MAX_IMAGES, MIN_IMAGES } from "@/server/imageLimits";
+import { toast } from "./Toast";
 
 type Image = { id: number; url: string; color: string | null; label: string | null };
 
@@ -34,10 +35,11 @@ export default function ImageManager({ productId, initial, initialThumbnail, col
     setImages(result.images);
   }
 
-  async function perform(action: () => Promise<void>) {
+  async function perform(action: () => Promise<void>, successMessage?: string) {
     setBusy(true);
     setError("");
-    try { await action(); } catch (e) { setError(e instanceof Error ? e.message : "Thao tác thất bại"); }
+    try { await action(); if (successMessage) toast.success(successMessage); }
+    catch (e) { const m = e instanceof Error ? e.message : "Thao tác thất bại"; setError(m); toast.error(m); }
     finally { setBusy(false); }
   }
 
