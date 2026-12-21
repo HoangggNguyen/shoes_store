@@ -60,7 +60,8 @@ export function buildListQuery(f: ListQuery): BuiltQuery {
     w.push("EXISTS (SELECT 1 FROM product_variants v2 JOIN sizes s ON s.id = v2.size_id WHERE v2.product_id = p.id AND s.label = ? AND v2.stock > 0)");
     args.push(f.size);
   }
-  if (f.condition === "used") w.push("p.condition_code <> 'NEW'");
+  if (f.condition === "used") w.push("(p.condition_code <> 'NEW' OR p.inventory_type = 'used')");
+  else if (f.condition === "NEW") w.push("p.condition_code = 'NEW' AND p.inventory_type <> 'used'");
   else if (f.condition) { w.push("p.condition_code = ?"); args.push(f.condition); }
   if (f.gender) { w.push("p.gender = ?"); args.push(f.gender); }
   if (f.minPrice !== undefined) { w.push(`${effectivePriceSql("p.price")} >= ?`); args.push(f.minPrice); }

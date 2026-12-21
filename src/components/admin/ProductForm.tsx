@@ -182,7 +182,14 @@ export default function ProductForm({ productId, type = "shoe" }: { productId?: 
           <label className="field">Mã sản phẩm<input maxLength={50} value={form.product_code} onChange={e => change("product_code", e.target.value)} /></label>
 
           {!isAccessory && <><label className="field">Giới tính<select value={form.gender} onChange={e => change("gender", e.target.value)}><option value="unisex">Unisex</option><option value="men">Nam</option><option value="women">Nữ</option><option value="kids">Trẻ em</option></select></label>
-          <label className="field">Kho<select value={form.inventory_type} onChange={e => change("inventory_type", e.target.value)}><option value="new100">Mới 100%</option><option value="used">Đã qua sử dụng</option></select></label></>}
+          <label className="field">Tình trạng<select value={form.inventory_type === "used" && form.condition_code === "NEW" ? "" : form.condition_code} onChange={e => { change("condition_code", e.target.value); change("inventory_type", e.target.value === "NEW" ? "new100" : "used"); }}>
+            {form.inventory_type === "used" && form.condition_code === "NEW" && <option value="" disabled>Đã qua sử dụng (chưa chọn cấp độ)</option>}
+            <option value="NEW">Mới 100%</option>
+            <option value="S">Đã qua sử dụng - S (Như mới)</option>
+            <option value="A">Đã qua sử dụng - A (90%)</option>
+            <option value="B">Đã qua sử dụng - B (80%)</option>
+            <option value="C">Đã qua sử dụng - C (Khá cũ)</option>
+          </select></label></>}
         </div>
       </section>
 

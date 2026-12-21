@@ -25,7 +25,10 @@ export function toSummary(r: Row, sizes: string[] = []) {
     availableSizes: sizes,
     totalStock: Number(r.total_stock ?? 0),
     condition: r.condition_code,
-    conditionLabel: CONDITION_LABELS[r.condition_code] ?? r.condition_code,
+    // Older rows can be inventory_type=used with condition_code=NEW; "used" wins so they never show as brand new.
+    conditionLabel: r.inventory_type === "used" && r.condition_code === "NEW"
+      ? "Đã qua sử dụng"
+      : CONDITION_LABELS[r.condition_code] ?? r.condition_code,
     inventoryType: r.inventory_type,
     isNewArrival: !!r.is_new_arrival,
     isAuthenticated: !!r.is_authenticated,

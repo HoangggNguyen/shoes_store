@@ -80,7 +80,9 @@ export default function ProductDetailView({ p }: { p: ProductDetail }) {
               <dt>Tình trạng</dt><dd>{p.conditionLabel}</dd>
               {p.productCode && <><dt>Mã sản phẩm</dt><dd>{p.productCode}</dd></>}
               {p.authId && <><dt>Mã kiểm định</dt><dd>{p.authId}</dd></>}
-              <dt>Điểm kiểm định</dt><dd>{p.totalAuthScore}</dd>
+              <dt>Đã kiểm định</dt><dd>{p.isAuthenticated
+                ? <span role="img" aria-label="Đã kiểm định" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 22, height: 22, borderRadius: 4, background: "#16a34a", color: "#fff", fontWeight: 700, fontSize: 15, lineHeight: 1 }}>✓</span>
+                : <span className="muted">Chưa kiểm định</span>}</dd>
               {p.verifiedDate && <><dt>Ngày kiểm định</dt><dd>{p.verifiedDate}</dd></>}
               {p.category && <><dt>Loại giày</dt><dd>{p.category.name}</dd></>}
             </dl>
