@@ -8,16 +8,23 @@
 .main {
   display: flex;
   flex-direction: column;
+  /* Lets wide tables scroll inside the page instead of stretching it. */
+  min-width: 0;
 }
 
 .content {
   flex: 1;
-  overflow-y: auto;
   padding: 24px;
+  min-width: 0;
 }
 
 @media (max-width: 768px) {
+  /* The sidebar is a fixed drawer on phones, so the content takes the full width. */
   .container {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .content {
+    padding: 16px 12px;
   }
 }

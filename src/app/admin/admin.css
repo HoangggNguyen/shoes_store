@@ -144,3 +144,60 @@
 .toast-close:hover { color: var(--text); }
 @keyframes toast-in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .toast { animation: none; } }
+
+/* ---- Phones (≤ 768px) ---- */
+@media (max-width: 768px) {
+  .admin-content h1 { font-size: 20px; margin-bottom: 14px; }
+  .admin-content h2 { font-size: 16px; margin: 20px 0 10px; }
+  .adm-head { margin-bottom: 14px; }
+  .adm-head .btn { padding: 8px 12px; }
+
+  /* Filters stack; inputs fill the width so they are easy to tap. */
+  .adm-toolbar { padding: 12px; gap: 10px; }
+  .adm-toolbar .field, .adm-toolbar .field.grow { flex: 1 1 100%; }
+  .adm-toolbar .field input, .adm-toolbar .field select, .adm-toolbar .field.grow input { width: 100%; }
+
+  /* Tables scroll sideways inside their card instead of squeezing columns. */
+  .adm-table-wrap { -webkit-overflow-scrolling: touch; }
+  .admin-content table { min-width: 560px; }
+  .admin-content thead th, .admin-content tbody td { padding: 10px 12px; }
+  .admin-content td.actions .btn { padding: 6px 10px; }
+
+  .adm-foot { flex-wrap: wrap; padding: 10px 12px; }
+  .adm-section { padding: 16px 12px; }
+
+  /* Tabs on the product page: keep one row, scroll if needed. */
+  .adm-tab { padding: 10px 14px; }
+
+  /* Variant form: one field per row. */
+  .adm-inline-form { grid-template-columns: 1fr 1fr; padding: 12px; }
+  .adm-inline-form .row-actions { grid-column: 1 / -1; }
+  .adm-inline-form .row-actions .btn { flex: 1; }
+
+  /* Images: two per row. */
+  .adm-upload { padding: 12px; }
+  .adm-upload .btn { width: 100%; }
+  .adm-images { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 12px; }
+  .adm-img .tools .btn { padding: 6px 0; }
+
+  /* Save bar stays at the bottom and is easy to reach with a thumb. */
+  .adm-savebar { padding: 10px 12px; flex-wrap: wrap; }
+  .adm-savebar .btn { flex: 1; min-height: 44px; }
+  .adm-savebar .notice { flex-basis: 100%; }
+
+  /* Older admin pages (banners, catalog, settings, users) use inline max-width forms. */
+  .admin-content form[style] { max-width: 100% !important; }
+  .admin-content .field input, .admin-content .field select, .admin-content .field textarea { font-size: 16px; } /* stops iOS zooming on focus */
+
+  .adm-stats { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .adm-stat { padding: 14px; }
+  .adm-stat .value { font-size: 24px; }
+
+  /* Toasts span the screen width. */
+  .toast-host { top: auto; bottom: 12px; left: 12px; right: 12px; width: auto; }
+}
+
+@media (max-width: 400px) {
+  .adm-inline-form { grid-template-columns: 1fr; }
+  .adm-stats { grid-template-columns: 1fr; }
+}
