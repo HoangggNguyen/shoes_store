@@ -10,7 +10,9 @@ import { z } from "zod";
 
 export const dynamic = "force-dynamic";
 
-const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
+// Browsers shrink photos before upload (src/lib/shrinkImage.ts). This is the fallback limit. The request
+// limit for middleware is raised to 12 MB in next.config.mjs so a 10 MB file plus multipart headers fits.
+const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
 
 export async function POST(request: NextRequest) {
   try {
@@ -34,7 +36,7 @@ export async function POST(request: NextRequest) {
     // Check file size
     if (file.size > MAX_FILE_SIZE) {
       return json(
-        { message: "File quá lớn", fields: { file: "File phải nhỏ hơn 5MB" } },
+        { message: "File quá lớn", fields: { file: "Ảnh tối đa 10MB" } },
         413
       );
     }

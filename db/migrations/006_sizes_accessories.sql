@@ -19,12 +19,9 @@ INSERT INTO sizes (label, eu, us, cm, sort_order, kind) VALUES
   ('XXL',  0, 0, 0, 105, 'accessory')
   ON DUPLICATE KEY UPDATE kind = 'accessory', sort_order = VALUES(sort_order);
 
--- Only 35-45 stay selectable for shoes. Other sizes (36.5, 46 ...) are hidden, not deleted,
--- because existing variants still reference them.
-UPDATE sizes SET is_active = CASE
-  WHEN kind = 'accessory' THEN 1
-  WHEN label IN ('35','36','37','38','39','40','41','42','43','44','45') THEN 1
-  ELSE 0 END;
+-- Which sizes are shown is managed by the admin (sizes.is_active). scripts/migrate.mjs re-runs
+-- every migration, so this file must not change is_active, or it would undo the admin's choice.
+-- New columns default to is_active = 1.
 
 -- Accessories often have no brand.
 INSERT INTO brands (name, slug, description) VALUES ('Khác', 'khac', 'Không có thương hiệu / phụ kiện')

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { toast } from "./Toast";
+import { shrinkImage } from "@/lib/shrinkImage";
 
 type Banner = { id: number; title: string; image_url: string; link_url: string | null; sort_order: number; is_active: number; start_at: string | null; end_at: string | null };
 type Draft = { title: string; image_url: string; link_url: string; sort_order: string; is_active: boolean; start_at: string; end_at: string };
@@ -51,7 +52,7 @@ export default function BannerManager() {
       <label className="field">URL ảnh<input required value={draft.image_url} onChange={e => setDraft({ ...draft, image_url: e.target.value })} /></label>
       <label className="field">Tải ảnh<input type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={e => {
         const file = e.target.files?.[0]; e.target.value = "";
-        if (file) void action(async () => { const data = new FormData(); data.set("file", file); const result = await request("/api/admin/uploads", "POST", data); setDraft(d => ({ ...d, image_url: result.url })); });
+        if (file) void action(async () => { const data = new FormData(); data.set("file", await shrinkImage(file)); const result = await request("/api/admin/uploads", "POST", data); setDraft(d => ({ ...d, image_url: result.url })); });
       }} /></label>
       <label className="field">Liên kết<input value={draft.link_url} onChange={e => setDraft({ ...draft, link_url: e.target.value })} /></label>
       <label className="field">Thứ tự<input type="number" min={0} step={1} value={draft.sort_order} onChange={e => setDraft({ ...draft, sort_order: e.target.value })} /></label>

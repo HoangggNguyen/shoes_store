@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import { MAX_IMAGES, MIN_IMAGES } from "@/server/imageLimits";
 import { toast } from "./Toast";
+import { shrinkImage } from "@/lib/shrinkImage";
 
 type Ref = { id: number; name: string; slug?: string; kind?: string };
 type Product = {
@@ -142,7 +143,7 @@ export default function ProductForm({ productId, type = "shoe" }: { productId?: 
     let firstId: number | null = null;
     for (const file of files) {
       const fd = new FormData();
-      fd.set("file", file);
+      fd.set("file", await shrinkImage(file));
       fd.set("productId", String(id));
       const res = await fetch("/api/admin/uploads", { method: "POST", body: fd });
       if (!res.ok) { failed++; continue; }
@@ -222,7 +223,7 @@ export default function ProductForm({ productId, type = "shoe" }: { productId?: 
       {!productId && (
         <section className="adm-section">
           <h3>Hình ảnh</h3>
-          <p className="hint">Chọn {MIN_IMAGES} đến {MAX_IMAGES} ảnh (JPEG, PNG hoặc WebP, tối đa 5 MB mỗi ảnh). Ảnh đầu tiên là ảnh đại diện. Ảnh được tải lên khi bạn bấm "Tạo sản phẩm".</p>
+          <p className="hint">Chọn {MIN_IMAGES} đến {MAX_IMAGES} ảnh (JPEG, PNG hoặc WebP, tối đa 10 MB mỗi ảnh; ảnh điện thoại được tự thu nhỏ). Ảnh đầu tiên là ảnh đại diện. Ảnh được tải lên khi bạn bấm "Tạo sản phẩm".</p>
           <label className="btn" style={{ display: "inline-flex", cursor: "pointer" }}>
             + Chọn ảnh
             <input type="file" accept="image/jpeg,image/png,image/webp" multiple hidden disabled={files.length >= MAX_IMAGES}

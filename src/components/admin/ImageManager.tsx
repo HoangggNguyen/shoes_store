@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { MAX_IMAGES, MIN_IMAGES } from "@/server/imageLimits";
 import { toast } from "./Toast";
+import { shrinkImage } from "@/lib/shrinkImage";
 
 type Image = { id: number; url: string; color: string | null; label: string | null };
 
@@ -48,7 +49,7 @@ export default function ImageManager({ productId, initial, initialThumbnail, col
     await perform(async () => {
       for (const file of Array.from(files).slice(0, Math.max(0, MAX_IMAGES - images.length))) {
         const form = new FormData();
-        form.set("file", file);
+        form.set("file", await shrinkImage(file));
         form.set("productId", String(productId));
         await request("/api/admin/uploads", "POST", form);
         await refresh();
@@ -75,7 +76,7 @@ export default function ImageManager({ productId, initial, initialThumbnail, col
       <div className="adm-upload">
         <div>
           <strong>{images.length}/{MAX_IMAGES} ảnh</strong>
-          <div className="hint">JPEG, PNG hoặc WebP, tối đa 5 MB mỗi ảnh. Kéo thả để đổi thứ tự.</div>
+          <div className="hint">JPEG, PNG hoặc WebP, tối đa 10 MB mỗi ảnh. Ảnh điện thoại được tự thu nhỏ trước khi tải lên. Kéo thả để đổi thứ tự.</div>
         </div>
         <input ref={fileInput} type="file" accept="image/jpeg,image/png,image/webp" multiple disabled={busy || full}
           onChange={event => { void upload(event.target.files); event.target.value = ""; }} />
