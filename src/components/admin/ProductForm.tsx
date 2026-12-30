@@ -41,6 +41,18 @@ async function getJson(url: string) {
   return body;
 }
 
+const FIELD_LABELS: Record<string, string> = {
+  name: "Tên sản phẩm", brand_id: "Thương hiệu", category_id: "Danh mục", price: "Giá bán",
+  original_price: "Giá cũ", product_code: "Mã sản phẩm", short_description: "Mô tả ngắn",
+};
+
+/** "Dữ liệu không hợp lệ" alone does not say what to fix, so list the fields the server rejected. */
+function describeError(body: { message?: string; fields?: Record<string, string> }, status: number) {
+  const names = Object.keys(body.fields ?? {}).map((k) => FIELD_LABELS[k] ?? k);
+  if (names.length) return `${body.message ?? "Dữ liệu không hợp lệ"}: ${names.join(", ")}`;
+  return body.message || `HTTP ${status}`;
+}
+
 export default function ProductForm({ productId, type = "shoe" }: { productId?: number; type?: "shoe" | "accessory" }) {
   const router = useRouter();
   const [form, setForm] = useState<Product>(empty);
@@ -107,6 +119,10 @@ export default function ProductForm({ productId, type = "shoe" }: { productId?: 
     if (form.original_price !== "" && Number(form.original_price) <= Number(form.price)) {
       const m = "Giá cũ phải lớn hơn giá bán (để trống nếu không giảm giá)."; setError(m); toast.error(m); return;
     }
+    if (isAccessory && !form.category_id) {
+      // The Phụ Kiện category comes from migration 005; without it the server rejects category_id.
+      const m = "Chưa có danh mục Phụ Kiện trong cơ sở dữ liệu."; setError(m); toast.error(m); return;
+    }
     setBusy(true); setError("");
     try {
       const res = await fetch(productId ? `/api/admin/products/${productId}` : "/api/admin/products", {
@@ -114,7 +130,7 @@ export default function ProductForm({ productId, type = "shoe" }: { productId?: 
         body: JSON.stringify({ ...form, sale_start: form.sale_start ? new Date(form.sale_start).toISOString() : "", sale_end: form.sale_end ? new Date(form.sale_end).toISOString() : "" }),
       });
       const body = await res.json();
-      if (!res.ok) throw new Error(body.message || `HTTP ${res.status}`);
+      if (!res.ok) throw new Error(describeError(body, res.status));
       if (!productId) {
         const sizeFailed = await createVariants(body.id);
         const failed = await uploadImages(body.id, body.slug);
@@ -148,13 +164,27 @@ export default function ProductForm({ productId, type = "shoe" }: { productId?: 
       const res = await fetch("/api/admin/uploads", { method: "POST", body: fd });
       if (!res.ok) { failed++; continue; }
     }
+    if (files.length === 0 && form.is_active) {
+      toast.info(`Sản phẩm đang ẩn vì chưa có ảnh. Cần tối thiểu ${MIN_IMAGES} ảnh để hiển thị.`);
+    }
     if (files.length > failed) {
       const list = await fetch(`/api/admin/products/${id}/images`).then(r => r.json()).catch(() => null);
       firstId = list?.images?.[0]?.id ?? null;
       if (firstId) await fetch(`/api/admin/products/${id}/thumbnail`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ imageId: firstId }) });
-      // Show the product on the site as soon as it has enough photos.
-      if (form.is_active && list?.images?.length >= MIN_IMAGES) {
-        await fetch(`/api/admin/products/${id}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...form, slug, sale_start: "", sale_end: "", is_active: true }) });
+      // Show the product on the site as soon as it has enough photos. Every outcome is reported.
+      const count: number = list?.images?.length ?? 0;
+      if (!form.is_active) {
+        toast.info('Sản phẩm đang ở trạng thái ẩn vì ô "Hiển thị" chưa được tích.');
+      } else if (count < MIN_IMAGES) {
+        toast.info(`Sản phẩm đang ẩn: mới có ${count} ảnh, cần tối thiểu ${MIN_IMAGES} ảnh để hiển thị.`);
+      } else {
+        const res = await fetch(`/api/admin/products/${id}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...form, slug, sale_start: "", sale_end: "", is_active: true }) });
+        if (res.ok) {
+          toast.success("Đã tạo sản phẩm và đăng lên website.");
+        } else {
+          const body = await res.json().catch(() => ({}));
+          toast.error(`Đã tạo sản phẩm nhưng chưa bật hiển thị: ${describeError(body, res.status)}. Hãy bật "Hiển thị" rồi lưu.`);
+        }
       }
     }
     return failed;
