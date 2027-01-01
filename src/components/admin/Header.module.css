@@ -27,6 +27,167 @@
   min-width: 0;
 }
 
+.notificationBtn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.notificationBtn:hover {
+  background: var(--soft);
+}
+
+.notificationWrap {
+  position: relative;
+  flex: none;
+}
+
+.notificationPanel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 380px;
+  max-width: calc(100vw - 24px);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+  overflow: hidden;
+  z-index: 50;
+}
+
+.notificationHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 16px;
+}
+
+.notificationHeader span {
+  color: #ef4444;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.notificationList {
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.notificationItem {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 8px;
+  align-items: start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.notificationItem:hover {
+  background: var(--soft);
+}
+
+.contactAvatar {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e8eefc;
+  color: #315bb5;
+  font-weight: 800;
+}
+
+.notificationContent {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.notificationTitle,
+.notificationMessage {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.notificationMessage {
+  color: var(--muted);
+}
+
+.notificationTime {
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.unreadDot {
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: #2563eb;
+}
+
+.emptyNotification {
+  padding: 28px 16px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 13px;
+}
+
+.viewAllBtn {
+  width: 100%;
+  height: 44px;
+  border: 0;
+  background: var(--surface);
+  color: #2563eb;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.viewAllBtn:hover {
+  background: var(--soft);
+}
+
+.notificationBadge {
+  position: absolute;
+  top: -7px;
+  right: -8px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--surface);
+  border-radius: 999px;
+  background: #ef4444;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+}
+
 .email {
   font-size: 14px;
   color: var(--muted);
@@ -60,6 +221,14 @@
   .header {
     height: 56px;
     padding: 0 12px;
+  }
+
+  .notificationPanel {
+    position: fixed;
+    top: 62px;
+    left: 12px;
+    right: 12px;
+    width: auto;
   }
 
   .menuBtn {
